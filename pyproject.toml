@@ -1,0 +1,39 @@
+[project]
+name = "teachloop"
+version = "0.1.0"
+description = "Teach a small language model a task by correcting it in chat"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "pydantic",
+    "uvicorn",
+]
+
+[dependency-groups]
+train = ["accelerate", "peft", "torch", "transformers"]
+dev = ["pytest", "pytest-asyncio", "ruff", "trl"]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "train"]
+
+# CPU-only PyTorch on the laptop. Kaggle uses its own GPU build.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

@@ -1,0 +1,14 @@
+{
+  "name": "email_json",
+  "title": "Email to JSON",
+  "instruction": "Extract the details of this customer email as JSON with the keys name, order_id, request, date and urgent.",
+  "rules": [
+    "Reply with the JSON object only: no explanation and no code fence.",
+    "name is the sender's name as signed.",
+    "order_id is uppercase without a # sign, such as AB-1234.",
+    "request is exactly one of: refund, delivery, cancel, change, question.",
+    "date is the date mentioned in the email, written as YYYY-MM-DD.",
+    "urgent is true only if the customer says it is urgent or gives a deadline, otherwise false.",
+    "Use null for a name, order_id or date that is not in the email."
+  ]
+}

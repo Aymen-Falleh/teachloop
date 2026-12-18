@@ -1,0 +1,168 @@
+"""One training round: SFT on the chosen answers, then DPO on the pairs.
+
+Only the LoRA adapter is trained. The base model stays frozen.
+"""
+
+import random
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+
+import torch
+from peft import LoraConfig, get_peft_model
+
+from trainer.data import Pair, collate, encode
+from trainer.losses import dpo_loss, mean_token_kl, sequence_logprobs
+
+
+class DriftLimitExceeded(RuntimeError):
+    """The policy moved too far from its reference, so the round was stopped."""
+
+
+@dataclass(frozen=True)
+class RoundConfig:
+    lora_rank: int = 16
+    lora_alpha: int = 32
+    sft_epochs: int = 2
+    sft_lr: float = 1e-4
+    dpo_epochs: int = 1
+    dpo_lr: float = 2e-5
+    beta: float = 0.1
+    batch_size: int = 4
+    max_length: int = 1024
+    max_grad_norm: float = 1.0
+    kl_limit: float = 0.5
+    kl_every: int = 10
+    kl_probe_size: int = 8
+    seed: int = 0
+
+
+def add_lora(model, config: RoundConfig):
+    return get_peft_model(
+        model,
+        LoraConfig(
+            r=config.lora_rank,
+            lora_alpha=config.lora_alpha,
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+            task_type="CAUSAL_LM",
+        ),
+    )
+
+
+def batches(items: list, size: int, rng: random.Random) -> Iterator[list]:
+    order = rng.sample(items, len(items))
+    for start in range(0, len(order), size):
+        yield order[start : start + size]
+
+
+def forward_logits(model, batch: dict) -> torch.Tensor:
+    return model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).logits
+
+
+def optimizer_step(model, optimizer, loss: torch.Tensor, max_grad_norm: float) -> None:
+    if not torch.isfinite(loss):
+        raise RuntimeError(f"loss is {loss.item()}, stopping the round")
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(
+        [p for p in model.parameters() if p.requires_grad], max_grad_norm
+    )
+    optimizer.step()
+    optimizer.zero_grad(set_to_none=True)
+
+
+def new_optimizer(model, lr: float) -> torch.optim.Optimizer:
+    return torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
+
+
+def run_sft(model, examples: list[dict], pad_id: int, config: RoundConfig, log: Callable) -> None:
+    """Teach the task by imitating the chosen answers."""
+    optimizer, rng, step = new_optimizer(model, config.sft_lr), random.Random(config.seed), 0
+    model.train()
+    for _ in range(config.sft_epochs):
+        for group in batches(examples, config.batch_size, rng):
+            batch = collate(group, pad_id, model.device)
+            answer_tokens = (batch["labels"][:, 1:] != -100).sum()
+            logprobs = sequence_logprobs(forward_logits(model, batch), batch["labels"])
+            loss = -logprobs.sum() / answer_tokens
+            optimizer_step(model, optimizer, loss, config.max_grad_norm)
+            step += 1
+            log({"phase": "sft", "step": step, "sft_loss": loss.item()})
+
+
+def run_dpo(
+    model, pairs: list[tuple[dict, dict]], pad_id: int, config: RoundConfig, log: Callable
+) -> None:
+    """Teach the preference. The reference is the model as SFT left it."""
+    # Evaluation mode keeps the reference and the policy comparable.
+    model.eval()
+
+    def pair_logprobs(group: list[tuple[dict, dict]]) -> tuple[torch.Tensor, torch.Tensor]:
+        # One forward pass: the first half is chosen, the second half is rejected.
+        rows = [chosen for chosen, _ in group] + [rejected for _, rejected in group]
+        batch = collate(rows, pad_id, model.device)
+        logprobs = sequence_logprobs(forward_logits(model, batch), batch["labels"])
+        return logprobs[: len(group)], logprobs[len(group) :]
+
+    # The reference never changes, so compute it once instead of keeping a second model.
+    items = []
+    with torch.no_grad():
+        for start in range(0, len(pairs), config.batch_size):
+            group = pairs[start : start + config.batch_size]
+            chosen, rejected = pair_logprobs(group)
+            items += list(zip(group, chosen, rejected, strict=True))
+        probes = [collate([c], pad_id, model.device) for c, _ in pairs[: config.kl_probe_size]]
+        probe_references = [forward_logits(model, probe).half().cpu() for probe in probes]
+
+    def drift() -> float:
+        with torch.no_grad():
+            values = [
+                mean_token_kl(
+                    forward_logits(model, probe), reference.to(model.device), probe["labels"]
+                )
+                for probe, reference in zip(probes, probe_references, strict=True)
+            ]
+        return torch.stack(values).mean().item()
+
+    def check_drift(step: int) -> None:
+        kl = drift()
+        log({"phase": "dpo", "step": step, "kl": kl})
+        if kl > config.kl_limit:
+            raise DriftLimitExceeded(f"KL {kl:.3f} is above the limit {config.kl_limit}")
+
+    optimizer, rng, step = new_optimizer(model, config.dpo_lr), random.Random(config.seed), 0
+    for _ in range(config.dpo_epochs):
+        for group in batches(items, config.batch_size, rng):
+            chosen, rejected = pair_logprobs([pair for pair, _, _ in group])
+            loss, metrics = dpo_loss(
+                chosen,
+                rejected,
+                torch.stack([reference for _, reference, _ in group]),
+                torch.stack([reference for _, _, reference in group]),
+                config.beta,
+            )
+            optimizer_step(model, optimizer, loss, config.max_grad_norm)
+            step += 1
+            log({"phase": "dpo", "step": step, **metrics})
+            if step % config.kl_every == 0:
+                check_drift(step)
+    check_drift(step)
+
+
+def run_round(model, tokenizer, pairs: list[Pair], config: RoundConfig, log: Callable = print):
+    """Train a new adapter on `pairs` and return the model with the adapter attached."""
+    if not pairs:
+        raise ValueError("a round needs at least one pair")
+    random.seed(config.seed)
+    torch.manual_seed(config.seed)
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
+    encoded = [
+        (
+            encode(tokenizer, pair.messages, pair.chosen, config.max_length),
+            encode(tokenizer, pair.messages, pair.rejected, config.max_length),
+        )
+        for pair in pairs
+    ]
+    model = add_lora(model, config)
+    run_sft(model, [chosen for chosen, _ in encoded], pad_id, config, log)
+    if config.dpo_epochs:
+        run_dpo(model, encoded, pad_id, config, log)
+    return model
