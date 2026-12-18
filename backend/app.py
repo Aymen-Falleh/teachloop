@@ -10,13 +10,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
-from backend.serving import LaunchError, Router, Version
+from backend.rounds import BASE, Rounds, as_version
+from backend.serving import LaunchError, Router
 from backend.store import NotFound, Store
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
-
-BASE = Version(id=0)
 
 
 class Body(BaseModel):
@@ -39,6 +38,10 @@ class Correction(Body):
 
 class Review(Body):
     status: Literal["approved", "rejected"]
+
+
+class Rollback(Body):
+    version_id: int | None  # null means the original model
 
 
 def build_prompt(task: dict, text: str) -> list[dict[str, str]]:
@@ -70,11 +73,13 @@ def event(name: str, data: dict) -> str:
     return f"event: {name}\ndata: {json.dumps(data)}\n\n"
 
 
-def create_app(store: Store, router: Router) -> FastAPI:
+def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         await router.switch(BASE)
+        rounds.resume()
         yield
+        await rounds.close()
         await router.close()
 
     app = FastAPI(title="TeachLoop", lifespan=lifespan)
@@ -119,9 +124,9 @@ def create_app(store: Store, router: Router) -> FastAPI:
 
         async def events() -> AsyncIterator[str]:
             answer = ""
+            live = store.live_version(task_id)
             try:
-                async with router.use() as server:
-                    version_id = server.version.id
+                async with router.use(as_version(live)) as server:
                     async for token in stream_tokens(server.url, prompt):
                         answer += token
                         yield event("token", {"text": token})
@@ -129,7 +134,7 @@ def create_app(store: Store, router: Router) -> FastAPI:
                 # Incomplete answers are not saved, so they can never become training data.
                 yield event("error", {"detail": f"the model stopped answering: {error}"})
                 return
-            message = store.add_message(task_id, version_id or None, prompt, body.text, answer)
+            message = store.add_message(task_id, live and live["id"], prompt, body.text, answer)
             yield event("done", {"message": message})
 
         return StreamingResponse(events(), media_type="text/event-stream")
@@ -151,6 +156,26 @@ def create_app(store: Store, router: Router) -> FastAPI:
     @app.patch("/api/pairs/{pair_id}")
     def review(pair_id: int, body: Review) -> dict:
         return store.review_pair(pair_id, body.status)
+
+    @app.get("/api/tasks/{task_id}/versions")
+    def list_versions(task_id: int) -> list[dict]:
+        store.task(task_id)
+        return store.versions(task_id)
+
+    @app.post("/api/tasks/{task_id}/rounds", status_code=202)
+    async def start_round(task_id: int) -> dict:
+        try:
+            return rounds.start(task_id)
+        except ValueError as error:
+            raise HTTPException(409, str(error)) from error
+
+    @app.post("/api/tasks/{task_id}/rollback")
+    async def rollback(task_id: int, body: Rollback) -> dict:
+        try:
+            await rounds.rollback(task_id, body.version_id)
+        except (ValueError, LaunchError) as error:
+            raise HTTPException(409, str(error)) from error
+        return {"live": store.live_version(task_id)}
 
     @app.get("/api/audit")
     def audit() -> list[dict]:

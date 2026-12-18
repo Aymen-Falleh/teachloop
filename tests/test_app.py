@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import create_app
+from backend.rounds import Rounds
 from backend.serving import Router
 from backend.store import Store
 from tests.test_serving import fake_command
@@ -16,8 +17,10 @@ def store(tmp_path):
 
 
 @pytest.fixture
-def client(store):
-    with TestClient(create_app(store, Router(fake_command()))) as client:
+def client(store, tmp_path):
+    router = Router(fake_command())
+    rounds = Rounds(store, router, jobs=None, folder=tmp_path)
+    with TestClient(create_app(store, router, rounds)) as client:
         yield client
 
 

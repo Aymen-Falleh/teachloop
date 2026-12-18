@@ -16,8 +16,11 @@ def fake_command(delay: float = 0.0):
     ]  # fmt: skip
 
 
-async def ask(router: Router) -> str:
-    async with router.use() as server, httpx.AsyncClient() as client:
+async def ask(router: Router, version: Version | None = None) -> str:
+    async with (
+        router.use(version or router.live_version) as server,
+        httpx.AsyncClient() as client,
+    ):
         response = await client.get(f"{server.url}/answer", timeout=10)
         response.raise_for_status()
         return response.text
@@ -107,6 +110,17 @@ async def test_changed_or_missing_adapter_is_refused(tmp_path):
         with pytest.raises(LaunchError, match="missing"):
             await router.switch(version)
         assert await ask(router) == "2"
+    finally:
+        await router.close()
+
+
+async def test_using_another_tasks_version_loads_it():
+    router = Router(fake_command())
+    try:
+        await router.switch(Version(1))
+        answers = await asyncio.gather(*[ask(router, Version(2)) for _ in range(5)])
+        assert answers == ["2"] * 5
+        assert await ask(router, Version(1)) == "1"
     finally:
         await router.close()
 

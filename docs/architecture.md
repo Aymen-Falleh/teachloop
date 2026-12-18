@@ -55,9 +55,8 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> Training
     Training --> Failed: job error or KL limit
-    Training --> Evaluating
-    Evaluating --> Rejected: not better
-    Evaluating --> Ready: better
+    Training --> Rejected: not clearly better
+    Training --> Ready: better on held-out examples
     Ready --> Live: checksum and health check pass
     Ready --> Failed: check fails
     Live --> Retired: newer version goes live
@@ -79,6 +78,7 @@ sequenceDiagram
 ```
 
 If the new server never becomes healthy, the router keeps using the old one.
+Each task has its own live version, so opening another task loads that one.
 
 ## Data model
 
