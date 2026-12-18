@@ -32,7 +32,8 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 
 - `uv sync`, then `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`
 - Run the app: copy `.env.example` to `.env`, then
-  `uv run --env-file .env uvicorn --factory backend.main:app`
+  `uv run --no-sync --env-file .env uvicorn --factory backend.main:app`. The app must
+  not import PyTorch: `uv sync --no-default-groups` is enough to run it
 - Build a Kaggle job by hand: `uv run python -m kaggle_jobs.bundle first_result <user> <folder>`
 
 ## Layout
