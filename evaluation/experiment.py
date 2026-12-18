@@ -6,13 +6,17 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 from evaluation.generate import generate, task_messages
-from evaluation.score import bootstrap_interval, gate, mean, score_json
+from evaluation.score import bootstrap_interval, gate, mean
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round
 
+# Scores one answer. "main" is compared between versions and "correct" is 1 when a
+# user would have nothing to correct. Other entries are details for the report.
+Scorer = Callable[[str, dict], dict[str, float]]
+
 
 def collect_corrections(
-    model, tokenizer, task: dict, examples: list[dict], limit: int
+    model, tokenizer, task: dict, score: Scorer, examples: list[dict], limit: int
 ) -> tuple[list[Pair], int]:
     """Let the base model answer, and correct it where it is wrong.
 
@@ -21,31 +25,33 @@ def collect_corrections(
     Returns the pairs and how many answers had to be read to find them.
     """
     prompts = [task_messages(task, e["input"], with_rules=False) for e in examples]
-    answers = generate(model, tokenizer, prompts)
+    answers = generate(model, tokenizer, prompts, max_new_tokens=256)
     pairs, read = [], 0
     for messages, example, answer in zip(prompts, examples, answers, strict=True):
         if len(pairs) == limit:
             break
         read += 1
-        if not score_json(answer, json.loads(example["answer"]))["exact_match"]:
+        if not score(answer, example["expected"])["correct"]:
             pairs.append(Pair(messages, example["answer"], answer, "simulated"))
     return pairs, read
 
 
-def evaluate(model, tokenizer, task: dict, heldout: list[dict], with_rules: bool) -> dict:
+def evaluate(
+    model, tokenizer, task: dict, score: Scorer, heldout: list[dict], with_rules: bool
+) -> dict:
     prompts = [task_messages(task, e["input"], with_rules) for e in heldout]
-    answers = generate(model, tokenizer, prompts)
-    scores = [score_json(a, e["expected"]) for a, e in zip(answers, heldout, strict=True)]
+    answers = generate(model, tokenizer, prompts, max_new_tokens=256)
+    scores = [score(a, e["expected"]) for a, e in zip(answers, heldout, strict=True)]
     summary = {}
     for name in scores[0]:
-        values = [score[name] for score in scores]
+        values = [entry[name] for entry in scores]
         low, high = bootstrap_interval(values)
         summary[name] = {"mean": mean(values), "low": low, "high": high}
     return {
         "summary": summary,
         "mean_answer_characters": mean([len(a) for a in answers]),
         "answers": answers,
-        "field_accuracy": [score["field_accuracy"] for score in scores],
+        "scores": [entry["main"] for entry in scores],
     }
 
 
@@ -53,6 +59,7 @@ def run_experiment(
     model,
     tokenizer,
     task: dict,
+    score: Scorer,
     examples: list[dict],
     heldout: list[dict],
     counts: list[int],
@@ -61,7 +68,7 @@ def run_experiment(
     log: Callable = print,
 ) -> dict:
     output.mkdir(parents=True, exist_ok=True)
-    pairs, read = collect_corrections(model, tokenizer, task, examples, max(counts))
+    pairs, read = collect_corrections(model, tokenizer, task, score, examples, max(counts))
     if len(pairs) < max(counts):
         raise ValueError(f"only {len(pairs)} corrections found, {max(counts)} needed")
     (output / "pairs.jsonl").write_text(
@@ -75,8 +82,8 @@ def run_experiment(
         "answers_read": read,
         "config": asdict(config),
         "versions": {
-            "base": evaluate(model, tokenizer, task, heldout, with_rules=False),
-            "base_with_rules": evaluate(model, tokenizer, task, heldout, with_rules=True),
+            "base": evaluate(model, tokenizer, task, score, heldout, with_rules=False),
+            "base_with_rules": evaluate(model, tokenizer, task, score, heldout, with_rules=True),
         },
     }
 
@@ -106,14 +113,14 @@ def run_experiment(
                 results["versions"][name] = entry
                 save()
                 raise
-            entry |= evaluate(trained, tokenizer, task, heldout, with_rules=False)
+            entry |= evaluate(trained, tokenizer, task, score, heldout, with_rules=False)
             for baseline in ("base", "base_with_rules"):
                 entry[f"gate_vs_{baseline}"] = asdict(
-                    gate(results["versions"][baseline]["field_accuracy"], entry["field_accuracy"])
+                    gate(results["versions"][baseline]["scores"], entry["scores"])
                 )
             trained.save_pretrained(output / "adapters" / name)
             model = trained.unload()
             results["versions"][name] = entry
             save()
-            log({"version": name, **entry["summary"]["field_accuracy"]})
+            log({"version": name, **entry["summary"]["main"]})
     return results
