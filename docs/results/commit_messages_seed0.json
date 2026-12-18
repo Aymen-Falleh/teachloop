@@ -1,0 +1,4151 @@
+{
+  "task": "commit_messages",
+  "correction_source": "simulated",
+  "answers_read": 200,
+  "config": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "sft_epochs": 2,
+    "sft_lr": 0.0001,
+    "dpo_epochs": 1,
+    "dpo_lr": 2e-05,
+    "beta": 0.1,
+    "batch_size": 4,
+    "max_length": 1024,
+    "max_grad_norm": 1.0,
+    "kl_limit": 0.5,
+    "kl_every": 10,
+    "kl_probe_size": 8,
+    "seed": 0
+  },
+  "versions": {
+    "base": {
+      "summary": {
+        "main": {
+          "mean": 0.20833333333333331,
+          "low": 0.18333333333333332,
+          "high": 0.24166666666666664
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "format": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "type": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "imperative": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_full_stop": {
+          "mean": 0.35,
+          "low": 0.15,
+          "high": 0.55
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 326.25,
+      "answers": [
+        "**Commit Message:**\n\n```\n- Replaced `setTimeout` with `this.handle` for better encapsulation and cleanup.\n- Added `onStop` function to clear the timeout when the component is stopped.\n```\n\nThis commit message clearly describes the changes made, including the replacement of `setTimeout` with `this.handle` for better encapsulation and the addition of an `onStop` function to manage the cleanup of the timeout when the component is stopped.",
+        "**Commit Message:**\n\n\"Enhanced account lock mechanism: Limit attempts to 5 for security\"\n\nThis commit updates the account lock mechanism to enforce a limit of 5 failed login attempts before locking the account, enhancing security by preventing brute-force attacks.",
+        "**Commit Message:**\n\n```\nUpdate CONTRIBUTING.md: Run `make setup` before `make check`\n```\n\nThis commit message clearly describes the changes made, which is to run `make setup` before `make check` in the `CONTRIBUTING.md` file.",
+        "```diff\ndiff --git a/tests/parser_test.go b/tests/parser_test.go\n--- a/tests/parser_test.go\n+++ b/tests/parser_test.go\n@@ -1,5 +1,6 @@\n func TestParseEmptyFile(t *testing.T) {\n+    if _, err := Parse(\"\"); err == nil { t.Fatal(\"want error\") }\n }\n```",
+        "**Commit Message:**\n\n```plaintext\nRefactor: Simplify area calculation function to use Rust's built-in multiplication operator\n```\n\nThis commit message clearly indicates that the area calculation function has been simplified by using Rust's built-in multiplication operator instead of a custom function.",
+        "**Commit Message:**\n\n```\nFix upload.py: Prevent memory overflow by limiting data size\n\nThis commit updates the `upload.py` script to limit the size of the uploaded data to `MAX_UPLOAD_BYTES + 1`. This prevents potential memory overflow issues when handling large file uploads.\n\n- Before:\n  ```python\n  data = request.read()\n  ```\n\n- After:\n  ```python\n  data = request.read(MAX_UPLOAD_BYTES + 1)\n  if len(data) > MAX_UPLOAD_BYTES: raise TooLarge()\n  ```\n\nThis change ensures that the script does not exceed the maximum allowed data size, preventing potential memory issues.\n```",
+        "**Commit Message:**\n\n```plaintext\nAdd dark mode theme support\n\nThis commit adds support for dark mode in the theme CSS, where the body background is set to #111 and the text color is #eee. This change ensures that the theme is consistent across both light and dark modes.\n```\n\nThis commit message clearly describes the changes made and their purpose, making it easy for others to understand the intent of the commit.",
+        "**Commit Message:**\n\n\"Update Node.js version requirement to 20 or newer\"\n\nThis commit message clearly communicates the change made to the Node.js version requirement in the `install.md` file.",
+        "**Commit Message:**\n\n```\nWeather.java: Convert Fahrenheit to Celsius\n```\n\nThis commit message indicates that the file `Weather.java` has been modified to convert temperatures from Fahrenheit to Celsius, replacing the previous calculation with the correct formula.",
+        "```diff\n- verbose := flag.Bool(\"verbose\", false, \"print every request\")\n+ verbose := flag.Bool(\"verbose\", false, \"print every request\")\n```",
+        "```diff\ndiff --git a/spec/mailer_spec.rb b/spec/mailer_spec.rb\nindex 1234567..89abcde 100644\n--- a/spec/mailer_spec.rb\n+++ b/spec/mailer_spec.rb\n@@ -1,6 +1,7 @@\n require 'spec_helper'\n \n+it \"does not send mail twice\" do\n+  2.times { mailer.deliver(msg) }\n   expect(outbox.size).to eq(1)\n end\n```",
+        "```diff\n-    conn = connect()\n-    rows = conn.execute(q)\n-    conn.close()\n+    with connect() as conn:\n+        rows = conn.execute(q)\n```",
+        "**Commit Message:**\n\n```diff\n-  Post.where(\"title LIKE '%#{term}%'\")\n+  Post.where(\"title LIKE ?\", \"%#{term}%\")\n```\n\nThis commit updates the SQL query in the `search.rb` file to use parameterized queries to prevent SQL injection. The `%` symbol is used to match any sequence of characters, allowing for flexible search terms.",
+        "**Commit Message:**\n\n```plaintext\nAdd key binding for space to toggle pause in player.ts\n```\n\nThis commit message clearly describes the change made, which is adding a key binding for the space key to toggle pause in the `player.ts` file.",
+        "```diff\n-Teĥ the fastest way to start\n+The fastest way to start\n```",
+        "```diff\n- def test_leap_day():\n-     assert next_day(date(2028, 2, 28)) == date(2028, 2, 29)\n+ def test_leap_day():\n+     assert next_day(date(2028, 2, 28)) == date(2028, 2, 29)\n```",
+        "**Commit Message:**\n\n```\nAdd null-termination to char *buf in mail.c\n\nThis commit adds a null-termination to the `char *buf` in the `mail.c` file. This ensures that the buffer is properly null-terminated, which is important for memory safety and compatibility with C standard library functions.\n\nSigned-off-by: [Your Name] <your.email@example.com>\n```\n\n**Explanation:**\n\n- **Null-termination**: Adding a null-termination to the buffer ensures that it is properly null-terminated, which is crucial for memory safety and compatibility with C standard library functions.\n- **Memory Safety**: This change helps prevent buffer overflows and other memory-related issues.\n- **Compatibility**: Ensures that the buffer can be safely used with functions like `strcat` or `strcpy`, which expect null-terminated strings.\n\n**Note:** Replace `[Your Name]` and `your.email@example.com` with your actual name and email address.",
+        "**Commit Message:**\n\n```\nAdd Rect class and Square subclass, extending Rect with side length.\n```\n\nThis commit message clearly describes the changes made, including the addition of a `Rect` class and a `Square` subclass that extends `Rect`, with the `side` length being the only difference between the two classes.",
+        "**Commit Message:**\n\n```plaintext\nRefactor caching logic in `weather.go` to use `cache.Get` and improve readability\n\n- Refactored caching logic in `weather.go` to use `cache.Get` for retrieving cached data.\n- Improved code readability by encapsulating the caching logic within a function.\n- Added a check to return cached data if available, otherwise proceed with fetching new data.\n```\n\nThis commit message clearly describes the changes made, the reason behind them, and the impact on the codebase.",
+        "**Commit Message:**\n\n```\nUpdate backup script to use double quotes for variable expansion\n\n- The backup script now uses double quotes around the variable `$SRC` and `$DEST` to ensure that the shell expands the variables correctly.\n- This change ensures that the script behaves as expected when sourcing the script in different environments.\n- The commit message is concise and clearly explains the change.\n```\n\nThis commit message is clear, concise, and provides context for the change made."
+      ],
+      "scores": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ]
+    },
+    "base_with_rules": {
+      "summary": {
+        "main": {
+          "mean": 0.8833333333333334,
+          "low": 0.8333333333333334,
+          "high": 0.925
+        },
+        "correct": {
+          "mean": 0.4,
+          "low": 0.2,
+          "high": 0.6
+        },
+        "format": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.4,
+          "low": 0.2,
+          "high": 0.6
+        },
+        "imperative": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 41.5,
+      "answers": [
+        "feat: add handle property to Timer class",
+        "feat: limit login attempts to 5",
+        "fix: update contribution instructions",
+        "fix: add test for empty file parsing",
+        "feat: Renamed function to area and updated docstring",
+        "fix: handle large uploads by adding a buffer limit",
+        "fix: update dark mode theme colors",
+        "fix: update Node.js version requirement",
+        "fix: update temperature conversion formula to Fahrenheit",
+        "feat: add verbose flag for printing every request",
+        "feat: fixes duplicate mail delivery in mailer_spec",
+        "fix: use with statement for connection closing",
+        "fix: update LIKE pattern in search query",
+        "feat: add space key listener for pause toggle",
+        "fix: update README.md title",
+        "feat: add test for leap day calculation",
+        "fix: add null terminator to buffer",
+        "fix: update shape class definitions",
+        "fix: cache lookup returns cached value if available",
+        "fix: update script to use double quotes"
+      ],
+      "scores": [
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.6666666666666666,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0
+      ]
+    },
+    "base_with_examples": {
+      "summary": {
+        "main": {
+          "mean": 0.8666666666666666,
+          "low": 0.825,
+          "high": 0.9083333333333334
+        },
+        "correct": {
+          "mean": 0.3,
+          "low": 0.1,
+          "high": 0.5
+        },
+        "format": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.3,
+          "low": 0.1,
+          "high": 0.5
+        },
+        "imperative": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 40.55,
+      "answers": [
+        "refactor: rename handle to this.handle",
+        "fix: lock account after 5 failed login attempts",
+        "docs: update contributing instructions",
+        "fix: handle empty file correctly",
+        "refactor: rename function to area",
+        "refactor: add MAX_UPLOAD_BYTES constant and raise error for large uploads",
+        "refactor: update dark mode theme style",
+        "docs: update Node.js version requirement",
+        "refactor: convert celcius to fahrenheit",
+        "feat: add verbose flag for debug mode",
+        "fix: correct number of mail deliveries",
+        "refactor: use context manager for database connection",
+        "refactor: use parameterized query for search",
+        "refactor: rename player key event handler",
+        "fix: correct typo in README",
+        "fix: correct leap day calculation",
+        "refactor: add null terminator to buffer",
+        "refactor: rename Rect to Square",
+        "refactor: use cache.Get with ok argument",
+        "refactor: use double quotes for variable expansion"
+      ],
+      "scores": [
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334
+      ]
+    },
+    "sft_10": {
+      "corrections": 10,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 3.0249356627464294
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.6275590658187866
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.9121854305267334
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.7642311751842499
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.250627100467682
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.8478285670280457
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.6166666666666667,
+          "low": 0.525,
+          "high": 0.7083333333333333
+        },
+        "correct": {
+          "mean": 0.1,
+          "low": 0.0,
+          "high": 0.25
+        },
+        "format": {
+          "mean": 0.4,
+          "low": 0.2,
+          "high": 0.6
+        },
+        "type": {
+          "mean": 0.1,
+          "low": 0.0,
+          "high": 0.25
+        },
+        "imperative": {
+          "mean": 0.35,
+          "low": 0.15,
+          "high": 0.55
+        },
+        "length": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 34.5,
+      "answers": [
+        "fix: handle timeout correctly",
+        "[fix] Prevent account lock after 5 failed login attempts",
+        "fix: add missing setup step",
+        "fix: add test for empty file",
+        "area: Add area function",
+        "fix upload.py to handle large files",
+        "fix: dark mode background color",
+        "Update Node.js version requirement in installation guide.",
+        "fix(Weather.java): convert from Celsius to Fahrenheit",
+        "feat: add verbose flag",
+        "fix(mailer): do not send mail twice",
+        "fix: use with statement for db connection",
+        "fix typo in search query",
+        "fix: toggle pause on space",
+        "feat(README): add fastest way to start",
+        "test_leap_day: Corrected the test case for leap day in the calendar module",
+        "fix malloc() size",
+        "fix: Rect and Square are now open classes",
+        "fix typo",
+        "fix typo in backup script"
+      ],
+      "scores": [
+        1.0,
+        0.5,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.5,
+        0.5,
+        0.8333333333333334,
+        0.3333333333333333,
+        0.5,
+        1.0,
+        0.5,
+        0.8333333333333334,
+        0.5,
+        0.8333333333333334,
+        0.5,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.5
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.4083333333333334,
+        "low": 0.3166666666666667,
+        "high": 0.5083333333333334,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.26666666666666666,
+        "low": -0.36666666666666664,
+        "high": -0.16666666666666669,
+        "reason": "worse than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.25,
+        "low": -0.35,
+        "high": -0.15,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 7.0
+    },
+    "sft_dpo_10": {
+      "corrections": 10,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 3.0249356627464294
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.6275590658187866
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.9121854305267334
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.7642311751842499
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.250627100467682
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.8478285670280457
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931491792201996,
+          "margin": -3.9577484130859375e-05,
+          "preference_accuracy": 0.25
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.6665271818637848,
+          "margin": 0.5398401021957397,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.6163170635700226,
+          "margin": 1.6007823944091797,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "kl": 0.00342136831022799
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.6333333333333333,
+          "low": 0.55,
+          "high": 0.725
+        },
+        "correct": {
+          "mean": 0.1,
+          "low": 0.0,
+          "high": 0.25
+        },
+        "format": {
+          "mean": 0.45,
+          "low": 0.25,
+          "high": 0.65
+        },
+        "type": {
+          "mean": 0.1,
+          "low": 0.0,
+          "high": 0.25
+        },
+        "imperative": {
+          "mean": 0.35,
+          "low": 0.15,
+          "high": 0.55
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 33.0,
+      "answers": [
+        "fix: handle timeout correctly",
+        "[fix] Prevent account lock after 5 failed login attempts",
+        "fix: add missing setup step",
+        "fix: add test for empty file",
+        "area: update function name from a to area",
+        "fix upload.py to handle large files",
+        "fix: dark mode background color",
+        "Update Node.js version requirement to 20 or newer.",
+        "fix(Weather.java): convert from Celsius to Fahrenheit",
+        "feat: add verbose flag",
+        "fix(mailer): do not send mail twice",
+        "fix: use with statement for db connection",
+        "fix typo in search query",
+        "fix: toggle pause on space",
+        "feat(README): add fastest way to start",
+        "fix: test_leap_day()",
+        "fix malloc() size",
+        "fix: Rect and Square are now open classes",
+        "fix typo",
+        "fix backup script to use double quotes"
+      ],
+      "scores": [
+        1.0,
+        0.5,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.5,
+        0.5,
+        0.8333333333333334,
+        0.3333333333333333,
+        0.5,
+        1.0,
+        0.5,
+        0.8333333333333334,
+        0.5,
+        0.8333333333333334,
+        0.5,
+        0.6666666666666666,
+        0.5,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.5
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.425,
+        "low": 0.3416666666666667,
+        "high": 0.5166666666666667,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.25,
+        "low": -0.35,
+        "high": -0.15,
+        "reason": "worse than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.23333333333333334,
+        "low": -0.32500000000000007,
+        "high": -0.13333333333333336,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 6.2
+    },
+    "sft_25": {
+      "corrections": 25,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 5.636210918426514
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 2.7599897980690002
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.014554738998413
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.2934052646160126
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.0633538365364075
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3136886954307556
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.2544941902160645
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.5174124240875244
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.2723555713891983
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.1450533270835876
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.4200215637683868
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.2178039997816086
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 0.7588137984275818
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 0.6397097706794739
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.875,
+          "low": 0.8416666666666666,
+          "high": 0.9083333333333334
+        },
+        "correct": {
+          "mean": 0.3,
+          "low": 0.1,
+          "high": 0.5
+        },
+        "format": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.35,
+          "low": 0.15,
+          "high": 0.55
+        },
+        "imperative": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 29.6,
+      "answers": [
+        "fix: add handle for setTimeout",
+        "fix: limit login attempts",
+        "fix: add missing setup step",
+        "fix: add test for empty file",
+        "feat: add area calculation",
+        "feat: limit upload size",
+        "fix: dark mode",
+        "docs: update node version requirement",
+        "feat: convert celsius to fahrenheit",
+        "feat: add verbose flag",
+        "fix: ensure mailer does not send mail twice",
+        "feat: use context manager for database connection",
+        "fix: add missing ? in search query",
+        "feat: add key listener for space",
+        "feat: add fastest way to start",
+        "feat: add test for leap day",
+        "fix: add null terminator to malloc'd buffer",
+        "feat: add square class",
+        "fix: cache weather data",
+        "fix: update cp command"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6666666666666667,
+        "low": 0.6166666666666667,
+        "high": 0.7166666666666667,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.008333333333333326,
+        "low": -0.05833333333333333,
+        "high": 0.04166666666666667,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.008333333333333337,
+        "low": -0.04999999999999999,
+        "high": 0.06666666666666668,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_25": {
+      "corrections": 25,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 5.636210918426514
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 2.7599897980690002
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.014554738998413
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.2934052646160126
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.0633538365364075
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3136886954307556
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.2544941902160645
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.5174124240875244
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.2723555713891983
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.1450533270835876
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.4200215637683868
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.2178039997816086
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 0.7588137984275818
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 0.6397097706794739
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931466609239578,
+          "margin": 1.049041748046875e-05,
+          "preference_accuracy": 0.75
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.6227068454027176,
+          "margin": 1.4759349822998047,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.5435649752616882,
+          "margin": 3.274646759033203,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.4433993399143219,
+          "margin": 6.052164077758789,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.4521327316761017,
+          "margin": 5.607090711593628,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.357772808521986,
+          "margin": 9.326902151107788,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.36690282821655273,
+          "margin": 8.136039733886719,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "kl": 0.006955625489354134
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.875,
+          "low": 0.8333333333333334,
+          "high": 0.9166666666666666
+        },
+        "correct": {
+          "mean": 0.35,
+          "low": 0.15,
+          "high": 0.55
+        },
+        "format": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.4,
+          "low": 0.2,
+          "high": 0.6
+        },
+        "imperative": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 30.0,
+      "answers": [
+        "fix: add handle for setTimeout",
+        "fix: limit login attempts",
+        "fix: add missing setup step",
+        "fix: add test for empty file",
+        "feat: add area calculation",
+        "feat: add max upload bytes",
+        "fix: dark mode",
+        "docs: update node version requirement",
+        "fix: convert celsius to fahrenheit",
+        "feat: add verbose flag",
+        "fix: correct number of deliveries",
+        "feat: use context manager for database connection",
+        "fix: add missing ? in search query",
+        "feat: add key listener for space",
+        "feat: add fastest way to start",
+        "feat: add test for leap day",
+        "fix: add null terminator to malloc'd buffer",
+        "feat: add square class",
+        "fix: cache weather data",
+        "fix: use correct variable substitution"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6666666666666667,
+        "low": 0.6,
+        "high": 0.7250000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.008333333333333331,
+        "low": -0.05,
+        "high": 0.03333333333333334,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.008333333333333331,
+        "low": -0.05000000000000001,
+        "high": 0.07499999999999998,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.3
+    },
+    "sft_50": {
+      "corrections": 50,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 3.453837275505066
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.435516595840454
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 2.799675852060318
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 3.0519863963127136
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.1869932413101196
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.994287133216858
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.5977051258087158
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.731207937002182
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.5303554832935333
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.5549170523881912
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.3355898708105087
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.2880131304264069
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.2209371328353882
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.3111784756183624
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.0195544362068176
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 0.710459515452385
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.1185177713632584
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.7572282329201698
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 0.912718877196312
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 0.9465976804494858
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.32307275384664536
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.5160006284713745
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.2876265272498131
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.21486301347613335
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.4292674772441387
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.2830371931195259
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.875,
+          "low": 0.8,
+          "high": 0.9416666666666667
+        },
+        "correct": {
+          "mean": 0.5,
+          "low": 0.3,
+          "high": 0.7
+        },
+        "format": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "imperative": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 37.6,
+      "answers": [
+        "fix: correctly handle setTimeout in timer",
+        "fix: handle account lock after 5 failed login attempts",
+        "fix: correct contributing instructions",
+        "test: cover empty file parsing",
+        "area calculation updated",
+        "fix: handle upload size limit",
+        "fix: handle dark mode in theme",
+        "docs: update node version requirement",
+        "fix: correct conversion of celsius to fahrenheit",
+        "feat: add verbose flag for printing every request",
+        "test: fix: correct number of deliveries",
+        "improve: use context manager for database connection",
+        "fix: correct title search query",
+        "fix: correct key binding for space",
+        "fix: correct readme instruction",
+        "test: cover leap day calculation",
+        "fix: correctly allocate memory for mail buffer",
+        "feat: allow square to be created from side",
+        "fix: handle cached weather data",
+        "fix: correct script backup command"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.5,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.5,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6666666666666667,
+        "low": 0.5916666666666667,
+        "high": 0.7333333333333334,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.008333333333333337,
+        "low": -0.06666666666666667,
+        "high": 0.04166666666666666,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.008333333333333326,
+        "low": -0.09166666666666667,
+        "high": 0.1,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_50": {
+      "corrections": 50,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 3.453837275505066
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.435516595840454
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 2.799675852060318
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 3.0519863963127136
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.1869932413101196
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.994287133216858
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.5977051258087158
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.731207937002182
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.5303554832935333
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.5549170523881912
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.3355898708105087
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.2880131304264069
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.2209371328353882
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.3111784756183624
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.0195544362068176
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 0.710459515452385
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.1185177713632584
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.7572282329201698
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 0.912718877196312
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 0.9465976804494858
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.32307275384664536
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.5160006284713745
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.2876265272498131
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.21486301347613335
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.4292674772441387
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.2830371931195259
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931392997503281,
+          "margin": 0.00015735626220703125,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.5106299966573715,
+          "margin": 4.121145248413086,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.42422375082969666,
+          "margin": 6.40540075302124,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.29774385690689087,
+          "margin": 11.206501483917236,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.19962486997246742,
+          "margin": 15.447712421417236,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.19335491955280304,
+          "margin": 16.351181983947754,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.09099669195711613,
+          "margin": 23.66954469680786,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 8,
+          "dpo_loss": 0.05187126714736223,
+          "margin": 29.498451232910156,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 9,
+          "dpo_loss": 0.038559763226658106,
+          "margin": 32.93487596511841,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "dpo_loss": 0.015237849205732346,
+          "margin": 42.39696025848389,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "kl": 0.036292850971221924
+        },
+        {
+          "phase": "dpo",
+          "step": 11,
+          "dpo_loss": 0.05045291129499674,
+          "margin": 34.23574638366699,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 12,
+          "dpo_loss": 0.01680264063179493,
+          "margin": 44.76489448547363,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "dpo_loss": 0.04368828143924475,
+          "margin": 35.18860340118408,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "kl": 0.06484736502170563
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.875,
+          "low": 0.8,
+          "high": 0.9416666666666667
+        },
+        "correct": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "format": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "imperative": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 35.55,
+      "answers": [
+        "refactor: move setTimeout handling to instance",
+        "fix: handle lock account for 5 consecutive failed login attempts",
+        "fix: correct contributing steps",
+        "test: cover empty file parsing",
+        "area calculation update",
+        "fix: handle upload size limit",
+        "fix: correct dark mode theme color scheme",
+        "docs: update node version requirement",
+        "fix: correct temperature conversion in weather class",
+        "feat: add verbose flag for logging",
+        "test: correct count of sent emails",
+        "fix: improve db connection management",
+        "fix: correct title search query",
+        "feat: handle space key for pausing",
+        "fix: correct fastest start method",
+        "test: cover leap day calculation",
+        "fix: correct malloc buffer size",
+        "feat: allow square creation from side",
+        "cache: fix city caching",
+        "fix: correct script backup order"
+      ],
+      "scores": [
+        0.8333333333333334,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.5,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.5,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6666666666666667,
+        "low": 0.6,
+        "high": 0.7250000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.008333333333333342,
+        "low": -0.07500000000000001,
+        "high": 0.05833333333333333,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.008333333333333321,
+        "low": -0.09166666666666667,
+        "high": 0.09166666666666665,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.3
+    },
+    "sft_100": {
+      "corrections": 100,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 4.59344482421875
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.21488219499588
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.1720786690711975
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.492915987968445
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.0720680952072144
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.7025694847106934
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.8108147084712982
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.3905175030231476
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.7462108731269836
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.3751026391983032
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.457750827074051
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.5376495569944382
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.6360701322555542
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.4179481714963913
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.2972258776426315
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.1805575340986252
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 0.978781446814537
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.7430643290281296
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.050390176475048
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 0.5676737427711487
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.6864897534251213
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.5073951631784439
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.6665898859500885
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.29986070469021797
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.2817835099995136
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.35341396927833557
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.27748377434909344
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.3140581212937832
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 0.2549008931964636
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.4635629653930664
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.16773592494428158
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.23092002561315894
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.09810282615944743
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.08533432893455029
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.033318276051431894
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 0.03469837526790798
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.14718522364273667
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.25864460633601993
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.01139766676351428
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.15793459850829095
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.020408684489666484
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.009924208919983357
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.004375451419036835
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.027516138841747306
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.002467214275384322
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.0014115894446149468
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.007542254403233528
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.0032165688753593713
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.001997402752749622
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.002911146148107946
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.875,
+          "low": 0.8083333333333333,
+          "high": 0.9333333333333333
+        },
+        "correct": {
+          "mean": 0.45,
+          "low": 0.25,
+          "high": 0.65
+        },
+        "format": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.5,
+          "low": 0.3,
+          "high": 0.7
+        },
+        "imperative": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 39.2,
+      "answers": [
+        "fix: correct reference to timeout handle",
+        "fix: limit login attempts before locking account",
+        "fix: correct order to run tests",
+        "test: cover: empty file parsing",
+        "area: rename width*height to width*height",
+        "fix: handle oversized upload beyond MAX_UPLOAD_BYTES",
+        "fix: support dark theme in prefers-color-scheme",
+        "docs: update node version requirement",
+        "fix: correct conversion of celsius to fahrenheit",
+        "feat: add flag for verbose logging",
+        "fix: correct count of delivered mail",
+        "fix: improve db connection in src",
+        "fix: correct placeholder in search posts",
+        "fix: handle space key as toggle pause",
+        "fix: correct fastest way to start",
+        "test: cover missing leap day for 2028",
+        "fix: avoid null buffer when allocating mail content",
+        "feat: allow square as rect",
+        "fix: handle cached weather data when available",
+        "fix: correct path when copying files"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.6666666666666666,
+        0.8333333333333334,
+        0.5,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6666666666666667,
+        "low": 0.6,
+        "high": 0.7250000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.008333333333333337,
+        "low": -0.058333333333333334,
+        "high": 0.041666666666666664,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.008333333333333326,
+        "low": -0.08333333333333334,
+        "high": 0.09166666666666666,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_100": {
+      "corrections": 100,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 4.59344482421875
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 3.21488219499588
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 3.1720786690711975
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.492915987968445
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.0720680952072144
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.7025694847106934
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.8108147084712982
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.3905175030231476
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.7462108731269836
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.3751026391983032
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.457750827074051
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.5376495569944382
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.6360701322555542
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.4179481714963913
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.2972258776426315
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.1805575340986252
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 0.978781446814537
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.7430643290281296
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.050390176475048
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 0.5676737427711487
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.6864897534251213
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.5073951631784439
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.6665898859500885
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.29986070469021797
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.2817835099995136
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.35341396927833557
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.27748377434909344
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.3140581212937832
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 0.2549008931964636
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.4635629653930664
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.16773592494428158
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.23092002561315894
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.09810282615944743
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.08533432893455029
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.033318276051431894
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 0.03469837526790798
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.14718522364273667
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.25864460633601993
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.01139766676351428
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.15793459850829095
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.020408684489666484
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.009924208919983357
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.004375451419036835
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.027516138841747306
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.002467214275384322
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.0014115894446149468
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.007542254403233528
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.0032165688753593713
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.001997402752749622
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.002911146148107946
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931508332490921,
+          "margin": -7.295608520507812e-05,
+          "preference_accuracy": 0.5
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.41303422302007675,
+          "margin": 7.090693950653076,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.226924242451787,
+          "margin": 15.812258243560791,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.18969366513192654,
+          "margin": 17.286032676696777,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.0975211369805038,
+          "margin": 25.230732917785645,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.06962666078470647,
+          "margin": 29.69336986541748,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.0355658084154129,
+          "margin": 37.9061393737793,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 8,
+          "dpo_loss": 0.023021606903057545,
+          "margin": 44.70531749725342,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 9,
+          "dpo_loss": 0.005828602763358504,
+          "margin": 52.131314277648926,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "dpo_loss": 0.007414315947244177,
+          "margin": 58.31349849700928,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "kl": 0.015553009696304798
+        },
+        {
+          "phase": "dpo",
+          "step": 11,
+          "dpo_loss": 0.0037598547883135325,
+          "margin": 72.8307991027832,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 12,
+          "dpo_loss": 0.0015307714602386113,
+          "margin": 70.28431510925293,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "dpo_loss": 0.00040300907164692035,
+          "margin": 87.82295227050781,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 14,
+          "dpo_loss": 9.855839039119019e-05,
+          "margin": 103.37994384765625,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 15,
+          "dpo_loss": 0.0004157331992331592,
+          "margin": 93.13945388793945,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 16,
+          "dpo_loss": 0.0002238237367464535,
+          "margin": 101.59178924560547,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 17,
+          "dpo_loss": 0.0006515770655823871,
+          "margin": 75.88702011108398,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 18,
+          "dpo_loss": 0.0003269349094807694,
+          "margin": 87.14269256591797,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 19,
+          "dpo_loss": 0.00010054030964390392,
+          "margin": 114.6986312866211,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "dpo_loss": 0.0002719999511100468,
+          "margin": 84.4408950805664,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "kl": 0.08963125944137573
+        },
+        {
+          "phase": "dpo",
+          "step": 21,
+          "dpo_loss": 0.0003510629853735736,
+          "margin": 88.84405326843262,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 22,
+          "dpo_loss": 0.0002132210424861114,
+          "margin": 96.24210166931152,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 23,
+          "dpo_loss": 1.8917128425277596e-05,
+          "margin": 133.5477752685547,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 24,
+          "dpo_loss": 0.00021462960592089075,
+          "margin": 95.20395851135254,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 25,
+          "dpo_loss": 8.785222109963797e-05,
+          "margin": 109.9438705444336,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 25,
+          "kl": 0.10243149101734161
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.8583333333333334,
+          "low": 0.775,
+          "high": 0.9333333333333333
+        },
+        "correct": {
+          "mean": 0.5,
+          "low": 0.3,
+          "high": 0.7
+        },
+        "format": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "imperative": {
+          "mean": 0.8,
+          "low": 0.6,
+          "high": 0.95
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 35.55,
+      "answers": [
+        "fix: correct reference to timer handle",
+        "fix: limit login attempts when reaching lockout",
+        "fix: correct contributing step",
+        "feat: add parser: empty file parsing",
+        "area: rename width*height to width*height",
+        "fix: limit uploaded data size",
+        "feat: add dark theme for prefers-color-scheme",
+        "docs: update node version requirement",
+        "fix: correct temperature conversion at celsius",
+        "feat: add flag for verbose logging",
+        "fix: correct count when sending mail twice",
+        "improve: use connection context manager",
+        "fix: correct title like sql",
+        "feat: handle space as pause",
+        "fix: correct fastest way to start",
+        "test: cover: leap day",
+        "fix: correct length of buf in malloc",
+        "fix: correct shape representation",
+        "cache: fix: handle cached weather",
+        "fix: correct src dst in backup script"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.5,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.5,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.65,
+        "low": 0.5666666666666667,
+        "high": 0.725,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.025000000000000005,
+        "low": -0.09166666666666667,
+        "high": 0.03333333333333333,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.008333333333333342,
+        "low": -0.11666666666666667,
+        "high": 0.09166666666666665,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.8
+    },
+    "sft_200": {
+      "corrections": 200,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 4.140327334403992
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 4.03992822766304
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 2.5216886401176453
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.179737478494644
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.070330023765564
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.539533108472824
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.4744044542312622
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.7105490267276764
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.4760703295469284
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.6773734092712402
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.372047632932663
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.0082502514123917
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 0.90876804292202
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.0016168802976608
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.0422666668891907
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 0.8446794897317886
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.2709553688764572
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.6360232979059219
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 0.4764373078942299
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.3891039863228798
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.5865875408053398
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.683196634054184
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.400941364467144
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.6755680628120899
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.17481683380901814
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.13135646283626556
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.4052566587924957
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.5324422642588615
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 0.7039332576096058
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.22040710411965847
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.15735125867649913
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.22141364216804504
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.14112728310283273
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.048508398002013564
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.11747603723779321
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 0.019695445196703076
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.08156951214186847
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.18554125260561705
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.01313936070073396
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.036303417466115206
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.010546517907641828
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.009652205189922825
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.012503482372267172
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.011382082710042596
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.014775550735066645
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.0018385078510618769
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.0018508542998461053
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.0029525505378842354
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.011974423119681887
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.001166264271887485
+        },
+        {
+          "phase": "sft",
+          "step": 51,
+          "sft_loss": 0.0018766378889267799
+        },
+        {
+          "phase": "sft",
+          "step": 52,
+          "sft_loss": 0.0009438091437914409
+        },
+        {
+          "phase": "sft",
+          "step": 53,
+          "sft_loss": 0.0017697284056339413
+        },
+        {
+          "phase": "sft",
+          "step": 54,
+          "sft_loss": 0.0007271520444191992
+        },
+        {
+          "phase": "sft",
+          "step": 55,
+          "sft_loss": 0.00044466600229498
+        },
+        {
+          "phase": "sft",
+          "step": 56,
+          "sft_loss": 0.0011216345155844465
+        },
+        {
+          "phase": "sft",
+          "step": 57,
+          "sft_loss": 0.00033096104743890464
+        },
+        {
+          "phase": "sft",
+          "step": 58,
+          "sft_loss": 0.0007187965020420961
+        },
+        {
+          "phase": "sft",
+          "step": 59,
+          "sft_loss": 0.0006277698703343049
+        },
+        {
+          "phase": "sft",
+          "step": 60,
+          "sft_loss": 0.0005797267986054067
+        },
+        {
+          "phase": "sft",
+          "step": 61,
+          "sft_loss": 0.0007324346333916765
+        },
+        {
+          "phase": "sft",
+          "step": 62,
+          "sft_loss": 0.000847769741085358
+        },
+        {
+          "phase": "sft",
+          "step": 63,
+          "sft_loss": 0.0004680321435444057
+        },
+        {
+          "phase": "sft",
+          "step": 64,
+          "sft_loss": 0.09432013100740733
+        },
+        {
+          "phase": "sft",
+          "step": 65,
+          "sft_loss": 0.00036947414264432155
+        },
+        {
+          "phase": "sft",
+          "step": 66,
+          "sft_loss": 0.0003447312155913096
+        },
+        {
+          "phase": "sft",
+          "step": 67,
+          "sft_loss": 0.0003428615236771293
+        },
+        {
+          "phase": "sft",
+          "step": 68,
+          "sft_loss": 0.0004683184015448205
+        },
+        {
+          "phase": "sft",
+          "step": 69,
+          "sft_loss": 0.0005067365964350756
+        },
+        {
+          "phase": "sft",
+          "step": 70,
+          "sft_loss": 0.0009398991496709641
+        },
+        {
+          "phase": "sft",
+          "step": 71,
+          "sft_loss": 0.00046323124843183905
+        },
+        {
+          "phase": "sft",
+          "step": 72,
+          "sft_loss": 0.0003550760266080033
+        },
+        {
+          "phase": "sft",
+          "step": 73,
+          "sft_loss": 0.0007352832253673114
+        },
+        {
+          "phase": "sft",
+          "step": 74,
+          "sft_loss": 0.0003246535561629571
+        },
+        {
+          "phase": "sft",
+          "step": 75,
+          "sft_loss": 0.0005436894716694951
+        },
+        {
+          "phase": "sft",
+          "step": 76,
+          "sft_loss": 0.00141095510298328
+        },
+        {
+          "phase": "sft",
+          "step": 77,
+          "sft_loss": 0.009402112191310152
+        },
+        {
+          "phase": "sft",
+          "step": 78,
+          "sft_loss": 0.00022493734286399558
+        },
+        {
+          "phase": "sft",
+          "step": 79,
+          "sft_loss": 0.00022647582227364182
+        },
+        {
+          "phase": "sft",
+          "step": 80,
+          "sft_loss": 0.00017521438712719828
+        },
+        {
+          "phase": "sft",
+          "step": 81,
+          "sft_loss": 0.000343734587659128
+        },
+        {
+          "phase": "sft",
+          "step": 82,
+          "sft_loss": 0.0002459292063576868
+        },
+        {
+          "phase": "sft",
+          "step": 83,
+          "sft_loss": 0.0003553036985977087
+        },
+        {
+          "phase": "sft",
+          "step": 84,
+          "sft_loss": 0.0025509662118565757
+        },
+        {
+          "phase": "sft",
+          "step": 85,
+          "sft_loss": 0.00019716465976671316
+        },
+        {
+          "phase": "sft",
+          "step": 86,
+          "sft_loss": 0.0002414225964457728
+        },
+        {
+          "phase": "sft",
+          "step": 87,
+          "sft_loss": 0.00023057797443470918
+        },
+        {
+          "phase": "sft",
+          "step": 88,
+          "sft_loss": 0.00026375554807600565
+        },
+        {
+          "phase": "sft",
+          "step": 89,
+          "sft_loss": 0.00020046842837473378
+        },
+        {
+          "phase": "sft",
+          "step": 90,
+          "sft_loss": 0.00029291129612829536
+        },
+        {
+          "phase": "sft",
+          "step": 91,
+          "sft_loss": 0.00028281816048547626
+        },
+        {
+          "phase": "sft",
+          "step": 92,
+          "sft_loss": 0.00033772774258977734
+        },
+        {
+          "phase": "sft",
+          "step": 93,
+          "sft_loss": 0.0002069634101644624
+        },
+        {
+          "phase": "sft",
+          "step": 94,
+          "sft_loss": 0.00023990387489902787
+        },
+        {
+          "phase": "sft",
+          "step": 95,
+          "sft_loss": 0.0003428971394896507
+        },
+        {
+          "phase": "sft",
+          "step": 96,
+          "sft_loss": 0.00029436178010655567
+        },
+        {
+          "phase": "sft",
+          "step": 97,
+          "sft_loss": 0.0001998156039917376
+        },
+        {
+          "phase": "sft",
+          "step": 98,
+          "sft_loss": 0.0004516880726441741
+        },
+        {
+          "phase": "sft",
+          "step": 99,
+          "sft_loss": 0.00021550431119976565
+        },
+        {
+          "phase": "sft",
+          "step": 100,
+          "sft_loss": 0.0002064451364276465
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.9166666666666666,
+          "low": 0.8833333333333334,
+          "high": 0.95
+        },
+        "correct": {
+          "mean": 0.5,
+          "low": 0.3,
+          "high": 0.7
+        },
+        "format": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "imperative": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 38.35,
+      "answers": [
+        "fix: correct reference to timer handle",
+        "fix: limit login attempts to 5",
+        "fix: skip running make during contributing",
+        "test: cover: cover empty file when parsing",
+        "refactor: rename width height area",
+        "fix: handle uploaded data up to max size",
+        "fix: support dark theme when prefers-color-scheme is set",
+        "docs: update node version requirement",
+        "fix: use correct temperature conversion",
+        "feat: add verbose flag",
+        "fix: correct number of times mailer is delivered",
+        "fix: correct order of db connection",
+        "fix: correct punctuation in search",
+        "fix: handle space key to toggle pause",
+        "fix: correct readme start instruction",
+        "test: cover leap day occurrence",
+        "fix: handle null-terminated buffer when reading from mail",
+        "feat: allow square from rect",
+        "fix: handle cached weather data when available",
+        "fix: correct source directory path"
+      ],
+      "scores": [
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.7083333333333334,
+        "low": 0.6583333333333334,
+        "high": 0.7500000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": 0.03333333333333334,
+        "low": -0.016666666666666656,
+        "high": 0.08333333333333334,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.05,
+        "low": -0.008333333333333331,
+        "high": 0.10833333333333335,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_200": {
+      "corrections": 200,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 4.140327334403992
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 4.03992822766304
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 2.5216886401176453
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 2.179737478494644
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 2.070330023765564
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.539533108472824
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.4744044542312622
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.7105490267276764
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.4760703295469284
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.6773734092712402
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.372047632932663
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.0082502514123917
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 0.90876804292202
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.0016168802976608
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.0422666668891907
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 0.8446794897317886
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.2709553688764572
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 0.6360232979059219
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 0.4764373078942299
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.3891039863228798
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.5865875408053398
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.683196634054184
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.400941364467144
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.6755680628120899
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.17481683380901814
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.13135646283626556
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.4052566587924957
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.5324422642588615
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 0.7039332576096058
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.22040710411965847
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.15735125867649913
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.22141364216804504
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.14112728310283273
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.048508398002013564
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.11747603723779321
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 0.019695445196703076
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.08156951214186847
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.18554125260561705
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.01313936070073396
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.036303417466115206
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.010546517907641828
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.009652205189922825
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.012503482372267172
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.011382082710042596
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.014775550735066645
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.0018385078510618769
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.0018508542998461053
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.0029525505378842354
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.011974423119681887
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.001166264271887485
+        },
+        {
+          "phase": "sft",
+          "step": 51,
+          "sft_loss": 0.0018766378889267799
+        },
+        {
+          "phase": "sft",
+          "step": 52,
+          "sft_loss": 0.0009438091437914409
+        },
+        {
+          "phase": "sft",
+          "step": 53,
+          "sft_loss": 0.0017697284056339413
+        },
+        {
+          "phase": "sft",
+          "step": 54,
+          "sft_loss": 0.0007271520444191992
+        },
+        {
+          "phase": "sft",
+          "step": 55,
+          "sft_loss": 0.00044466600229498
+        },
+        {
+          "phase": "sft",
+          "step": 56,
+          "sft_loss": 0.0011216345155844465
+        },
+        {
+          "phase": "sft",
+          "step": 57,
+          "sft_loss": 0.00033096104743890464
+        },
+        {
+          "phase": "sft",
+          "step": 58,
+          "sft_loss": 0.0007187965020420961
+        },
+        {
+          "phase": "sft",
+          "step": 59,
+          "sft_loss": 0.0006277698703343049
+        },
+        {
+          "phase": "sft",
+          "step": 60,
+          "sft_loss": 0.0005797267986054067
+        },
+        {
+          "phase": "sft",
+          "step": 61,
+          "sft_loss": 0.0007324346333916765
+        },
+        {
+          "phase": "sft",
+          "step": 62,
+          "sft_loss": 0.000847769741085358
+        },
+        {
+          "phase": "sft",
+          "step": 63,
+          "sft_loss": 0.0004680321435444057
+        },
+        {
+          "phase": "sft",
+          "step": 64,
+          "sft_loss": 0.09432013100740733
+        },
+        {
+          "phase": "sft",
+          "step": 65,
+          "sft_loss": 0.00036947414264432155
+        },
+        {
+          "phase": "sft",
+          "step": 66,
+          "sft_loss": 0.0003447312155913096
+        },
+        {
+          "phase": "sft",
+          "step": 67,
+          "sft_loss": 0.0003428615236771293
+        },
+        {
+          "phase": "sft",
+          "step": 68,
+          "sft_loss": 0.0004683184015448205
+        },
+        {
+          "phase": "sft",
+          "step": 69,
+          "sft_loss": 0.0005067365964350756
+        },
+        {
+          "phase": "sft",
+          "step": 70,
+          "sft_loss": 0.0009398991496709641
+        },
+        {
+          "phase": "sft",
+          "step": 71,
+          "sft_loss": 0.00046323124843183905
+        },
+        {
+          "phase": "sft",
+          "step": 72,
+          "sft_loss": 0.0003550760266080033
+        },
+        {
+          "phase": "sft",
+          "step": 73,
+          "sft_loss": 0.0007352832253673114
+        },
+        {
+          "phase": "sft",
+          "step": 74,
+          "sft_loss": 0.0003246535561629571
+        },
+        {
+          "phase": "sft",
+          "step": 75,
+          "sft_loss": 0.0005436894716694951
+        },
+        {
+          "phase": "sft",
+          "step": 76,
+          "sft_loss": 0.00141095510298328
+        },
+        {
+          "phase": "sft",
+          "step": 77,
+          "sft_loss": 0.009402112191310152
+        },
+        {
+          "phase": "sft",
+          "step": 78,
+          "sft_loss": 0.00022493734286399558
+        },
+        {
+          "phase": "sft",
+          "step": 79,
+          "sft_loss": 0.00022647582227364182
+        },
+        {
+          "phase": "sft",
+          "step": 80,
+          "sft_loss": 0.00017521438712719828
+        },
+        {
+          "phase": "sft",
+          "step": 81,
+          "sft_loss": 0.000343734587659128
+        },
+        {
+          "phase": "sft",
+          "step": 82,
+          "sft_loss": 0.0002459292063576868
+        },
+        {
+          "phase": "sft",
+          "step": 83,
+          "sft_loss": 0.0003553036985977087
+        },
+        {
+          "phase": "sft",
+          "step": 84,
+          "sft_loss": 0.0025509662118565757
+        },
+        {
+          "phase": "sft",
+          "step": 85,
+          "sft_loss": 0.00019716465976671316
+        },
+        {
+          "phase": "sft",
+          "step": 86,
+          "sft_loss": 0.0002414225964457728
+        },
+        {
+          "phase": "sft",
+          "step": 87,
+          "sft_loss": 0.00023057797443470918
+        },
+        {
+          "phase": "sft",
+          "step": 88,
+          "sft_loss": 0.00026375554807600565
+        },
+        {
+          "phase": "sft",
+          "step": 89,
+          "sft_loss": 0.00020046842837473378
+        },
+        {
+          "phase": "sft",
+          "step": 90,
+          "sft_loss": 0.00029291129612829536
+        },
+        {
+          "phase": "sft",
+          "step": 91,
+          "sft_loss": 0.00028281816048547626
+        },
+        {
+          "phase": "sft",
+          "step": 92,
+          "sft_loss": 0.00033772774258977734
+        },
+        {
+          "phase": "sft",
+          "step": 93,
+          "sft_loss": 0.0002069634101644624
+        },
+        {
+          "phase": "sft",
+          "step": 94,
+          "sft_loss": 0.00023990387489902787
+        },
+        {
+          "phase": "sft",
+          "step": 95,
+          "sft_loss": 0.0003428971394896507
+        },
+        {
+          "phase": "sft",
+          "step": 96,
+          "sft_loss": 0.00029436178010655567
+        },
+        {
+          "phase": "sft",
+          "step": 97,
+          "sft_loss": 0.0001998156039917376
+        },
+        {
+          "phase": "sft",
+          "step": 98,
+          "sft_loss": 0.0004516880726441741
+        },
+        {
+          "phase": "sft",
+          "step": 99,
+          "sft_loss": 0.00021550431119976565
+        },
+        {
+          "phase": "sft",
+          "step": 100,
+          "sft_loss": 0.0002064451364276465
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931450963020325,
+          "margin": 4.1484832763671875e-05,
+          "preference_accuracy": 0.5
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.46495603024959564,
+          "margin": 5.374119758605957,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.2553624603897333,
+          "margin": 14.1139497756958,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.14007113501429558,
+          "margin": 24.498053550720215,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.0904147238470614,
+          "margin": 30.575589179992676,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.039099587593227625,
+          "margin": 34.231353759765625,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.012794737587682903,
+          "margin": 46.224915504455566,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 8,
+          "dpo_loss": 0.018239849312521983,
+          "margin": 54.87392234802246,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 9,
+          "dpo_loss": 0.01482535814284347,
+          "margin": 49.12171268463135,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "dpo_loss": 0.004048178661264501,
+          "margin": 87.09449577331543,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "kl": 0.0008920266991481185
+        },
+        {
+          "phase": "dpo",
+          "step": 11,
+          "dpo_loss": 0.0015399383228213992,
+          "margin": 74.35618686676025,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 12,
+          "dpo_loss": 0.0013921674667471962,
+          "margin": 81.77634620666504,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "dpo_loss": 0.0006977664718306187,
+          "margin": 86.60536003112793,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 14,
+          "dpo_loss": 0.0004300317850720603,
+          "margin": 83.11752128601074,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 15,
+          "dpo_loss": 0.00038239705148157555,
+          "margin": 103.35001754760742,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 16,
+          "dpo_loss": 0.00018796439189827652,
+          "margin": 93.79068374633789,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 17,
+          "dpo_loss": 0.0003085507787954356,
+          "margin": 107.80930137634277,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 18,
+          "dpo_loss": 7.935021631055861e-05,
+          "margin": 98.06343650817871,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 19,
+          "dpo_loss": 2.3622030065340027e-05,
+          "margin": 130.50048828125,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "dpo_loss": 0.00010717241169166947,
+          "margin": 115.59527778625488,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "kl": 0.007471991237252951
+        },
+        {
+          "phase": "dpo",
+          "step": 21,
+          "dpo_loss": 3.700554713415016e-05,
+          "margin": 124.70721626281738,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 22,
+          "dpo_loss": 9.934173970682636e-05,
+          "margin": 129.02575874328613,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 23,
+          "dpo_loss": 5.006919692807088e-05,
+          "margin": 117.37730407714844,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 24,
+          "dpo_loss": 6.094984423500073e-06,
+          "margin": 163.76550102233887,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 25,
+          "dpo_loss": 8.477495939018809e-05,
+          "margin": 101.90089797973633,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 26,
+          "dpo_loss": 5.827068631558685e-06,
+          "margin": 148.6225700378418,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 27,
+          "dpo_loss": 4.397283058376472e-05,
+          "margin": 156.4078483581543,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 28,
+          "dpo_loss": 1.2303733877880307e-05,
+          "margin": 151.88912200927734,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 29,
+          "dpo_loss": 2.6286667720839055e-06,
+          "margin": 203.57286071777344,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 30,
+          "dpo_loss": 2.7897338077120803e-06,
+          "margin": 152.2914695739746,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 30,
+          "kl": 0.01641002483665943
+        },
+        {
+          "phase": "dpo",
+          "step": 31,
+          "dpo_loss": 7.12076011275542e-05,
+          "margin": 116.90457153320312,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 32,
+          "dpo_loss": 6.169032316732936e-06,
+          "margin": 158.2173843383789,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 33,
+          "dpo_loss": 2.00419308278299e-05,
+          "margin": 124.72649002075195,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 34,
+          "dpo_loss": 2.6298433785099107e-06,
+          "margin": 154.23664093017578,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 35,
+          "dpo_loss": 1.3754436306492174e-06,
+          "margin": 189.55007553100586,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 36,
+          "dpo_loss": 1.3107326343217256e-06,
+          "margin": 164.74014282226562,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 37,
+          "dpo_loss": 1.3943822866915e-06,
+          "margin": 168.39023971557617,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 38,
+          "dpo_loss": 2.2978838636607203e-05,
+          "margin": 202.11435508728027,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 39,
+          "dpo_loss": 2.4044945888223272e-05,
+          "margin": 173.50978469848633,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 40,
+          "dpo_loss": 7.996727919519497e-06,
+          "margin": 157.2027931213379,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 40,
+          "kl": 0.022676844149827957
+        },
+        {
+          "phase": "dpo",
+          "step": 41,
+          "dpo_loss": 6.353625167321297e-06,
+          "margin": 120.65994644165039,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 42,
+          "dpo_loss": 4.096904366701626e-06,
+          "margin": 152.0929412841797,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 43,
+          "dpo_loss": 1.9149636460878347e-05,
+          "margin": 169.7270393371582,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 44,
+          "dpo_loss": 7.84959762878401e-06,
+          "margin": 130.5511646270752,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 45,
+          "dpo_loss": 6.6077340449867406e-06,
+          "margin": 164.79185104370117,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 46,
+          "dpo_loss": 3.460649412681126e-06,
+          "margin": 194.60147666931152,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 47,
+          "dpo_loss": 2.546414400747543e-05,
+          "margin": 134.25114631652832,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 48,
+          "dpo_loss": 9.886524624388169e-06,
+          "margin": 163.94271850585938,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 49,
+          "dpo_loss": 1.08570071266257e-06,
+          "margin": 207.19601821899414,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 50,
+          "dpo_loss": 2.6679368842021426e-06,
+          "margin": 171.5907440185547,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 50,
+          "kl": 0.025516197085380554
+        },
+        {
+          "phase": "dpo",
+          "step": 50,
+          "kl": 0.025516197085380554
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.9,
+          "low": 0.8416666666666666,
+          "high": 0.95
+        },
+        "correct": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "format": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "type": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "imperative": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "no_full_stop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 32.7,
+      "answers": [
+        "feat: track timer handle",
+        "fix: limit login attempts when reaching max",
+        "fix: explain how to run tests",
+        "test: cover empty file parsing",
+        "feat: add area calculation",
+        "fix: handle uploaded data up to max size",
+        "feat: support dark theme",
+        "docs: upgrade node required",
+        "fix: correct temperature conversion",
+        "feat: allow setting verbose",
+        "fix: correct number of mail deliveries",
+        "fix: account for sqlalchemy connections",
+        "fix: correct term interpolation in search",
+        "feat: support toggle pause on space",
+        "fix: correct readme start",
+        "test: cover missing next_day for leap year",
+        "fix: handle length of buf when malloc",
+        "feat: allow square from rect",
+        "cache: handle fetched weather",
+        "fix: correct source order in backup"
+      ],
+      "scores": [
+        0.8333333333333334,
+        0.8333333333333334,
+        0.6666666666666666,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        0.5,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.6916666666666667,
+        "low": 0.6333333333333334,
+        "high": 0.7416666666666667,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": 0.016666666666666663,
+        "low": -0.04166666666666667,
+        "high": 0.07499999999999998,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": 0.033333333333333326,
+        "low": -0.05,
+        "high": 0.10833333333333332,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.8
+    }
+  }
+}
