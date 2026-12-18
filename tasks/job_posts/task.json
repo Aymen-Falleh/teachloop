@@ -1,0 +1,11 @@
+{
+  "name": "job_posts",
+  "title": "Job post to summary",
+  "instruction": "Summarise this job post in four lines: Role, Level, Skills and Red flags.",
+  "rules": [
+    "Write exactly four lines that start with 'Role:', 'Level:', 'Skills:' and 'Red flags:', in that order.",
+    "Level is one of: intern, junior, mid, senior, not stated.",
+    "List at most five skills, separated by commas, and only skills named in the post.",
+    "Write 'none' if there are no red flags."
+  ]
+}

@@ -1,0 +1,20 @@
+{"input": "What is a firewall?", "expected": {"topic": ["network", "traffic", "computer"]}}
+{"input": "How does a hash table find things so fast?", "expected": {"topic": ["key", "hash"]}}
+{"input": "What is recursion?", "expected": {"topic": ["itself", "call"]}}
+{"input": "Why do programs need a compiler?", "expected": {"topic": ["code", "machine"]}}
+{"input": "What does a load balancer do?", "expected": {"topic": ["server", "request"]}}
+{"input": "What is an API?", "expected": {"topic": ["program", "request", "service"]}}
+{"input": "What is a race condition?", "expected": {"topic": ["same time", "order", "at once"]}}
+{"input": "How does caching make a website faster?", "expected": {"topic": ["copy", "store", "stored", "save"]}}
+{"input": "What is version control?", "expected": {"topic": ["change", "version"]}}
+{"input": "What is overfitting in machine learning?", "expected": {"topic": ["data", "example", "memor"]}}
+{"input": "What is a container, like in Docker?", "expected": {"topic": ["app", "software"]}}
+{"input": "How does public key encryption work?", "expected": {"topic": ["key"]}}
+{"input": "What is latency?", "expected": {"topic": ["delay", "time", "wait"]}}
+{"input": "What is a database index?", "expected": {"topic": ["find", "search", "look"]}}
+{"input": "Why do computers use binary?", "expected": {"topic": ["two", "on", "off"]}}
+{"input": "What is a neural network?", "expected": {"topic": ["learn", "layer"]}}
+{"input": "What is technical debt?", "expected": {"topic": ["code", "later"]}}
+{"input": "What does DNS do?", "expected": {"topic": ["name", "address"]}}
+{"input": "What is a memory leak?", "expected": {"topic": ["memory"]}}
+{"input": "What is an operating system?", "expected": {"topic": ["program", "hardware", "computer"]}}

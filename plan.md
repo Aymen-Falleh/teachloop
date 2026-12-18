@@ -42,7 +42,7 @@ Training is never real time. The current version keeps answering throughout.
 2. Support replies in a company style (rule checks and a judge)
 3. Job post to summary (taught with about 50 real corrections)
 4. Git diff to commit message (format checks and a judge)
-5. Simple explanations (preference based, hardest to score)
+5. Simple explanations (taught with real corrections, hardest to score)
 
 Scripted corrections are always labelled as simulated.
 
