@@ -14,7 +14,8 @@ COUNTS = [10, 25, 50, 100, 200]
 def main(project: Path, output: Path) -> None:
     require_gpu()
     data = project / "data.json"
-    name = json.loads(data.read_text())["task"] if data.exists() else "email_json"
+    settings = json.loads(data.read_text()) if data.exists() else {}
+    name, seed = settings.get("task", "email_json"), settings.get("seed", 0)
     folder = project / "tasks" / name
     model, tokenizer = load(STUDENT)
     model = check_memory(model, tokenizer, RoundConfig(kl_limit=float("inf")))
@@ -23,13 +24,13 @@ def main(project: Path, output: Path) -> None:
         tokenizer,
         task=json.loads((folder / "task.json").read_text(encoding="utf-8")),
         score=importlib.import_module(f"tasks.{name}.scoring").score,
-        examples=importlib.import_module(f"tasks.{name}.simulate").simulate(400),
+        examples=importlib.import_module(f"tasks.{name}.simulate").simulate(400, seed),
         heldout=[
             json.loads(line)
             for line in (folder / "heldout.jsonl").read_text(encoding="utf-8").splitlines()
         ],
         counts=COUNTS,
-        config=RoundConfig(),
+        config=RoundConfig(seed=seed),
         output=output,
         log=lambda entry: print(json.dumps(entry), flush=True),
     )
