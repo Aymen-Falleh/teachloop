@@ -173,6 +173,54 @@ def test_round_must_beat_what_the_user_gets_today(tmp_path):
             assert all(e["current"].startswith(expected) for e in data["heldout"])
 
 
+def test_corrections_are_shown_until_a_version_has_learned_them(tmp_path):
+    jobs = FakeJobs()
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        url = f"/api/tasks/{task_id}"
+
+        def correct(text, rule=None):
+            body = {"answer": f"right {text}", "rule": rule}
+            client.post(f"/api/messages/{ask(client, task_id, text)['id']}/correction", json=body)
+
+        def prompt():
+            return json.loads(ask(client, task_id, "question")["prompt"])
+
+        correct("email 25", "Be brief.")  # pair 26, so it is for training
+        heldout = {p["input"] for p in split_pairs(client.get(f"{url}/pairs").json())[1]}
+        before = prompt()
+        shown = [m["content"] for m in before if m["role"] == "user"][:-1]
+        assert shown == ["email 20", "email 21", "email 22", "email 23", "email 25"]
+        assert not heldout & set(shown)
+        assert before[-2] == {"role": "assistant", "content": "right email 25"}
+        assert "Be brief." in before[0]["content"]
+
+        client.post(f"{url}/rounds")
+        version = wait_for(client, task_id, "live")
+        assert [m["content"] for m in prompt()] == ["Extract the details.", "question"]
+        assert client.get(url).json()["learned_rules"] == ["Be brief."]
+
+        correct("email 26", "Use JSON.")
+        after = prompt()
+        assert [m["content"] for m in after[1:]] == ["email 26", "right email 26", "question"]
+        assert "Use JSON." in after[0]["content"] and "Be brief." not in after[0]["content"]
+
+        client.post(f"{url}/rollback", json={"version_id": None})
+        assert "Be brief." in prompt()[0]["content"], "the original model has learned nothing"
+        client.post(f"{url}/rollback", json={"version_id": version["id"]})
+        assert "Be brief." not in prompt()[0]["content"]
+
+
+def test_very_long_corrections_are_not_shown(tmp_path):
+    with open_app(tmp_path, FakeJobs()) as client:
+        task_id = teach(client, count=0)
+        for text in ("x" * 5000, "short"):
+            message = ask(client, task_id, text)
+            client.post(f"/api/messages/{message['id']}/correction", json={"answer": "fine"})
+        assert client.get(f"/api/tasks/{task_id}").json()["examples_shown"] == 1
+
+
 def test_teacher_examples_need_a_human_check_before_training(tmp_path):
     written = [{"input": f"new {i}", "chosen": "good", "rejected": "bad"} for i in range(15)]
     jobs = FakeJobs(pairs=written)
