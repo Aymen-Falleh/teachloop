@@ -4,10 +4,14 @@ from pathlib import Path
 
 import pytest
 
+from evaluation import simulated_user
 from tasks.commit_messages import scoring as commits
 from tasks.commit_messages.simulate import simulate
 from tasks.explanations import scoring as explanations
+from tasks.explanations.simulate import simulate as simulate_questions
 from tasks.job_posts import scoring as jobs
+from tasks.job_posts.simulate import ROLES
+from tasks.job_posts.simulate import simulate as simulate_posts
 
 TASKS = Path(__file__).parent.parent / "tasks"
 
@@ -98,3 +102,29 @@ EXPLANATION = (
 def test_explanation_checks(old, new, problems):
     answer = EXPLANATION.replace(old, new, 1)
     assert failed(explanations.score(answer, {"topic": ["copy"]})) == problems
+
+
+def test_simulated_job_summaries_follow_the_rules():
+    examples = simulate_posts(400)
+    for example in examples:
+        result = jobs.score(example["answer"], example["expected"])
+        assert result["correct"] == 1, (example, result)
+        assert all(skill in example["input"] for skill in example["expected"]["skills"])
+    separate = heldout("job_posts")
+    assert not {e["input"] for e in examples} & {e["input"] for e in separate}
+    assert not {r.lower() for r in ROLES} & {e["expected"]["role"] for e in separate}
+
+
+def test_practice_questions_are_separate_from_the_test_questions():
+    questions = {e["input"] for e in simulate_questions(1000)}
+    assert len(questions) == 210
+    assert not questions & {e["input"] for e in heldout("explanations")}
+
+
+def test_teacher_answers_that_break_a_rule_are_dropped(monkeypatch):
+    replies = [EXPLANATION, EXPLANATION.replace("In short,", "So")]
+    monkeypatch.setattr(simulated_user, "generate", lambda *args, **settings: replies)
+    examples = [{"input": q, "expected": {"topic": ["copy"]}} for q in ("a", "b")]
+    task = {"instruction": "Explain.", "rules": []}
+    kept = simulated_user.write_answers(None, None, task, explanations.score, examples)
+    assert [(e["input"], e["answer"]) for e in kept] == [("a", EXPLANATION)]
