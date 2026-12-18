@@ -5,7 +5,8 @@ from collections.abc import Callable
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from evaluation.generate import generate, task_messages
+from evaluation.generate import generate
+from evaluation.prompts import task_messages
 from evaluation.score import bootstrap_interval, gate, mean
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round

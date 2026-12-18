@@ -12,7 +12,7 @@ import httpx
 from backend.llama import stream_tokens
 from backend.serving import LaunchError, Router, Version, file_sha256
 from backend.store import Store
-from evaluation.generate import task_messages
+from evaluation.prompts import task_messages
 from evaluation.score import gate
 
 logger = logging.getLogger(__name__)

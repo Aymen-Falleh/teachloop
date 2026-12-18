@@ -5,7 +5,8 @@ import pytest
 import torch
 
 from evaluation.experiment import collect_corrections, run_experiment
-from evaluation.generate import generate, task_messages
+from evaluation.generate import generate
+from evaluation.prompts import task_messages
 from tasks.email_json.scoring import score
 from tasks.email_json.simulate import simulate
 from tests.tiny import ByteTokenizer, tiny_model
