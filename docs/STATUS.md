@@ -10,7 +10,7 @@ Last updated: 2026-12-18
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
 | 6. Web app | Not started |
-| 7. Resume package | Not started |
+| 7. Resume package | Started: support replies task ready. Three tasks, README, threat model and demo left |
 
 There are no real training results yet.
 
@@ -33,7 +33,8 @@ There are no real training results yet.
 
 ## Known problems
 
-- The laptop's connection was very slow on 2026-12-18, so `uv sync` and the
-  model downloads take a long time.
+- The laptop's connection was very slow on 2026-12-18, so `uv sync`
+  times out there. CI tests the locked environment. The model download resumes
+  with `curl -C -`.
 - The Kaggle CLI package misses a dependency. Install it with
   `uv tool install --with six kaggle`.
