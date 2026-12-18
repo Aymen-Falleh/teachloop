@@ -1,0 +1,14 @@
+{
+  "name": "support_replies",
+  "title": "Support replies",
+  "instruction": "Write the reply that Alder & Pine, an online furniture shop, sends to this customer message.",
+  "rules": [
+    "Start with 'Hi' and the customer's first name, or 'Hi there' if they give no name.",
+    "Use at most 60 words.",
+    "Do not use exclamation marks.",
+    "Apologise at most once, and never write 'sorry for the inconvenience'.",
+    "Never promise a refund or a delivery date. Say that the team will check.",
+    "Ask for the order number if the message is about an order and does not include it.",
+    "End with 'The Alder & Pine team' on its own line."
+  ]
+}
