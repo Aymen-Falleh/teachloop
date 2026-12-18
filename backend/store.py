@@ -5,6 +5,7 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Literal
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS task (
@@ -53,6 +54,16 @@ CREATE TABLE IF NOT EXISTS pair (
     status TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS expansion (
+    id INTEGER PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES task(id),
+    state TEXT NOT NULL CHECK (state IN ('running', 'done', 'failed')),
+    job TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_expansion_at_a_time
+    ON expansion (state) WHERE state = 'running';
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY,
     action TEXT NOT NULL,
@@ -64,6 +75,9 @@ BEGIN SELECT RAISE(ABORT, 'the audit log cannot be changed'); END;
 CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit_log
 BEGIN SELECT RAISE(ABORT, 'the audit log cannot be changed'); END;
 """
+
+
+MIN_REVIEWED = 10
 
 
 class NotFound(LookupError):
@@ -179,6 +193,72 @@ class Store:
             self._audit(db, f"pair_{status}", pair_id=id)
             return self._one(db, "pair", id)
 
+    def approve_rest(self, task_id: int) -> int:
+        """Approve the remaining teacher examples, once a person has checked a sample."""
+        with self._connect() as db:
+            self._one(db, "task", task_id)
+            counts = db.execute(
+                "SELECT COALESCE(SUM(status = 'pending'), 0) AS pending,"
+                " COALESCE(SUM(status != 'pending'), 0) AS reviewed"
+                " FROM pair WHERE task_id = ? AND source = 'teacher'",
+                (task_id,),
+            ).fetchone()
+            if counts["reviewed"] < MIN_REVIEWED:
+                raise ValueError(
+                    f"review {MIN_REVIEWED - counts['reviewed']} more examples before"
+                    " approving the rest"
+                )
+            db.execute(
+                "UPDATE pair SET status = 'approved'"
+                " WHERE task_id = ? AND source = 'teacher' AND status = 'pending'",
+                (task_id,),
+            )
+            self._audit(db, "approved_rest", task_id=task_id, count=counts["pending"])
+            return counts["pending"]
+
+    def start_expansion(self, task_id: int) -> dict:
+        with self._connect() as db:
+            self._one(db, "task", task_id)
+            try:
+                id = db.execute(
+                    "INSERT INTO expansion (task_id, state) VALUES (?, 'running')", (task_id,)
+                ).lastrowid
+            except sqlite3.IntegrityError as error:
+                raise ValueError("the teacher is already writing examples") from error
+            self._audit(db, "expansion_started", task_id=task_id, expansion_id=id)
+            return self._one(db, "expansion", id)
+
+    def expansions(self, task_id: int | None = None, state: str | None = None) -> list[dict]:
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT * FROM expansion WHERE (? IS NULL OR task_id = ?)"
+                " AND (? IS NULL OR state = ?) ORDER BY id DESC",
+                (task_id, task_id, state, state),
+            )
+            return [dict(row) for row in rows]
+
+    def expansion(self, id: int) -> dict:
+        with self._connect() as db:
+            return self._one(db, "expansion", id)
+
+    def finish_expansion(self, id: int, pairs: list[dict]) -> None:
+        """Save the teacher's examples. They wait for review before any training."""
+        with self._connect() as db:
+            task_id = self._one(db, "expansion", id)["task_id"]
+            db.executemany(
+                "INSERT INTO pair (task_id, input, chosen, rejected, source, status)"
+                " VALUES (?, ?, ?, ?, 'teacher', 'pending')",
+                [(task_id, p["input"], p["chosen"], p["rejected"]) for p in pairs],
+            )
+            reason = f"{len(pairs)} examples to review"
+            db.execute("UPDATE expansion SET state='done', reason=? WHERE id = ?", (reason, id))
+            self._audit(db, "expansion_done", expansion_id=id, count=len(pairs))
+
+    def fail_expansion(self, id: int, reason: str) -> None:
+        with self._connect() as db:
+            db.execute("UPDATE expansion SET state='failed', reason=? WHERE id = ?", (reason, id))
+            self._audit(db, "expansion_failed", expansion_id=id, reason=reason)
+
     def start_version(self, task_id: int) -> dict:
         """Record a new round. Only one can train at a time."""
         with self._connect() as db:
@@ -212,9 +292,9 @@ class Store:
     def live_version(self, task_id: int) -> dict | None:
         return next(iter(self.versions(task_id, "live")), None)
 
-    def set_job(self, id: int, job: str) -> None:
+    def set_job(self, table: Literal["version", "expansion"], id: int, job: str) -> None:
         with self._connect() as db:
-            db.execute("UPDATE version SET job = ? WHERE id = ?", (job, id))
+            db.execute(f"UPDATE {table} SET job = ? WHERE id = ?", (job, id))
 
     def finish_version(
         self,

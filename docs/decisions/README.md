@@ -1,0 +1,54 @@
+# Decisions
+
+Short records of what we chose and why.
+
+## 1. DPO instead of PPO or GRPO
+
+Feedback arrives as pairs: the model's answer and the user's correction. DPO
+learns from pairs directly. PPO needs a separate reward model and GRPO needs a
+reward for each answer.
+
+## 2. Rounds in the background, not continuous training
+
+A few corrections are mostly noise. Rounds collect enough feedback, train away
+from the chat, and test the result before anyone uses it.
+
+## 3. The rejected answer is the model's own answer
+
+Corrections fix what the model really said. Invented mistakes would teach it to
+avoid errors it does not make. Teacher examples follow the same rule.
+
+## 4. A teacher writes extra examples, and a person checks them
+
+One person cannot write hundreds of corrections. The teacher adds similar
+examples, which makes part of the data AI-made, so it is labelled `teacher`. At
+least 10 must be reviewed before the rest can be approved. The teacher stays only
+if experiments show that it helps.
+
+## 5. A new version must clearly win
+
+Every fifth human correction is kept for testing and never trained on or shown
+to the teacher. The new version goes live only if the 95% interval of its gain
+is above zero. With few test examples this rejects some real improvements, which
+we prefer to accepting a lucky one.
+
+The version to beat is the one the user chats with, including its prompt rules.
+Its answers come from the quantized model on the laptop, while the new version is
+tested at full precision on Kaggle, so a small part of the difference can come
+from quantization.
+
+## 6. llama.cpp on the laptop, one process per version
+
+The laptop has no usable GPU. A separate process per version makes the switch
+simple: start the new one, check its health, send it new messages, and stop the
+old one when its last answer is finished.
+
+## 7. SQLite, and no Kafka, Redis or Ray
+
+One person uses the app on one computer. The extra systems in the original brief
+would add work without solving a problem we have.
+
+## 8. The app has no login
+
+It listens on this computer only and refuses requests from other websites. It
+must not be exposed to a network without adding one.

@@ -10,9 +10,11 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
+from backend.llama import stream_tokens
 from backend.rounds import BASE, Rounds, as_version
 from backend.serving import LaunchError, Router
 from backend.store import NotFound, Store
+from evaluation.generate import task_messages
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
@@ -42,31 +44,6 @@ class Review(Body):
 
 class Rollback(Body):
     version_id: int | None  # null means the original model
-
-
-def build_prompt(task: dict, text: str) -> list[dict[str, str]]:
-    """Every message stands alone: a task turns one input into one answer."""
-    system = task["instruction"]
-    if task["rules"]:
-        system += "\n\nRules:\n" + "\n".join(f"- {rule}" for rule in task["rules"])
-    return [{"role": "system", "content": system}, {"role": "user", "content": text}]
-
-
-async def stream_tokens(url: str, prompt: list[dict[str, str]]) -> AsyncIterator[str]:
-    body = {"messages": prompt, "stream": True, "temperature": 0, "max_tokens": 512}
-    timeout = httpx.Timeout(10, read=120)
-    async with (
-        httpx.AsyncClient(timeout=timeout) as client,
-        client.stream("POST", f"{url}/v1/chat/completions", json=body) as response,
-    ):
-        response.raise_for_status()
-        async for line in response.aiter_lines():
-            data = line.removeprefix("data: ")
-            if data == line or data == "[DONE]":
-                continue
-            choices = json.loads(data).get("choices")
-            if choices and (token := choices[0]["delta"].get("content")):
-                yield token
 
 
 def event(name: str, data: dict) -> str:
@@ -120,7 +97,8 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
 
     @app.post("/api/tasks/{task_id}/messages")
     def chat(task_id: int, body: ChatInput) -> StreamingResponse:
-        prompt = build_prompt(store.task(task_id), body.text)
+        # Every message stands alone: a task turns one input into one answer.
+        prompt = task_messages(store.task(task_id), body.text, with_rules=True)
 
         async def events() -> AsyncIterator[str]:
             answer = ""
@@ -166,6 +144,25 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
     async def start_round(task_id: int) -> dict:
         try:
             return rounds.start(task_id)
+        except ValueError as error:
+            raise HTTPException(409, str(error)) from error
+
+    @app.post("/api/tasks/{task_id}/expansions", status_code=202)
+    async def expand(task_id: int) -> dict:
+        try:
+            return rounds.expand(task_id)
+        except ValueError as error:
+            raise HTTPException(409, str(error)) from error
+
+    @app.get("/api/tasks/{task_id}/expansions")
+    def list_expansions(task_id: int) -> list[dict]:
+        store.task(task_id)
+        return store.expansions(task_id)
+
+    @app.post("/api/tasks/{task_id}/pairs/approve-rest")
+    def approve_rest(task_id: int) -> dict:
+        try:
+            return {"approved": store.approve_rest(task_id)}
         except ValueError as error:
             raise HTTPException(409, str(error)) from error
 
