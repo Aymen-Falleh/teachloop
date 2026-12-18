@@ -27,12 +27,33 @@ corrections are simulated. Each trained model gets only the short prompt.
 - A new version has to beat that stronger prompt before it goes live.
 - What training still offers is a shorter prompt, and a higher score on some tasks.
 
-## Why DPO may struggle here
+## What the teacher and DPO each add
 
-The rejected answers come from the model before SFT. After SFT, the model already avoids
-those mistakes, so the DPO loss falls to almost zero and the pairs teach little. This is
-an explanation to test, not a finding. One test is to collect corrections from a model
-that was already trained, as happens in a second round.
+The first full round in the real app used 24 corrections and 226 teacher examples. The
+gate rejected the result. A check on all 40 test emails agreed: 72% of fields right,
+against 93% for the prompt in use. This experiment trained on the same data in every
+combination, with two seeds each:
+
+| Trained on | Method | Score | Fully correct |
+|---|---|---|---|
+| Not trained, rules and 5 examples in prompt | | 92% | 62% |
+| 24 corrections | SFT | 77% and 78% | 20% and 28% |
+| 24 corrections | SFT + DPO | 60% and 61% | 0% and 2% |
+| 24 corrections + 226 teacher examples | SFT | **97% and 98%** | **85% and 90%** |
+| 24 corrections + 226 teacher examples | SFT + DPO | 77% and 82% | 25% and 38% |
+
+[Raw data](teacher_and_dpo.json)
+
+- **The teacher's examples add about 20 points.** They stay.
+- **DPO costs 15 to 20 points.** App rounds now use SFT only.
+
+With DPO the model leaves the name empty in 23 to 39 of 40 emails. In many pairs the
+rejected answer has an invented name, such as "Customer", and the right one has none. DPO
+seems to learn "avoid names" instead of "avoid invented names". The KL limit did not catch
+this: KL stayed below 0.1. Only the test on held-out examples did.
+
+DPO was tried with one setting (beta 0.1, learning rate 2e-5, one pass). A gentler setting
+might work, and it was not tested.
 
 ## Limits
 

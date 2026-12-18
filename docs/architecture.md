@@ -15,7 +15,7 @@ flowchart LR
     end
     subgraph Kaggle GPU
         Teacher[Teacher model<br/>writes similar examples]
-        Train[Training round<br/>SFT then DPO]
+        Train[Training round<br/>SFT with LoRA]
         Eval[Held-out evaluation]
         Train --> Eval
     end
@@ -45,7 +45,7 @@ sequenceDiagram
     U->>B: approve a sample
     B->>K: train and evaluate
     Note over U,V1: chat continues on version 1
-    K-->>B: adapter, scores, KL, checksum
+    K-->>B: adapter, scores, checksum
     B->>B: eval gate
 ```
 
@@ -54,7 +54,7 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
     [*] --> Training
-    Training --> Failed: job error or KL limit
+    Training --> Failed: job error
     Training --> Rejected: not clearly better
     Training --> Ready: better on held-out examples
     Ready --> Live: checksum and health check pass

@@ -17,9 +17,9 @@ corrections beats rules in the prompt. DPO did not improve on SFT for that task.
 
 ## Next
 
-1. Run the whole journey in the real app: chat, corrections, teacher, round, switch.
-2. Decide if DPO stays on by default. It did not reliably help.
-3. Results for the commit message task, demo video, resume bullets.
+1. Demo video and resume bullets.
+2. The owner teaches the job post task in the app.
+3. Optional: try gentler DPO settings, or DPO on corrections of an already trained model.
 
 ## Needed from the owner
 
