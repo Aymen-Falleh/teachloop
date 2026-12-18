@@ -1,6 +1,6 @@
 # Results
 
-Three runs on 2026-12-18, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
+Four runs on 2026-12-18, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
 corrections are simulated. Each trained model gets only the short prompt.
 
 ![Email to JSON, seed 1](email_json_seed1.svg)
@@ -11,10 +11,12 @@ corrections are simulated. Each trained model gets only the short prompt.
 
 1. **Training beats rules in the prompt from 50 corrections on**, by 16 to 18 points
    with SFT in both email runs, and by 9 to 14 points for support replies.
+   For commit messages it does not: no version is clearly better than the prompt.
 2. **Five worked examples in the prompt are a much stronger baseline.** They raise the
    untrained model from 80% to 92% on emails and 93% on support replies. SFT beats that
-   by about 5 points on emails with 100 or more corrections, and ties on support replies.
-3. **DPO is not reliably better than SFT.** In 15 comparisons it clearly helped three
+   by about 5 points on emails with 100 or more corrections, and ties on support replies
+   and commit messages.
+3. **DPO is not reliably better than SFT.** In 20 comparisons it clearly helped three
    times, twice with only 10 corrections, and once cost 17.5 points.
 4. **Ten corrections are too few to train on.** The prompt is better at that point.
 
@@ -44,6 +46,40 @@ that was already trained, as happens in a second round.
   from their saved answers. Before that, the five-example prompt scored 100%.
 - In email answers, a code fence counts as an error. That is why the original model scores
   0% with the short prompt.
+
+## Commit messages, seed 0
+
+![Commit messages](commit_messages_seed0.svg)
+
+Only 20 test examples, so the intervals are wide. The hard part is the change type: the
+model picks the right one in about half of the cases.
+
+[Raw data](commit_messages_seed0.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt | Compared with rules and 5 examples |
+|---|---|---|---|---|
+| Original model, short prompt | 21% (18% to 24%) | 0% (0% to 0%) |  |  |
+| Original model, rules in prompt | 88% (83% to 92%) | 40% (20% to 60%) |  |  |
+| Original model, rules and 5 examples in prompt | 87% (82% to 91%) | 30% (10% to 50%) |  |  |
+| SFT, 10 corrections | 62% (52% to 71%) | 10% (0% to 25%) | worse, -26.7 points (-36.7 to -16.7) | worse, -25.0 points (-35.0 to -15.0) |
+| SFT + DPO, 10 corrections | 63% (55% to 72%) | 10% (0% to 25%) | worse, -25.0 points (-35.0 to -15.0) | worse, -23.3 points (-32.5 to -13.3) |
+| SFT, 25 corrections | 88% (84% to 91%) | 30% (10% to 50%) | unclear, -0.8 points (-5.8 to +4.2) | unclear, +0.8 points (-5.0 to +6.7) |
+| SFT + DPO, 25 corrections | 88% (83% to 92%) | 35% (15% to 55%) | unclear, -0.8 points (-5.0 to +3.3) | unclear, +0.8 points (-5.0 to +7.5) |
+| SFT, 50 corrections | 88% (80% to 94%) | 50% (30% to 70%) | unclear, -0.8 points (-6.7 to +4.2) | unclear, +0.8 points (-9.2 to +10.0) |
+| SFT + DPO, 50 corrections | 88% (80% to 94%) | 55% (35% to 75%) | unclear, -0.8 points (-7.5 to +5.8) | unclear, +0.8 points (-9.2 to +9.2) |
+| SFT, 100 corrections | 88% (81% to 93%) | 45% (25% to 65%) | unclear, -0.8 points (-5.8 to +4.2) | unclear, +0.8 points (-8.3 to +9.2) |
+| SFT + DPO, 100 corrections | 86% (78% to 93%) | 50% (30% to 70%) | unclear, -2.5 points (-9.2 to +3.3) | unclear, -0.8 points (-11.7 to +9.2) |
+| SFT, 200 corrections | 92% (88% to 95%) | 50% (30% to 70%) | unclear, +3.3 points (-1.7 to +8.3) | unclear, +5.0 points (-0.8 to +10.8) |
+| SFT + DPO, 200 corrections | 90% (84% to 95%) | 55% (35% to 75%) | unclear, +1.7 points (-4.2 to +7.5) | unclear, +3.3 points (-5.0 to +10.8) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | unclear, +1.7 points (+0.0 to +5.0) |
+| 25 | unclear, -0.0 points (-2.5 to +2.5) |
+| 50 | unclear, -0.0 points (-5.8 to +6.7) |
+| 100 | unclear, -1.7 points (-7.5 to +3.3) |
+| 200 | unclear, -1.7 points (-6.7 to +3.3) |
+
 
 ## Email to JSON, seed 1
 
