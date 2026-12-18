@@ -24,5 +24,6 @@ is why the loss alone is not a safe signal.
 
 - The right limit depends on the task. Ours is a starting value to be tuned from
   real runs.
+- In this project KL stayed below 0.1 for a version that was clearly worse.
 - A low KL does not mean the model is good, only that it is close to where it
   began. The held-out test decides whether a version goes live.
