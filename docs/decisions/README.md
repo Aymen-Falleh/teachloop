@@ -32,10 +32,10 @@ to the teacher. The new version goes live only if the 95% interval of its gain
 is above zero. With few test examples this rejects some real improvements, which
 we prefer to accepting a lucky one.
 
-The version to beat is the one the user chats with, including its prompt rules.
-Its answers come from the quantized model on the laptop, while the new version is
-tested at full precision on Kaggle, so a small part of the difference can come
-from quantization.
+The version to beat is the one the user chats with, including its rules and examples.
+Both versions answer with the same compressed model and llama.cpp build. An early test
+showed why: the full-precision model on Kaggle gave different answers from the laptop's
+copy in 10 of 10 cases.
 
 ## 6. llama.cpp on the laptop, one process per version
 
@@ -52,3 +52,9 @@ would add work without solving a problem we have.
 
 It listens on this computer only and refuses requests from other websites. It
 must not be exposed to a network without adding one.
+
+## 9. Corrections are shown as examples until a version has learned them
+
+Experiments showed that rules with five worked examples get 92% on emails, against 80%
+for rules alone. So corrections help from the next message on. A trained version leaves
+out what it has learned, and its prompt is short again.
