@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* The pen color belongs to corrections and problems. Buttons stay neutral, because a
+   red button looks like it deletes something. */
+@theme {
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "DejaVu Sans Mono", monospace;
+  --color-page: light-dark(#ffffff, #16181b);
+  --color-side: light-dark(#f1f3f5, #1e2125);
+  --color-line: light-dark(#d5dade, #363b42);
+  --color-field: light-dark(#868e96, #747d88);
+  --color-ink: light-dark(#1b1f24, #e9ecef);
+  --color-soft: light-dark(#545d67, #a7b0ba);
+  --color-pen: light-dark(#b92f14, #ff8266);
+  --color-pen-wash: light-dark(#fdeae5, #43231c);
+  --color-good: light-dark(#17693a, #74d39a);
+  --color-good-wash: light-dark(#e2f4e8, #1b3526);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    scrollbar-color: var(--color-field) transparent;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--color-pen-wash);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  textarea,
+  input {
+    caret-color: var(--color-pen);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
