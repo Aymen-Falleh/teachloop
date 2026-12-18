@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from evaluation.experiment import run_experiment
-from kaggle_jobs.models import STUDENT, load, require_gpu
+from kaggle_jobs.models import STUDENT, check_memory, load, require_gpu
 from trainer.train import RoundConfig
 
 COUNTS = [10, 25, 50, 100, 200]
@@ -17,6 +17,7 @@ def main(project: Path, output: Path) -> None:
     name = json.loads(data.read_text())["task"] if data.exists() else "email_json"
     folder = project / "tasks" / name
     model, tokenizer = load(STUDENT)
+    model = check_memory(model, tokenizer, RoundConfig(kl_limit=float("inf")))
     run_experiment(
         model,
         tokenizer,
