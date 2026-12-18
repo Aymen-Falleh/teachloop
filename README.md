@@ -7,8 +7,8 @@ immediately as a rule in the prompt. Once there are enough fixes, a training rou
 runs in the background and builds them into the model. The new version replaces the
 old one only if it does better on examples it has never seen.
 
-> **Status: in development.** Training works on a real model. The backend works in
-> tests, and there is no web app yet. See [docs/STATUS.md](docs/STATUS.md).
+> **Status: in development.** Training works on a real model. The web app works
+> with stand-ins for the model and Kaggle, and has not run with the real ones yet. See [docs/STATUS.md](docs/STATUS.md).
 
 ## First result
 
@@ -66,12 +66,13 @@ not measure whether an answer is helpful or true.
 
 You need Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/), a
 [llama.cpp](https://github.com/ggml-org/llama.cpp) server, the Qwen2.5-1.5B-Instruct
-GGUF model, and a Kaggle account for training.
+GGUF model, Node 22 to build the web app, and a Kaggle account for training.
 
 ```bash
 uv sync --no-default-groups   # the app only, without PyTorch
+(cd frontend && npm ci && npm run build)
 cp .env.example .env           # then set the paths and your Kaggle username
-uv run --no-sync --env-file .env uvicorn --factory backend.main:app
+uv run --no-sync --env-file .env uvicorn --factory backend.main:app   # http://127.0.0.1:8000
 
 uv sync                        # everything, to run the tests
 uv run pytest
