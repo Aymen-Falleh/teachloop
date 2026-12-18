@@ -55,6 +55,31 @@ this: KL stayed below 0.1. Only the test on held-out examples did.
 DPO was tried with one setting (beta 0.1, learning rate 2e-5, one pass). A gentler setting
 might work, and it was not tested.
 
+## A full round in the real app
+
+Scripted corrections, but the real app, model, teacher and Kaggle jobs, on 2026-12-18:
+
+1. 71 messages gave 30 corrections. Five of the first 7 answers needed one, and 5 of 23
+   later on, because corrections work at once as rules and examples.
+2. The teacher wrote 226 examples. A script checked a sample of 10.
+3. Round 1 used SFT + DPO. The gate rejected it, and all 40 test emails confirmed that it
+   was worse (72% against 93%).
+4. Round 2 used SFT only, on the same feedback, and went live.
+
+On all 40 test emails, on the laptop:
+
+| Version | Score | Fully correct |
+|---|---|---|
+| Before: rules and examples in the prompt | 93.0% | 27 of 40 |
+| Round 2: short prompt | 96.5% | 34 of 40 |
+
+The gain is 3.5 points, with a 95% interval from -1.0 to +7.5. So it is probably better,
+but not proven.
+
+**The app's own gate is too confident with few test examples.** It had 6 and reported a
+gain of 20 points. Its test examples are also answers that once needed a correction, which
+are harder than average. More feedback makes it more reliable.
+
 ## Limits
 
 - Simulated corrections come from templates. One author wrote them and the test examples.
