@@ -1,40 +1,12 @@
-"""Round tests on a tiny random model, so they need no download."""
+"""Round tests on a tiny random model."""
 
 import pytest
 import torch
-from transformers import Qwen2Config, Qwen2ForCausalLM
 
+from tests.tiny import ByteTokenizer, tiny_model
 from trainer.data import Pair, collate, encode
 from trainer.losses import IGNORE_INDEX
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round
-
-
-class ByteTokenizer:
-    """One token per byte, with the few methods the trainer uses."""
-
-    pad_token_id = 256
-    eos_token_id = 257
-
-    def apply_chat_template(self, messages, tokenize, add_generation_prompt):
-        return "".join(f"{m['role']}:{m['content']}\n" for m in messages) + "assistant:"
-
-    def __call__(self, text, add_special_tokens):
-        return {"input_ids": list(text.encode())}
-
-
-def tiny_model():
-    torch.manual_seed(0)
-    return Qwen2ForCausalLM(
-        Qwen2Config(
-            vocab_size=258,
-            hidden_size=32,
-            intermediate_size=64,
-            num_hidden_layers=2,
-            num_attention_heads=4,
-            num_key_value_heads=2,
-        )
-    )
-
 
 PAIRS = [
     Pair([{"role": "user", "content": f"say {i}"}], chosen="yes", rejected="no", source="simulated")
