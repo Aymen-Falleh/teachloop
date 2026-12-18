@@ -20,7 +20,7 @@ def test_bundle_is_private_and_contains_only_project_code(tmp_path):
     assert "trainer/losses.py" in names
     assert "tasks/email_json/heldout.jsonl" in names
     assert {name.split("/")[0] for name in names} == {
-        "trainer", "evaluation", "tasks", "kaggle_jobs",
+        "backend", "trainer", "evaluation", "tasks", "kaggle_jobs",
     }  # fmt: skip
 
 

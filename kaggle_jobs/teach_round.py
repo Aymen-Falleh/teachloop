@@ -6,36 +6,29 @@ import subprocess
 import sys
 from pathlib import Path
 
-from evaluation.generate import generate
 from evaluation.judge import needs_judge, score_answers
 from evaluation.prompts import task_messages
+from kaggle_jobs.laptop_model import LLAMA_CPP, answer_all, laptop_command
 from kaggle_jobs.models import JUDGE, STUDENT, free_memory, load, require_gpu
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round
 
-# The same build that serves the model on the laptop.
-LLAMA_CPP = "b13465"
 
-
-def train_and_answer(model, tokenizer, data: dict, config: RoundConfig, adapter: Path, log) -> list:
-    """Train on the approved pairs, save the adapter, and answer the held-out inputs.
+def train(model, tokenizer, data: dict, config: RoundConfig, adapter: Path, log) -> None:
+    """Train on the approved pairs and save the adapter.
 
     Prompts are short: the chat leaves out the rules and examples a version has learned.
     """
-    task = data["task"]
     pairs = [
         Pair(
-            task_messages(task, p["input"], with_rules=False),
+            task_messages(data["task"], p["input"], with_rules=False),
             p["chosen"],
             p["rejected"],
             p["source"],
         )
         for p in data["train"]
     ]
-    trained = run_round(model, tokenizer, pairs, config, log)
-    trained.save_pretrained(adapter)
-    prompts = [task_messages(task, e["input"], with_rules=False) for e in data["heldout"]]
-    return generate(trained, tokenizer, prompts, max_new_tokens=512)
+    run_round(model, tokenizer, pairs, config, log).save_pretrained(adapter)
 
 
 def convert(adapter: Path, target: Path) -> None:
@@ -67,16 +60,19 @@ def main(project: Path, output: Path) -> None:
 
     model, tokenizer = load(STUDENT)
     try:
-        answers = train_and_answer(
-            model, tokenizer, data, RoundConfig(), Path("/tmp/adapter"), training_log.append
-        )
+        train(model, tokenizer, data, RoundConfig(), Path("/tmp/adapter"), training_log.append)
     except (DriftLimitExceeded, ValueError) as error:
         save({"stopped": str(error)})
         return
     del model
     free_memory()
 
+    target = output / "adapter.gguf"
+    convert(Path("/tmp/adapter"), target)
     heldout = data["heldout"]
+    prompts = [task_messages(data["task"], e["input"], with_rules=False) for e in heldout]
+    answers = answer_all(laptop_command(Path("/tmp/laptop")), target, prompts)
+
     judge, judge_tokenizer = load(JUDGE) if needs_judge(heldout) else (None, None)
     scores = {
         name: score_answers(judge, judge_tokenizer, data["task"], heldout, version_answers)
@@ -85,7 +81,5 @@ def main(project: Path, output: Path) -> None:
             ("candidate", answers),
         )
     }
-    target = output / "adapter.gguf"
-    convert(Path("/tmp/adapter"), target)
     checksum = hashlib.sha256(target.read_bytes()).hexdigest()
     save(scores | {"answers": answers, "sha256": checksum})

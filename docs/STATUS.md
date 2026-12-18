@@ -4,7 +4,7 @@ Last updated: 2026-12-18
 
 | Step | State |
 |---|---|
-| 1. Feasibility | Started. Kaggle CLI works; laptop speed and memory not measured yet |
+| 1. Feasibility | Done: see `docs/results/laptop.md` |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
 | 3. First result on Kaggle | Done: three runs in `docs/results/`. Training beats rules in the prompt, but only matches or slightly beats rules with five examples |
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
@@ -17,13 +17,9 @@ corrections beats rules in the prompt. DPO did not improve on SFT for that task.
 
 ## Next
 
-1. Show corrections to the model as examples right away, and make new versions beat
-   that stronger prompt.
-2. Measure chat speed and memory on the laptop with llama.cpp build b13465 and
-   `qwen2.5-1.5b-instruct-q4_k_m.gguf`, both stored in `.local/`.
-3. Convert a trained adapter to GGUF and load it in llama.cpp.
-4. Run `expand_examples` and `teach_round` on Kaggle with real models. Model
-   loading, the judge and the GGUF conversion are untested until then.
+1. Run the whole journey in the real app: chat, corrections, teacher, round, switch.
+2. Decide if DPO stays on by default. It did not reliably help.
+3. Results for the commit message task, demo video, resume bullets.
 
 ## Needed from the owner
 

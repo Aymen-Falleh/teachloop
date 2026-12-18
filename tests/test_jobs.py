@@ -6,7 +6,10 @@ import pytest
 import torch
 
 from evaluation.judge import judge_answer, score_answers
-from kaggle_jobs.teach_round import train_and_answer
+from evaluation.prompts import task_messages
+from kaggle_jobs.laptop_model import answer_all
+from kaggle_jobs.teach_round import train
+from tests.test_serving import fake_command
 from tests.tiny import ByteTokenizer, tiny_model
 from trainer import expand
 from trainer.train import RoundConfig
@@ -73,14 +76,19 @@ def test_teacher_examples_are_new_and_use_student_mistakes(monkeypatch):
     assert pairs == [{"input": "new 2", "chosen": "B", "rejected": "wrong"}]
 
 
-def test_round_trains_saves_and_answers_every_heldout_input(tmp_path):
+def test_round_trains_and_saves_the_adapter(tmp_path):
     pair = {"input": "a", "chosen": "yes", "rejected": "no", "source": "human"}
-    data = {"task": TASK, "train": [pair] * 4, "heldout": [pair, pair | {"input": "b"}]}
     log = []
     config = RoundConfig(lora_rank=2, batch_size=2, kl_limit=100)
-    answers = train_and_answer(
-        tiny_model(), ByteTokenizer(), data, config, tmp_path / "adapter", log.append
-    )
-    assert len(answers) == 2
+    data = {"task": TASK, "train": [pair] * 4}
+    train(tiny_model(), ByteTokenizer(), data, config, tmp_path / "adapter", log.append)
     assert {entry["phase"] for entry in log} == {"sft", "dpo"}
     assert json.loads((tmp_path / "adapter" / "adapter_config.json").read_text())["r"] == 2
+
+
+async def test_heldout_answers_come_from_the_served_model(tmp_path):
+    # Runs inside an event loop, as it does on Kaggle.
+    adapter = tmp_path / "adapter.gguf"
+    adapter.write_bytes(b"weights")
+    prompts = [task_messages(TASK, text, with_rules=False) for text in ("a", "b")]
+    assert answer_all(fake_command(), adapter, prompts) == ["v1 rules=0 a", "v1 rules=0 b"]
