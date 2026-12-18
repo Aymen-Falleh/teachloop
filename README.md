@@ -1,0 +1,75 @@
+# TeachLoop
+
+Teach a small language model a task by correcting it in chat.
+
+You describe a task, talk to the model, and fix its wrong answers. Each fix works
+immediately as a rule in the prompt. Once there are enough fixes, a training round
+runs in the background and builds them into the model. The new version replaces the
+old one only if it does better on examples it has never seen.
+
+> **Status: in development.** The training code and backend work in tests. There are
+> no results with a real model yet, and no web app yet. See [docs/STATUS.md](docs/STATUS.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Chat] --> B[Correct an answer]
+    B --> C[Rule in the prompt<br/>works immediately]
+    B --> D[Preference pair<br/>corrected beats original]
+    D --> E[Teacher model writes<br/>similar examples]
+    E --> F[You check a sample]
+    F --> G[Training round on a GPU<br/>SFT, then DPO, LoRA]
+    D --> G
+    G --> H{Clearly better on<br/>held-out examples?}
+    H -->|yes| I[Switch, without<br/>dropping answers]
+    H -->|no| J[Keep the current version]
+```
+
+More diagrams are in [docs/architecture.md](docs/architecture.md), and the reasons
+behind the main choices are in [docs/decisions](docs/decisions/README.md).
+
+## What is inside
+
+- **DPO written by hand**, and tested to give the same loss as the TRL library
+- **Negative examples from real mistakes:** the rejected answer is what the model
+  actually said
+- **A gate for new versions:** the 95% interval of the gain must be above zero
+- **Safe switching:** answers in progress finish on the old version, and a version
+  that crashes or was modified never goes live
+- **Rollback** to any version that was live before
+- **A drift limit** that stops training when the model moves too far from its start
+
+## Demo tasks
+
+| Task | Corrections | Scoring |
+|---|---|---|
+| Email to JSON | simulated | exact |
+| Support replies | simulated | style rules |
+| Git diff to commit message | simulated | format and change type |
+| Job post to summary | human | format, level, skills, red flags |
+| Simple explanations | human | style rules only |
+
+Simulated corrections come from templates and are always labelled. Style rules do
+not measure whether an answer is helpful or true.
+
+## Run it
+
+You need Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/), a
+[llama.cpp](https://github.com/ggml-org/llama.cpp) server, the Qwen2.5-1.5B-Instruct
+GGUF model, and a Kaggle account for training.
+
+```bash
+uv sync
+uv run pytest
+cp .env.example .env   # then set the paths and your Kaggle username
+uv run --env-file .env uvicorn --factory backend.main:app
+```
+
+The app has no login. Keep it on your own computer, as explained in the
+[threat model](THREAT_MODEL.md).
+
+## Learn how it works
+
+Short notes in plain words: [LoRA](docs/learn/lora.md), [DPO](docs/learn/dpo.md),
+[KL divergence](docs/learn/kl.md).
