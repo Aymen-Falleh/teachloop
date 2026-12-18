@@ -1,0 +1,201 @@
+import hashlib
+import json
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from backend.app import create_app
+from backend.kaggle import KaggleJobs
+from backend.rounds import JobError, Rounds, split_pairs
+from backend.serving import Router
+from backend.store import Store
+from tests.test_serving import fake_command
+
+
+class FakeJobs:
+    """Finishes when the test says so, with the result the test chose."""
+
+    def __init__(self, candidate=1.0, **result):
+        self.result = {"current": [0.0] * 5, "candidate": [candidate] * 5} | result
+        self.state = "running"
+        self.adapter = b"weights"
+        self.submitted = []
+
+    async def submit(self, name, data, folder):
+        self.submitted.append(data)
+        return f"someone/{name}"
+
+    async def status(self, job):
+        return self.state
+
+    async def download(self, job, folder):
+        folder.mkdir(parents=True)
+        (folder / "adapter.gguf").write_bytes(self.adapter)
+        result = {"sha256": hashlib.sha256(b"weights").hexdigest()} | self.result
+        (folder / "result.json").write_text(json.dumps(result))
+
+
+def open_app(tmp_path, jobs, command=None):
+    store = Store(tmp_path / "test.db")
+    router = Router(command or fake_command())
+    rounds = Rounds(store, router, jobs, tmp_path / "rounds", poll_seconds=0.02)
+    return TestClient(create_app(store, router, rounds))
+
+
+def ask(client, task_id, text="hello"):
+    response = client.post(f"/api/tasks/{task_id}/messages", json={"text": text})
+    return json.loads(response.text.strip().split("data: ")[-1])["message"]
+
+
+def teach(client, count=25):
+    body = {"title": "Emails", "instruction": "Extract the details."}
+    task_id = client.post("/api/tasks", json=body).json()["id"]
+    for number in range(count):
+        message = ask(client, task_id, f"email {number}")
+        url = f"/api/messages/{message['id']}/correction"
+        assert client.post(url, json={"answer": f"right {number}"}).status_code == 200
+    return task_id
+
+
+def wait_for(client, task_id, *states):
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        version = client.get(f"/api/tasks/{task_id}/versions").json()[0]
+        if version["state"] in states:
+            return version
+        time.sleep(0.02)
+    raise AssertionError(f"still {version}")
+
+
+def test_better_version_goes_live_while_chat_keeps_working_then_rolls_back(tmp_path):
+    jobs = FakeJobs()
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        assert client.post(f"/api/tasks/{task_id}/rounds").status_code == 202
+        assert ask(client, task_id)["answer"].startswith("v0 "), "chat must work during training"
+        assert client.post(f"/api/tasks/{task_id}/rounds").status_code == 409
+
+        jobs.state = "complete"
+        version = wait_for(client, task_id, "live")
+        assert version["scores"]["gain"] == 1
+        message = ask(client, task_id)
+        assert message["answer"].startswith(f"v{version['id']} ")
+        assert message["version_id"] == version["id"]
+
+        url = f"/api/tasks/{task_id}/rollback"
+        assert client.post(url, json={"version_id": None}).json() == {"live": None}
+        assert ask(client, task_id)["answer"].startswith("v0 ")
+        assert client.post(url, json={"version_id": version["id"]}).status_code == 200
+        assert ask(client, task_id)["answer"].startswith(f"v{version['id']} ")
+        actions = [entry["action"] for entry in client.get("/api/audit").json()]
+        assert actions[:3] == ["made_live"] * 3
+
+
+def test_each_task_keeps_its_own_version(tmp_path):
+    jobs = FakeJobs()
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        taught = teach(client)
+        client.post(f"/api/tasks/{taught}/rounds")
+        version = wait_for(client, taught, "live")
+        other = teach(client, count=0)
+        assert ask(client, other)["answer"].startswith("v0 ")
+        assert ask(client, taught)["answer"].startswith(f"v{version['id']} ")
+
+
+@pytest.mark.parametrize(
+    ("jobs", "state", "reason"),
+    [
+        (FakeJobs(candidate=0.0), "rejected", "no clear difference"),
+        (FakeJobs(stopped="KL 0.9 is above the limit 0.5"), "failed", "above the limit"),
+        (FakeJobs(sha256="wrong"), "failed", "checksum"),
+        (FakeJobs(current=[1.0]), "failed", "unexpected error"),
+    ],
+)
+def test_bad_round_changes_nothing_for_the_user(tmp_path, jobs, state, reason):
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        client.post(f"/api/tasks/{task_id}/rounds")
+        version = wait_for(client, task_id, "live", "rejected", "failed")
+        assert version["state"] == state
+        assert reason in version["reason"]
+        assert ask(client, task_id)["answer"].startswith("v0 ")
+        never_live = client.post(
+            f"/api/tasks/{task_id}/rollback", json={"version_id": version["id"]}
+        )
+        assert never_live.status_code == 409
+
+
+def test_failed_job_allows_another_round(tmp_path):
+    jobs = FakeJobs()
+    jobs.state = "error"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        client.post(f"/api/tasks/{task_id}/rounds")
+        assert "failed on Kaggle" in wait_for(client, task_id, "failed")["reason"]
+        assert client.post(f"/api/tasks/{task_id}/rounds").status_code == 202
+
+
+def test_round_survives_a_restart(tmp_path):
+    jobs = FakeJobs()
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        client.post(f"/api/tasks/{task_id}/rounds")
+        while not client.get(f"/api/tasks/{task_id}/versions").json()[0]["job"]:
+            time.sleep(0.02)
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        wait_for(client, task_id, "live")
+    assert len(jobs.submitted) == 1
+
+
+def test_too_little_feedback_is_explained(tmp_path):
+    with open_app(tmp_path, FakeJobs()) as client:
+        task_id = teach(client, count=3)
+        response = client.post(f"/api/tasks/{task_id}/rounds")
+        assert response.status_code == 409
+        assert "not enough feedback" in response.json()["detail"]
+
+
+def pair(id, source="human", input=None):
+    return {"id": id, "source": source, "input": input or f"input {id}"}
+
+
+def test_split_is_stable_and_never_overlaps():
+    pairs = [pair(i) for i in range(1, 31)] + [pair(35, "teacher"), pair(36, input="input 5")]
+    train, heldout = split_pairs(pairs)
+    assert [p["id"] for p in heldout] == [5, 10, 15, 20, 25, 30]
+    assert 35 in {p["id"] for p in train}
+    assert not {p["input"] for p in train} & {p["input"] for p in heldout}
+    earlier_train, _ = split_pairs(pairs[:12])
+    assert {p["id"] for p in earlier_train} <= {p["id"] for p in train}
+
+
+def fake_kaggle(tmp_path, body):
+    binary = tmp_path / "kaggle"
+    binary.write_text(f"#!/bin/sh\n{body}\n")
+    binary.chmod(0o755)
+    return KaggleJobs("someone", job="first_result", binary=str(binary))
+
+
+@pytest.mark.parametrize(
+    ("status", "expected"),
+    [
+        ("KernelWorkerStatus.QUEUED", "running"),
+        ("KernelWorkerStatus.RUNNING", "running"),
+        ("KernelWorkerStatus.COMPLETE", "complete"),
+        ("KernelWorkerStatus.ERROR", "error"),
+        ("KernelWorkerStatus.CANCEL_ACKNOWLEDGED", "error"),
+    ],
+)
+async def test_kaggle_status_is_understood(tmp_path, status, expected):
+    jobs = fake_kaggle(tmp_path, f"echo 'a/b has status \"{status}\"'")
+    assert await jobs.status("a/b") == expected
+
+
+async def test_kaggle_refusal_is_reported(tmp_path):
+    jobs = fake_kaggle(tmp_path, "echo 'Kernel push error: GPU quota exceeded'")
+    with pytest.raises(JobError, match="quota exceeded"):
+        await jobs.submit("round-1", {"a": 1}, tmp_path / "job")
