@@ -37,17 +37,22 @@ def project_files() -> list[Path]:
     )
 
 
-def build(job: str, username: str, folder: Path) -> None:
+def build(
+    job: str, username: str, folder: Path, name: str | None = None, data: dict | None = None
+) -> str:
+    """Write the job folder and return the job's Kaggle id. `data` is uploaded as data.json."""
     if not (PROJECT / "kaggle_jobs" / f"{job}.py").exists():
         raise ValueError(f"no job named {job}")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in project_files():
             archive.write(path, path.relative_to(PROJECT))
+        if data is not None:
+            archive.writestr("data.json", json.dumps(data, ensure_ascii=False))
     folder.mkdir(parents=True, exist_ok=True)
     payload = base64.b64encode(buffer.getvalue()).decode()
     (folder / "job.py").write_text(SCRIPT.format(payload=payload, job=job), encoding="utf-8")
-    slug = f"teachloop-{job.replace('_', '-')}"
+    slug = f"teachloop-{name or job.replace('_', '-')}"
     metadata = {
         "id": f"{username}/{slug}",
         "title": slug,
@@ -59,6 +64,7 @@ def build(job: str, username: str, folder: Path) -> None:
         "enable_internet": "true",
     }
     (folder / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    return metadata["id"]
 
 
 if __name__ == "__main__":
