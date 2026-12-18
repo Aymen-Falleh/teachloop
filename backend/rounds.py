@@ -3,11 +3,16 @@
 import asyncio
 import json
 import logging
+from collections.abc import Callable
 from pathlib import Path
 from typing import Literal, Protocol
 
+import httpx
+
+from backend.llama import stream_tokens
 from backend.serving import LaunchError, Router, Version, file_sha256
 from backend.store import Store
+from evaluation.generate import task_messages
 from evaluation.score import gate
 
 logger = logging.getLogger(__name__)
@@ -16,6 +21,8 @@ BASE = Version(id=0)
 MIN_TRAIN = 16
 MIN_HELDOUT = 4
 HELDOUT_EVERY = 5
+EXAMPLES_PER_CORRECTION = 10
+PAIR_KEYS = ("input", "chosen", "rejected", "source")
 
 
 class JobError(RuntimeError):
@@ -25,7 +32,7 @@ class JobError(RuntimeError):
 class Jobs(Protocol):
     """Where training runs. Kaggle in real use, a stand-in in the tests."""
 
-    async def submit(self, name: str, data: dict, folder: Path) -> str: ...
+    async def submit(self, kind: str, name: str, data: dict, folder: Path) -> str: ...
     async def status(self, job: str) -> Literal["running", "complete", "error"]: ...
     async def download(self, job: str, folder: Path) -> None: ...
 
@@ -70,15 +77,30 @@ class Rounds:
                 f"not enough feedback yet: {len(train)} of {MIN_TRAIN} training examples"
                 f" and {len(heldout)} of {MIN_HELDOUT} test examples"
             )
-        keys = ("input", "chosen", "rejected", "source")
         data = {
             "task": {key: task[key] for key in ("title", "instruction", "rules")},
-            "train": [{key: pair[key] for key in keys} for pair in train],
-            "heldout": [{key: pair[key] for key in keys} for pair in heldout],
+            "train": [{key: pair[key] for key in PAIR_KEYS} for pair in train],
+            "heldout": [{key: pair[key] for key in PAIR_KEYS} for pair in heldout],
         }
         version = self._store.start_version(task_id)
         self._run(self._round(version["id"], data))
         return version
+
+    def expand(self, task_id: int) -> dict:
+        """Ask the teacher for examples like the corrections. It never sees test examples."""
+        task = self._store.task(task_id)
+        train, _ = split_pairs(self._store.pairs(task_id, "approved"))
+        corrections = [pair for pair in train if pair["source"] != "teacher"]
+        if not corrections:
+            raise ValueError("correct at least one answer first")
+        data = {
+            "task": {key: task[key] for key in ("title", "instruction", "rules")},
+            "corrections": [{key: pair[key] for key in PAIR_KEYS} for pair in corrections],
+            "per_correction": EXAMPLES_PER_CORRECTION,
+        }
+        expansion = self._store.start_expansion(task_id)
+        self._run(self._expansion(expansion["id"], data))
+        return expansion
 
     def resume(self) -> None:
         """Continue after a restart. The job kept running without us."""
@@ -89,38 +111,86 @@ class Rounds:
                 self._store.finish_version(
                     version["id"], "failed", "the app stopped before the job was sent"
                 )
+        for expansion in self._store.expansions(state="running"):
+            if expansion["job"]:
+                self._run(self._expansion(expansion["id"]))
+            else:
+                self._store.fail_expansion(
+                    expansion["id"], "the app stopped before the job was sent"
+                )
 
     def _run(self, coroutine) -> None:
         task = asyncio.create_task(coroutine)
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
 
-    async def _round(self, id: int, data: dict | None = None) -> None:
+    @staticmethod
+    async def _guard(work, fail: Callable[[str], None]) -> None:
+        """Never leave a job looking as if it is still running."""
         try:
-            await self._train_and_switch(id, data)
+            await work
         except (JobError, LaunchError) as error:
-            self._store.finish_version(id, "failed", str(error))
+            fail(str(error))
         except Exception:
-            # Never leave a round looking as if it is still training.
-            logger.exception("round %s failed", id)
-            self._store.finish_version(id, "failed", "unexpected error, see the app log")
+            logger.exception("job failed")
+            fail("unexpected error, see the app log")
 
-    async def _train_and_switch(self, id: int, data: dict | None) -> None:
-        folder = self._folder / str(id)
-        if data is not None:
-            job = await self._jobs.submit(f"round-{id}", data, folder / "job")
-            self._store.set_job(id, job)
-        job = self._store.version(id)["job"]
+    async def _round(self, id: int, data: dict | None = None) -> None:
+        await self._guard(
+            self._train_and_switch(id, data),
+            lambda reason: self._store.finish_version(id, "failed", reason),
+        )
+
+    async def _expansion(self, id: int, data: dict | None = None) -> None:
+        async def work() -> None:
+            if data is not None:
+                await self._submit("expansion", id, data)
+            job = self._store.expansion(id)["job"]
+            result = await self._result(job, self._folder / f"expansion-{id}")
+            self._store.finish_expansion(id, result["pairs"])
+
+        await self._guard(work(), lambda reason: self._store.fail_expansion(id, reason))
+
+    async def _submit(self, table: Literal["version", "expansion"], id: int, data: dict) -> None:
+        kind, name = {
+            "version": ("teach_round", f"round-{id}"),
+            "expansion": ("expand_examples", f"expansion-{id}"),
+        }[table]
+        job = await self._jobs.submit(kind, name, data, self._folder / name / "job")
+        self._store.set_job(table, id, job)
+
+    async def _result(self, job: str, folder: Path) -> dict:
+        """Wait for a job and return what it wrote to result.json."""
         while (status := await self._jobs.status(job)) == "running":
             await asyncio.sleep(self._poll_seconds)
         if status == "error":
-            raise JobError("the training job failed on Kaggle")
-
+            raise JobError("the job failed on Kaggle")
         await self._jobs.download(job, folder / "output")
         try:
-            result = json.loads((folder / "output" / "result.json").read_text(encoding="utf-8"))
+            return json.loads((folder / "output" / "result.json").read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             raise JobError("the job finished without a readable result") from error
+
+    async def _answer_heldout(self, task_id: int, data: dict) -> None:
+        """Record what the user gets today, so the new version has to beat exactly that."""
+        version = as_version(self._store.live_version(task_id))
+        for example in data["heldout"]:
+            prompt = task_messages(data["task"], example["input"], with_rules=True)
+            try:
+                async with self._router.use(version) as server:
+                    tokens = [token async for token in stream_tokens(server.url, prompt)]
+            except httpx.HTTPError as error:
+                raise JobError(f"the current version stopped answering: {error}") from error
+            example["current"] = "".join(tokens).strip()
+
+    async def _train_and_switch(self, id: int, data: dict | None) -> None:
+        row = self._store.version(id)
+        if data is not None:
+            await self._answer_heldout(row["task_id"], data)
+            await self._submit("version", id, data)
+            row = self._store.version(id)
+        folder = self._folder / f"round-{id}"
+        result = await self._result(row["job"], folder)
         if result.get("stopped"):
             raise JobError(result["stopped"])
 

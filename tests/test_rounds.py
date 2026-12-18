@@ -22,8 +22,8 @@ class FakeJobs:
         self.adapter = b"weights"
         self.submitted = []
 
-    async def submit(self, name, data, folder):
-        self.submitted.append(data)
+    async def submit(self, kind, name, data, folder):
+        self.submitted.append((kind, data))
         return f"someone/{name}"
 
     async def status(self, job):
@@ -159,6 +159,52 @@ def test_too_little_feedback_is_explained(tmp_path):
         assert "not enough feedback" in response.json()["detail"]
 
 
+def test_round_must_beat_what_the_user_gets_today(tmp_path):
+    jobs = FakeJobs()
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        for expected in ("v0 ", "v1 "):
+            client.post(f"/api/tasks/{task_id}/rounds")
+            wait_for(client, task_id, "live")
+            kind, data = jobs.submitted[-1]
+            assert kind == "teach_round"
+            assert len(data["heldout"]) == 5
+            assert all(e["current"].startswith(expected) for e in data["heldout"])
+
+
+def test_teacher_examples_need_a_human_check_before_training(tmp_path):
+    written = [{"input": f"new {i}", "chosen": "good", "rejected": "bad"} for i in range(15)]
+    jobs = FakeJobs(pairs=written)
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client, count=0)
+        url = f"/api/tasks/{task_id}"
+        assert client.post(f"{url}/expansions").status_code == 409
+        task_id = teach(client, count=10)
+        url = f"/api/tasks/{task_id}"
+        assert client.post(f"{url}/expansions").status_code == 202
+        deadline = time.monotonic() + 10
+        while client.get(f"{url}/expansions").json()[0]["state"] == "running":
+            assert time.monotonic() < deadline
+            time.sleep(0.02)
+
+        kind, data = jobs.submitted[0]
+        heldout = {p["input"] for p in split_pairs(client.get(f"{url}/pairs").json())[1]}
+        assert kind == "expand_examples"
+        assert heldout and not heldout & {p["input"] for p in data["corrections"]}
+
+        pending = client.get(f"{url}/pairs", params={"status": "pending"}).json()
+        assert len(pending) == 15 and {p["source"] for p in pending} == {"teacher"}
+        for number, example in enumerate(pending[:10]):
+            refused = client.post(f"{url}/pairs/approve-rest")
+            assert refused.status_code == 409 and f"review {10 - number} more" in refused.text
+            status = "rejected" if number == 0 else "approved"
+            client.patch(f"/api/pairs/{example['id']}", json={"status": status})
+        assert client.post(f"{url}/pairs/approve-rest").json() == {"approved": 5}
+        assert len(client.get(f"{url}/pairs", params={"status": "rejected"}).json()) == 1
+
+
 def pair(id, source="human", input=None):
     return {"id": id, "source": source, "input": input or f"input {id}"}
 
@@ -177,7 +223,7 @@ def fake_kaggle(tmp_path, body):
     binary = tmp_path / "kaggle"
     binary.write_text(f"#!/bin/sh\n{body}\n")
     binary.chmod(0o755)
-    return KaggleJobs("someone", job="first_result", binary=str(binary))
+    return KaggleJobs("someone", binary=str(binary))
 
 
 @pytest.mark.parametrize(
@@ -198,4 +244,4 @@ async def test_kaggle_status_is_understood(tmp_path, status, expected):
 async def test_kaggle_refusal_is_reported(tmp_path):
     jobs = fake_kaggle(tmp_path, "echo 'Kernel push error: GPU quota exceeded'")
     with pytest.raises(JobError, match="quota exceeded"):
-        await jobs.submit("round-1", {"a": 1}, tmp_path / "job")
+        await jobs.submit("teach_round", "round-1", {"a": 1}, tmp_path / "job")
