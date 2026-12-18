@@ -56,7 +56,7 @@ def test_experiment_compares_every_version_and_saves_it(tmp_path):
     before = {name: p.detach().clone() for name, p in model.named_parameters()}
     results = run(tmp_path, model)
     assert set(results["versions"]) == {
-        "base", "base_with_rules", "sft_2", "sft_dpo_2", "sft_4", "sft_dpo_4",
+        "base", "base_with_rules", "base_with_examples", "sft_2", "sft_dpo_2", "sft_4", "sft_dpo_4",
     }  # fmt: skip
     assert json.loads((tmp_path / "results.json").read_text()) == results
     assert len((tmp_path / "pairs.jsonl").read_text().splitlines()) == 4

@@ -1,7 +1,7 @@
 """Does teaching by correction work? Compare the baselines with trained versions."""
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -12,6 +12,9 @@ from evaluation.prompts import task_messages
 from evaluation.score import bootstrap_interval, gate, mean
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round
+
+# How many corrections the strongest prompt shows as examples.
+SHOTS = 5
 
 # Scores one answer. "main" is compared between versions and "correct" is 1 when a
 # user would have nothing to correct. Other entries are details for the report.
@@ -40,9 +43,24 @@ def collect_corrections(
 
 
 def evaluate(
-    model, tokenizer, task: dict, score: Scorer, heldout: list[dict], with_rules: bool
+    model,
+    tokenizer,
+    task: dict,
+    score: Scorer,
+    heldout: list[dict],
+    with_rules: bool,
+    shots: Sequence[Pair] = (),
 ) -> dict:
-    prompts = [task_messages(task, e["input"], with_rules) for e in heldout]
+    """Score the held-out examples. `shots` are corrected examples shown in the prompt."""
+    shown = [
+        message
+        for pair in shots
+        for message in (pair.messages[-1], {"role": "assistant", "content": pair.chosen})
+    ]
+    prompts = []
+    for example in heldout:
+        system, user = task_messages(task, example["input"], with_rules)
+        prompts.append([system, *shown, user])
     answers = generate(model, tokenizer, prompts, max_new_tokens=256)
     scores = [score(a, e["expected"]) for a, e in zip(answers, heldout, strict=True)]
     summary = {}
@@ -87,6 +105,9 @@ def run_experiment(
         "versions": {
             "base": evaluate(model, tokenizer, task, score, heldout, with_rules=False),
             "base_with_rules": evaluate(model, tokenizer, task, score, heldout, with_rules=True),
+            "base_with_examples": evaluate(
+                model, tokenizer, task, score, heldout, with_rules=True, shots=pairs[:SHOTS]
+            ),
         },
     }
 
@@ -117,7 +138,7 @@ def run_experiment(
                 save()
                 raise
             entry |= evaluate(trained, tokenizer, task, score, heldout, with_rules=False)
-            for baseline in ("base", "base_with_rules"):
+            for baseline in ("base", "base_with_rules", "base_with_examples"):
                 entry[f"gate_vs_{baseline}"] = asdict(
                     gate(results["versions"][baseline]["scores"], entry["scores"])
                 )

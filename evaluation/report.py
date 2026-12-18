@@ -12,6 +12,7 @@ from evaluation.score import gate
 NAMES = {
     "base": "Original model, short prompt",
     "base_with_rules": "Original model, rules in prompt",
+    "base_with_examples": "Original model, rules and 5 examples in prompt",
 }
 
 
@@ -40,21 +41,23 @@ def verdict(result: dict) -> str:
 
 def report(results: dict) -> str:
     versions = results["versions"]
-    lines = [
-        "| Version | Score | Fully correct | Compared with rules in prompt |",
-        "|---|---|---|---|",
-    ]
+    baselines = {
+        "base_with_rules": "Compared with rules in prompt",
+        "base_with_examples": "Compared with rules and 5 examples",
+    }
+    # The first run was made before the second baseline existed.
+    baselines = {key: title for key, title in baselines.items() if key in versions}
+    columns = ["Version", "Score", "Fully correct", *baselines.values()]
+    lines = [f"| {' | '.join(columns)} |", "|---" * len(columns) + "|"]
     for key, version in versions.items():
         name = version_name(key, version)
         if "summary" not in version:
-            lines.append(f"| {name} | stopped: {version['stopped']} | | |")
-            continue
-        compared = version.get("gate_vs_base_with_rules")
-        lines.append(
-            f"| {name} | {percent(version['summary']['main'])}"
-            f" | {percent(version['summary']['correct'])}"
-            f" | {verdict(compared) if compared else ''} |"
-        )
+            cells = [f"stopped: {version['stopped']}"] + [""] * (len(columns) - 2)
+        else:
+            gates = [version.get(f"gate_vs_{baseline}") for baseline in baselines]
+            cells = [percent(version["summary"][part]) for part in ("main", "correct")]
+            cells += [verdict(result) if result else "" for result in gates]
+        lines.append(f"| {' | '.join([name, *cells])} |")
 
     lines += ["", "| Corrections | What DPO adds to SFT |", "|---|---|"]
     for version in versions.values():
