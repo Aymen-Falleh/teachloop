@@ -44,6 +44,10 @@ goal but reaches it with a simple classification-style loss on pairs.
 **Why not GRPO?** GRPO needs a reward for each generated answer. We have pairs
 of answers, which is what DPO uses.
 
-**What goes wrong with DPO?** It can favour longer answers, because people often
+**What happened in this project?** DPO made versions 15 to 20 points worse, while KL stayed
+low. Many rejected answers had an invented name where the right answer had none, and the
+model learned to leave names out. See the [results](../results/README.md).
+
+**What else goes wrong with DPO?** It can favour longer answers, because people often
 do, and it can lower the probability of both answers while still widening the
 gap. So we also track answer length, KL and scores on held-out examples.

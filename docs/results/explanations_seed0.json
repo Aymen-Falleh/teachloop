@@ -1,0 +1,2486 @@
+{
+  "task": "explanations",
+  "correction_source": "simulated",
+  "answers_read": 186,
+  "config": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "sft_epochs": 2,
+    "sft_lr": 0.0001,
+    "dpo_epochs": 1,
+    "dpo_lr": 2e-05,
+    "beta": 0.1,
+    "batch_size": 4,
+    "max_length": 1024,
+    "max_grad_norm": 1.0,
+    "kl_limit": 0.5,
+    "kl_every": 10,
+    "kl_probe_size": 8,
+    "seed": 0
+  },
+  "versions": {
+    "base": {
+      "summary": {
+        "main": {
+          "mean": 0.41,
+          "low": 0.35,
+          "high": 0.47000000000000003
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 0.1,
+          "low": 0.0,
+          "high": 0.25
+        },
+        "comparison": {
+          "mean": 0.15,
+          "low": 0.0,
+          "high": 0.3
+        },
+        "plain": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 813.35,
+      "answers": [
+        "A firewall is like a security guard for your computer network. It's a program or a set of rules that helps protect your computer from unwanted visitors, like hackers or viruses.\n\nImagine your computer is like a house, and the firewall is like a gatekeeper. The gatekeeper makes sure that only people who are allowed to enter the house (like your friends) can do so. Similarly, the firewall makes sure that only people who are allowed to access your computer (like your friends) can do so.\n\nFirewalls can be hardware-based, meaning they're a physical device that sits between your computer and the internet, or they can be software-based, meaning they're a program that runs on your computer.\n\nFirewalls can also be configured to block certain types of traffic, like incoming emails or incoming files, or they can be configured to allow certain types of traffic, like outgoing emails or outgoing files.\n\nFirewalls are an important tool for protecting your computer from cyber threats, and they're becoming more and more important as the internet becomes more and more connected.",
+        "A hash table is a data structure that allows for efficient storage and retrieval of data. It works by using a hash function to map keys to specific locations in the table. This means that when you want to look up a value in the table, the hash function takes the key and converts it into an index that can be used to quickly find the value.\n\nThe hash function takes the key and converts it into an index that can be used to quickly find the value.\nThe hash function takes the key and converts it into an index that can be used to quickly find the value. This index is then used to locate the value in the table. If the key is not found in the table, the hash function may need to be called again with the key to find the next available index.\n\nThis process is much faster than searching through a list of values, as it only requires a few simple calculations to find the value. This makes hash tables an efficient data structure for storing and retrieving data.",
+        "Recursion is a programming technique where a function calls itself repeatedly until a certain condition is met. It is a way to solve problems by breaking them down into smaller, more manageable parts. The function that calls itself is called the recursive function, and the part that calls the recursive function is called the recursive call.\n\nHere's an example to illustrate recursion:\n\n```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)\n```\n\nIn this example, the `factorial` function calls itself with a smaller value of `n` until `n` reaches 0. At that point, the function returns 1, and the recursive calls start returning values back up the call stack. The final result is the product of all the numbers from `n` down to 1.\n\nRecursion can be a powerful tool for solving problems, but it can also be tricky to implement correctly, especially if the base case (the condition that stops the recursion) is not well-defined.",
+        "A compiler is a program that translates source code written in a high-level programming language into machine code that can be executed by a computer's processor. The process of translating the source code into machine code is called compilation.\nWithout a compiler, programmers would have to write machine code directly, which would be very difficult and time-consuming. The compiler simplifies this process by automatically converting the high-level code into machine code, which can then be executed by the computer's processor.\nIn summary, a compiler is necessary because it allows programmers to write high-level code that can be easily translated into machine code, making it easier to write and maintain programs.",
+        "A load balancer is a device or software that distributes network traffic across multiple servers. It helps to ensure that the servers are evenly loaded and that the network is not overloaded. This can help to improve the performance and reliability of a network, as well as reduce the risk of downtime. Load balancers can be used in a variety of different environments, including web servers, email servers, and database servers.",
+        "An API, or Application Programming Interface, is a set of rules and protocols that allows different software applications to communicate with each other. It's like a set of instructions that tells one program how to talk to another program.\n\nThink of it like a language that different apps can understand and use to share information or perform tasks. For example, if you have a website that sells products, it might use an API to connect with a payment processor to allow customers to pay for their purchases.\n\nAPIs are used in many different ways, from connecting different websites to sharing data between different apps. They make it easier for developers to build new applications and integrate existing ones, which can help businesses and organizations to streamline their operations and improve their services.",
+        "A race condition is a type of error that occurs in a computer program when the order of operations is not predictable. This can happen when multiple threads or processes are accessing shared resources, such as memory or a database, and the order in which they access these resources is not consistent.\nFor example, imagine you have a program that is supposed to add two numbers together. However, if two threads are accessing the same memory location at the same time, the order in which they read and write the numbers can be unpredictable. This can lead to incorrect results, such as adding the numbers in the wrong order or not adding them at all.\nRace conditions can be difficult to detect and fix, as they can occur in unexpected ways and can be difficult to reproduce. They can also have serious consequences, such as data corruption or loss, if not properly handled.",
+        "Caching is a technique used to speed up the loading of websites by storing copies of frequently accessed data in a temporary location. When a user visits a website, the browser sends a request to the server to retrieve the requested data. If the data is already in the browser's cache, the browser can serve it from the cache instead of sending a new request to the server. This reduces the time it takes for the website to load, as the data is already available in the browser's memory. Caching can be used for various types of data, such as images, videos, and scripts, and can significantly improve the performance of a website.",
+        "Version control is a system that helps keep track of changes to a project or document over time. It allows multiple people to work on the same project simultaneously and allows them to see the changes made by others. This is important because it helps prevent conflicts and ensures that everyone is working on the same version of the project. Version control systems are commonly used in software development, but they can also be used for other types of projects.",
+        "Overfitting is a common problem in machine learning where a model learns the training data too well, to the point where it performs poorly on new, unseen data. This happens when a model is too complex and captures the noise or random fluctuations in the training data, rather than the underlying patterns.\n\nImagine you're trying to predict the weather based on temperature. If you have a model that can perfectly predict the weather for every single day in the past, but then can't predict the weather for any day in the future, it's overfitting. The model has learned the noise in the past data (like a particular day being sunny or rainy) instead of the actual weather patterns.\n\nTo avoid overfitting, machine learning practitioners often use techniques like regularization, cross-validation, and simpler models that generalize better to new data.",
+        "A container is a lightweight, standalone, executable package that includes everything needed to run a piece of software, including the code, libraries, and dependencies. Containers are designed to be portable, meaning that they can run on any system that has the necessary software installed, and they can be easily shared and distributed.\nDocker is a popular containerization platform that allows developers to package their applications and their dependencies into containers. Docker containers are lightweight and efficient, and they can be easily managed and deployed using a command-line interface or a graphical user interface.\nContainers are a key component of the DevOps culture, which emphasizes collaboration, automation, and continuous integration and delivery. By using containers, developers can create consistent and repeatable environments for their applications, which can help to improve the quality and reliability of their software.",
+        "Public key encryption is a method of encrypting and decrypting data using two different keys. The keys are generated in such a way that they are mathematically related, but it is computationally infeasible to derive one key from the other. This means that even if someone has access to the public key, they cannot easily derive the private key, which is necessary to decrypt the data.\n\nHere's a simplified explanation of how it works:\n\n1. **Key Generation**: A pair of keys is generated, one public and one private. The public key is made available to anyone, while the private key is kept secret.\n\n2. **Encryption**: To encrypt a message, the sender uses the recipient's public key. This public key is like a \"door\" that can only be opened by the private key.\n\n3. **Decryption**: The recipient uses their private key to decrypt the message. This is like a \"key\" that can open the door to the encrypted message.\n\n4. **Security**: The security of public key encryption relies on the difficulty of breaking the mathematical relationship between the keys. If someone tries to decrypt a message without the private key, they will not be able to do so because the private key is not publicly known.\n\nThis method is widely used in",
+        "Latency is a term used in computing and telecommunications to describe the time it takes for a signal to travel from one point to another. It refers to the delay or lag between the time a request is made and the time the response is received.\n\nFor example, when you make a request to a website, such as typing a search query into a search engine, the request travels from your device to the server hosting the website, and then back to your device. The time it takes for this request to travel from one point to another is the latency.\n\nLatency can be affected by a variety of factors, including the distance between the requestor and the server, the speed of the network connection, and the type of network being used. High latency can cause delays in web browsing, video streaming, and other online activities, making them less responsive and less enjoyable to use.",
+        "A database index is a data structure that helps speed up the retrieval of data from a database. It is a way of organizing data in a way that makes it easier to search for specific information.\nThink of a database index like a map for a city. If you want to find a specific building in the city, you would use the map to quickly find it. Similarly, a database index helps the database find the data it needs quickly, which can speed up the retrieval process.\nThere are different types of database indexes, such as B-tree indexes and hash indexes. Each type of index is designed for different types of data and queries. For example, a B-tree index is good for searching large amounts of data, while a hash index is good for searching small amounts of data.\nIn summary, a database index is a data structure that helps speed up the retrieval of data from a database by organizing the data in a way that makes it easier to search for specific information.",
+        "Computers use binary because it is a simple and efficient way to represent and process information. Binary is a base-2 number system that uses only two digits: 0 and 1. These digits can be easily represented by two states, such as on and off, or true and false. This makes it easy for computers to store and manipulate information.\nIn binary, each digit represents a power of 2, starting with 2^0 (which is 1) and increasing by one for each subsequent digit. For example, the binary number 1011 represents the decimal number 11 because:\n1 * 2^3 + 0 * 2^2 + 1 * 2^1 + 1 * 2^0 = 8 + 0 + 2 + 1 = 11\nThis makes it easy for computers to perform arithmetic operations, such as addition and subtraction, using simple logic gates. It also makes it easy to store and manipulate large amounts of data, as each binary digit can represent a single bit of information.\nOverall, binary is a fundamental concept in computer science and is used in almost all aspects of computing, from the hardware that makes up a computer to the software that runs on it.",
+        "A neural network is a type of artificial intelligence that is modeled after the human brain. It is a system of interconnected nodes, or \"neurons,\" that work together to process information and make decisions. Each neuron receives input from other neurons, processes it using a set of mathematical operations, and then sends output back to other neurons. This process is repeated many times, with the output of each neuron feeding back into the input of other neurons, until the final output is produced. Neural networks are used in a wide range of applications, including image and speech recognition, natural language processing, and autonomous vehicles.",
+        "Technical debt is a term used in software development to describe the cost of making a decision that sacrifices the quality of the code in order to meet a deadline or deliver a feature faster. It's like when you have to skip brushing your teeth to get to the movies, and you know you'll regret it later. In software development, technical debt is the cost of making a decision that sacrifices the quality of the code in order to meet a deadline or deliver a feature faster. It's like when you have to skip brushing your teeth to get to the movies, and you know you'll regret it later.",
+        "DNS stands for Domain Name System. It's like a phone book for the internet. When you type a website address into your web browser, like \"www.example.com\", your computer doesn't know how to find that website. DNS helps your computer translate the website address into the IP address that your computer can use to connect to the website.\nThink of DNS like a map that tells your computer where to go to find the website you're looking for. When you type in a website address, DNS looks up the IP address for that website and sends that information to your computer. Your computer then uses that IP address to connect to the website.\nSo, DNS is important because it helps your computer find the websites you want to visit quickly and easily. Without DNS, it would be much harder to use the internet!",
+        "A memory leak is a problem that occurs when a program or application fails to release memory that it has allocated. This can happen for a variety of reasons, such as a program not properly freeing up memory that it has used, or a program not properly managing memory allocation and deallocation.\nWhen a program has a memory leak, it can cause the program to consume more and more memory over time, until it eventually runs out of memory and crashes. This can be a serious problem, as it can cause the program to become unresponsive or even crash, which can be frustrating for users.\nTo prevent memory leaks, it is important to properly manage memory allocation and deallocation in your program. This means making sure that you always free up memory that you have allocated, and that you do not allocate more memory than you need. By doing this, you can help prevent memory leaks from occurring in your program.",
+        "An operating system (OS) is like the brain of a computer. It's the software that tells the computer what to do and how to do it. It manages all the hardware and software on a computer, including the CPU, memory, storage, and input/output devices. The OS also provides a user interface, which is the way you interact with the computer. Without an operating system, a computer would be like a car without a driver - it would be difficult to use and would not be able to perform any useful tasks."
+      ],
+      "scores": [
+        0.4,
+        0.4,
+        0.2,
+        0.4,
+        0.6,
+        0.6,
+        0.4,
+        0.2,
+        0.6,
+        0.4,
+        0.4,
+        0.2,
+        0.4,
+        0.6,
+        0.4,
+        0.2,
+        0.4,
+        0.6,
+        0.4,
+        0.4
+      ]
+    },
+    "base_with_rules": {
+      "summary": {
+        "main": {
+          "mean": 0.67,
+          "low": 0.5900000000000001,
+          "high": 0.74
+        },
+        "correct": {
+          "mean": 0.05,
+          "low": 0.0,
+          "high": 0.15
+        },
+        "length": {
+          "mean": 0.7,
+          "low": 0.5,
+          "high": 0.9
+        },
+        "comparison": {
+          "mean": 0.6,
+          "low": 0.4,
+          "high": 0.8
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.15,
+          "low": 0.0,
+          "high": 0.3
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 403.65,
+      "answers": [
+        "A firewall is like a gatekeeper for your computer network. Imagine you have a garden, and you want to keep out pests and intruders. A firewall acts as a gatekeeper, checking who can enter your network (like your garden) and what they can do. It's like a security guard at your front door, making sure only people you trust can come in and that they're not doing anything harmful.",
+        "Imagine a hash table as a magical map where you can quickly find your way to any place you want. It's like a treasure hunt, but instead of following a map, you use a special code (called a hash) to find your way directly to the treasure. This makes it super fast to find things, just like how you can find your favorite toy in a toy box much faster than searching through all the other toys. In short, it's like having a super smart friend who knows exactly where everything is!",
+        "Recursion is like a recipe where you make something by repeating the same steps over and over, just like making a cake. You start with the basic ingredients (the base case) and then keep adding more ingredients (the recursive case) until you reach the end. It's a way to solve problems by breaking them down into smaller, simpler parts. Think of it as building a tower with blocks; you start with a small block and keep adding more, just like solving a problem by breaking it into smaller problems.",
+        "Think of it like a translator for computer languages. Just as you need a translator to understand a language you don't speak, a compiler translates code written in a high-level language (like Python) into a machine language (like binary) that computers can understand and execute. Without a compiler, you'd have to manually translate each line of code, which would be very time-consuming and error-prone.",
+        "Imagine a load balancer as a traffic cop for your internet service. Just like how a traffic cop directs cars to different lanes to avoid traffic jams, a load balancer directs internet traffic to different servers to ensure that no single server gets too much work, just like how traffic lights ensure cars don't get stuck in one lane.",
+        "An API is like a set of instructions for a computer program. Imagine you have a toy box, and each toy has a special way to open it. An API is like a set of these special ways for different computer programs to talk to each other. It's like a secret language that programs can understand and use to share information and work together. Think of it as a way for different apps to communicate and share data, just like how you might share your toys with your friends.",
+        "Imagine you're playing a game where you and your friends take turns spinning a wheel to see who gets to go first. If you spin the wheel and then immediately spin it again, you might end up spinning it twice in a row. This is like a race condition in computer programming. It happens when the order of events is not predictable, causing unexpected results. Just like spinning the wheel twice, the outcome can vary depending on the timing of the events, leading to bugs in your program.",
+        "Imagine your computer is like a busy library. When you visit a website, it's like going to a bookshelf to find a book. Caching is like having a copy of the book in your backpack before you go to the library. This way, when you need the same book again, you don't have to wait for someone else to find it in the library. It's faster and saves time, just like having your own copy of a book makes it easier to find and read.",
+        "Version control is like keeping a record of all the changes you make to a project, just like keeping a diary of your daily activities. It helps you remember how your project looked before you made changes and lets you go back to a previous version if something goes wrong. Imagine you're building a Lego castle, and you can always go back to how it looked when you started, just like you can go back to a previous version of your diary.",
+        "Think of overfitting like trying to draw a perfect picture of a vase with just one leaf. The model learns to recognize the leaf perfectly but ignores the rest of the vase, making it look like a random mess. In machine learning, overfitting happens when a model learns the training data too well, including its noise and outliers, rather than generalizing to new data. It's like memorizing the details of a test question instead of understanding the concept.",
+        "A container is like a portable, self-contained environment for running software applications. Imagine a box that holds all the tools and settings needed to run a program, just like a suitcase holds all your clothes. Containers are used in Docker to package applications and their dependencies, making it easy to run them on different machines. Think of it as a way to carry your laptop around without worrying about all the extra stuff it needs.",
+        "Think of it like a secret handshake between two friends. Each person has a special code (public key) that they share with the other. When they want to send a secret message, they use the other person's code to scramble the message. Only the other person has the special code to unscramble it, keeping the message safe. It's like having a special code that only you and your friend know, and no one else does.",
+        "Think of latency as the delay when you're streaming a video. Imagine you're watching a movie on Netflix. If the video starts playing right away, that's low latency. But if the video starts buffering and then finally plays, that's high latency. It's like waiting for a game to load before you can play it.",
+        "A database index is like a shortcut in a library. Imagine you're looking for a specific book, and instead of flipping through every page, you use the index, which lists the titles alphabetically. This makes it faster to find what you're looking for. Just like how an index helps you quickly locate information in a book, a database index speeds up searches in a database.",
+        "Think of it like a secret code. Computers use binary because it's super simple and easy for them to understand. Imagine if you had a special language where you only used the numbers 0 and 1. That's binary! It's like a secret language that computers use to talk to each other. This makes it super fast and efficient for them to process information. In short, binary is like a super secret code that computers love to use.",
+        "Imagine a neural network as a brain-like system that learns from data. It's like a computer that can recognize patterns and make decisions, just like how your brain processes information and makes choices. Think of it as a super smart helper that can understand and respond to complex tasks, much like how you can understand and respond to different situations.",
+        "Think of it like a backlog of unfinished tasks in a project. Just like how you might delay cleaning your room to watch more TV, developers delay fixing bugs or implementing features to meet deadlines. Over time, this backlog grows, causing the project to slow down and become less efficient. In short, technical debt is when you delay fixing problems to save time, but it can lead to bigger issues down the line.",
+        "DNS stands for Domain Name System. It's like a phone book for the internet, translating human-readable domain names into IP addresses so computers can find websites. Think of it as a map that helps you find your way to a friend's house by giving you the street name instead of the house number.",
+        "A memory leak is like a sponge that keeps absorbing water but never letting it go back. When a program uses more memory than it should, it can cause the computer to run slower and slower until it stops working altogether. It's like if you keep drinking from a cup without putting any water back, eventually the cup will be empty.",
+        "Think of your computer as a house. An operating system is like the house's layout and the rules that tell everything how to work together. It's the software that manages all the hardware and makes sure your computer runs smoothly. Just as you have rules for your house to keep it tidy and functional, an operating system has rules to keep your computer running efficiently."
+      ],
+      "scores": [
+        0.6,
+        0.6,
+        0.4,
+        0.8,
+        0.6,
+        0.6,
+        0.4,
+        0.4,
+        0.4,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.6,
+        1.0,
+        0.8,
+        0.8,
+        0.8,
+        0.6,
+        0.8
+      ]
+    },
+    "base_with_examples": {
+      "summary": {
+        "main": {
+          "mean": 0.99,
+          "low": 0.97,
+          "high": 1.0
+        },
+        "correct": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 235.55,
+      "answers": [
+        "Think of a firewall as a security guard at your door, checking everyone who comes in to make sure they're allowed. In short, it's a system that monitors and controls incoming and outgoing network traffic based on security rules.",
+        "Think of a hash table as a fast search engine for your digital library. It uses a special code, like a fingerprint, to quickly find what you're looking for, just like how a fingerprint helps you find a lost item. In short, it's designed to be very fast at finding things.",
+        "Think of recursion like a recipe that calls for itself. In short, it's a process where a function calls itself repeatedly until a certain condition is met.",
+        "Think of a compiler as a translator that converts code written in a high-level language, like Python or Java, into a machine-readable code, like binary. In short, it makes the code understandable to computers.",
+        "Think of a load balancer as a traffic cop for the internet, directing traffic to the best available server. In short, it helps distribute traffic evenly across multiple servers, ensuring that no single server is overloaded.",
+        "An API is like a set of instructions for a computer program to talk to other programs. It's like a language that allows different software to communicate with each other, just like how you might use a language to talk to your friends. In short, it's a way for different programs to share information and work together.",
+        "Think of a race condition as a situation where two or more processes or threads of execution are running at the same time, and one of them might get the chance to run before the others, causing an unexpected result. In short, it's a problem that can occur in computer programs when the order of events is not predictable.",
+        "Think of caching like a memory bank for your computer. When you visit a website, your computer stores a copy of the information it needs in this memory bank. The next time you visit the same page, your computer can quickly pull the information from the memory, rather than waiting for the full page to load from the internet. This makes websites load faster. In short, caching speeds up your internet experience by storing frequently used information locally.",
+        "Think of version control like keeping track of different versions of a story you're writing. In short, it helps you keep track of changes and revert to previous versions if needed.",
+        "Think of overfitting in machine learning as trying to fit a square peg into a round hole. In short, it means the model is too complex and fits the training data too closely, including its noise and outliers, which makes it perform poorly on new, unseen data.",
+        "Think of a container as a portable home for your software, just like how you might pack your clothes in a suitcase. In short, it's a way to package and run applications in a way that's easy to transport and manage.",
+        "Think of public key encryption like a secret handshake between two friends. In short, it uses a pair of keys - one public and one private - to encrypt and decrypt messages.",
+        "Think of latency as the delay when you're talking to someone on the phone. In short, it's the time it takes for a signal to travel from one place to another.",
+        "Think of a database index as a shortcut in a library, making it easier to find books you're looking for. In short, it speeds up searches by organizing data in a way that's easier for the computer to find.",
+        "Think of binary as a secret code that computers understand. It's like a language they speak, using only two symbols: 0 and 1. In short, binary makes it easier for computers to process and store information.",
+        "Think of a neural network as a brain-like system that learns from data, much like how your brain learns from experiences. In short, it's a machine learning model that can recognize patterns and make decisions based on data.",
+        "Think of technical debt as a backlog of unfinished work in your code, like a pile of undone chores. In short, it's when you delay fixing code issues to save time, but it can lead to bigger problems down the road.",
+        "Think of DNS as a phonebook for the internet, helping computers find each other by translating website names into IP addresses. In short, it's like a directory that tells your computer where to find the information it needs to connect to the internet.",
+        "Think of a memory leak as a hole in your computer's memory, where it keeps taking in more and more data without letting it go. In short, it's when a program keeps using more and more memory, eventually causing the computer to slow down or crash.",
+        "Think of an operating system like the operating manual for your computer, telling you how to use it and what to do. In short, it's the software that manages your computer's hardware and software resources."
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "sft_10": {
+      "corrections": 10,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.7187847793102264
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.7222770750522614
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.445435643196106
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.5277817994356155
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.3831875026226044
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3556066155433655
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.48,
+          "low": 0.42000000000000004,
+          "high": 0.5399999999999999
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 0.65,
+          "low": 0.45,
+          "high": 0.85
+        },
+        "comparison": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "on_topic": {
+          "mean": 0.75,
+          "low": 0.55,
+          "high": 0.9
+        }
+      },
+      "mean_answer_characters": 464.3,
+      "answers": [
+        "A firewall is like a security guard for your computer network. It's a program or a set of rules that helps keep bad guys out of your computer system and protects your information from being stolen or hacked. It's like having a guard at the door to make sure only people who are supposed to be there can enter.",
+        "Imagine you have a big box of toys, and you want to find a specific toy quickly. Instead of looking through the whole box, you could use a special system to quickly find the toy you're looking for. This is similar to how a hash table works.\n\nIn a hash table, each item (like a toy) has a special code (like a toy's name) that helps you find it quickly. When you want to find a specific item, you use this code to look it up in the table. This makes it very fast to find what you're looking for, just like how quickly you can find your toy in the toy box.",
+        "Recursion is a way of solving problems by breaking them down into smaller and smaller pieces until you reach a simple case that can be solved directly. It's like solving a big puzzle by first solving smaller pieces of it.",
+        "Imagine you have a drawing on a piece of paper. You can draw on it, but it's not very useful unless you can show it to someone else. Similarly, a computer program is like a drawing on a piece of paper. It's useful, but it's not very useful unless you can show it to someone else in a way they can understand.\n\nA compiler is like a translator. It takes the drawing (the program) and translates it into a language that computers can understand and use. This makes it easier for other people to use and understand the program.",
+        "A load balancer is like a traffic cop for the internet. It's a computer system that distributes network traffic across multiple servers, ensuring that no single server is overloaded with too much traffic. This helps to keep the website or application running smoothly and prevents downtime.",
+        "An API is like a set of instructions that tells a computer how to talk to other computers. It's like when you tell your friend how to play a game - you give them the rules. An API is like giving a computer the rules for how to talk to other computers.",
+        "Imagine you're playing a game where you need to follow a set of rules to win. Now, let's say you have a friend who also wants to play the game. If you both start playing at the same time, and you both try to follow the rules at the same time, it can be confusing and might not work out as you want. That's kind of like a race condition in computer programming.\n\nIn computer programming, a race condition happens when two or more parts of a program run at the same time, and they might not work as expected because they're not synchronized. It's like if you and your friend both tried to draw on the same piece of paper at the same time, and you both ended up with messy drawings because you both tried to draw over each other.\n\nRace conditions can cause problems in computer programs because they can lead to errors or unexpected results. To avoid race conditions, programmers use special techniques to make sure that parts of the program run in a specific order, so they don't interfere with each other.",
+        "Imagine you're at a fast food restaurant and you order a burger. The restaurant has a big freezer full of burgers, but they don't want to keep all the burgers frozen because that would cost a lot of money. Instead, they keep some of the burgers frozen and some of them at room temperature. When you order a burger, the restaurant can quickly get the one you want from the freezer or the one you don't want from the room temperature. This way, they can serve you your burger faster and you get your burger faster too.\nNow, imagine a website is like a big restaurant. When a visitor comes to the website, they might need to download a lot of information to see what's on the website. This is like ordering a big burger with lots of toppings. The website has to download all the information at once, which can take a long time.\nCaching is like the restaurant's freezer. When a visitor comes to the website, the website can quickly get the information they need from the \"freezer\" (which is actually a special part of the website called a cache) instead of downloading everything at once. This way, the website can serve the visitor their information faster and the visitor can see the information they need faster too.",
+        "Version control is like keeping track of different versions of a story you're writing. Imagine you're writing a story, and you make changes to it. With version control, you can keep track of all the different versions of your story, so you can go back and read how it looked before you made certain changes. This helps you keep your story organized and allows you to easily go back to previous versions if you need to.",
+        "Imagine you're trying to guess what your friend is going to say next based on their previous words. If you're really good at guessing, you might be able to predict what they'll say even if they don't say anything. But if you're not very good at guessing, you might make a lot of mistakes. This is kind of like overfitting in machine learning.\n\nIn machine learning, overfitting is when a model learns the training data too well, to the point where it starts to fit the noise in the data instead of the actual pattern. This means the model is too complex and can't generalize well to new, unseen data. It's like if you're really good at guessing your friend's next words, but you can't guess what they'll say if they don't say anything.\n\nTo avoid overfitting, we need to make sure our model is not too complex and that it can generalize well to new data. This is often done by using techniques like regularization, which adds a penalty for complexity, or by using simpler models.",
+        "A container is like a virtual environment for running software. It's like a little sandbox where you can run your programs without affecting the rest of your computer. It's like having a special room in your house where you can play with your toys without messing up the rest of the house.",
+        "Public key encryption is a way to send a secret message to someone without them knowing the secret. It uses two different keys - a public key that anyone can use to send a message, and a private key that only the person who created the message knows. When someone sends a message using the public key, it can only be read by the person who has the private key. This makes it a very secure way to send information.",
+        "Latency is like when you're playing a game with your friends, and sometimes it takes a while for the other person to respond. In the world of computers and the internet, latency is like that. It's the time it takes for information to travel from one place to another. Imagine if you were sending a message to your friend, and it took a long time for them to get back to you. That's kind of like latency.",
+        "A database index is like a shortcut in a library. Imagine you have a big book with lots of pages, and you want to find a specific page quickly. Instead of flipping through every page, you could use a special index page that shows you where the page you're looking for is located. This makes it much faster to find the page you need. In a computer database, an index is a special list of important words or numbers that helps the computer find information quickly, just like the index in a book helps you find what you're looking for.",
+        "Computers use binary because it's a simple and efficient way to represent and process information. Binary uses only two digits, 0 and 1, which can be easily represented by the on and off states of electronic switches in a computer's hardware. This makes it easy for computers to perform calculations and store data.",
+        "A neural network is a type of artificial intelligence that is modeled after the human brain. It is a system of interconnected nodes, or \"neurons,\" that work together to process information and make decisions.",
+        "Technical debt is like when you borrow money from your parents to buy a toy. You promise to pay it back later, but you don't have to work hard to pay it back. It's easier to borrow money now, but you'll have to work harder to pay it back later. In the same way, technical debt is when you use shortcuts or inefficient code to make your software work faster or easier, but it will take more time and effort to fix later.",
+        "DNS stands for Domain Name System. It's like a phone book for the internet. When you type a website address like \"www.example.com\" into your browser, DNS helps your computer find the right computer that hosts that website. It's like telling your computer, \"Hey, I want to go to example.com, and I know where to find it!\"",
+        "A memory leak is when a program or application uses more memory than it should, and the memory is not returned to the system. This can happen when the program or application does not properly free up memory that it has used, or when it does not allocate enough memory to begin with. Over time, this can lead to a buildup of unused memory, which can slow down the program or application and even cause it to crash.",
+        "An operating system is like the boss of your computer. It's the program that tells all the other programs what to do and how to do it. It's like a manager for your computer, making sure everything runs smoothly."
+      ],
+      "scores": [
+        0.6,
+        0.4,
+        0.4,
+        0.2,
+        0.6,
+        0.4,
+        0.4,
+        0.2,
+        0.6,
+        0.4,
+        0.6,
+        0.6,
+        0.6,
+        0.4,
+        0.6,
+        0.4,
+        0.4,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "gate_vs_base": {
+        "passed": false,
+        "gain": 0.06999999999999999,
+        "low": 0.0,
+        "high": 0.13999999999999999,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.19,
+        "low": -0.27,
+        "high": -0.11000000000000001,
+        "reason": "worse than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.51,
+        "low": -0.5700000000000001,
+        "high": -0.45,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 7.0
+    },
+    "sft_dpo_10": {
+      "corrections": 10,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.7187847793102264
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.7222770750522614
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.445435643196106
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.5277817994356155
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.3831875026226044
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3556066155433655
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931437849998474,
+          "margin": 6.771087646484375e-05,
+          "preference_accuracy": 0.75
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.6240150034427643,
+          "margin": 1.4391307830810547,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.5368677079677582,
+          "margin": 3.4350013732910156,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "kl": 0.00226212409324944
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.5,
+          "low": 0.45999999999999996,
+          "high": 0.54
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 0.65,
+          "low": 0.45,
+          "high": 0.85
+        },
+        "comparison": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "on_topic": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 413.55,
+      "answers": [
+        "A firewall is like a gatekeeper for your computer or network. It's a program or a set of rules that helps keep bad things out and good things in. Imagine you have a garden, and you want to make sure only your favorite plants get in and out. A firewall does something similar, but for computers and the internet. It's like a security guard for your digital world.",
+        "Imagine you have a big box of toys, and you want to find a specific toy quickly. Instead of looking through the whole box, you could use a special system to quickly find the toy you're looking for. This is similar to how a hash table works.\n\nIn a hash table, each item (like a toy) has a special code (like a toy's name) that helps you find it quickly. When you want to find a toy, you use this code to look it up in the table. This makes it very fast to find what you're looking for, just like how quickly you can find your favorite toy in the toy box.",
+        "Recursion is a way of solving problems where the solution depends on solving smaller versions of the same problem. It's like breaking a big problem into smaller, simpler problems that are easier to solve.",
+        "Imagine you have a drawing on a piece of paper. You can draw it, but it's not very clear. To make it better, you can use a computer program to help you draw it. The computer program is like a compiler. It takes your drawing (which is like the code) and helps you make it clearer and more understandable. This way, you can see your drawing better and make it look more like what you wanted.",
+        "A load balancer is like a traffic cop for the internet. Imagine you have a bunch of friends who want to play a game together, but there's only one big playground. The load balancer is like a friend who knows where all your friends are and where the playground is. It helps to direct your friends to the playground in a way that makes sure everyone can play and the game runs smoothly.",
+        "An API is like a set of instructions for a computer program. It tells the program how to talk to other programs and get information from them. It's like a language that programs use to communicate with each other.",
+        "Imagine you're playing a game where you need to follow a set of rules to win. Now, let's say you have a friend who also wants to play the game. If you both start playing at the same time, and you both try to follow the rules at the same time, it can be confusing and might not work out as you want. That's kind of like a race condition in computer programming.\n\nIn computer programming, a race condition happens when two or more parts of a program run at the same time, and they might not work as expected because they're not following the same rules. It's like if you and your friend both tried to decide who gets to play with the toy at the same time, and you both try to decide at the same time, it might not be fair.",
+        "Imagine you're at a fast food restaurant, and instead of waiting in line, you get your food right away. That's kind of like what caching does for websites. When you visit a website, your computer doesn't have to wait for the whole page to load. Instead, it gets a copy of the most important parts of the page, like the title and the main image. This way, when you visit the website again, your computer can quickly show you the same important parts, just like you get your food right away. This makes the website load faster and you can use it more quickly.",
+        "Version control is like keeping track of different versions of a story you're writing. Imagine you're writing a story, and you make changes to it. With version control, you can keep track of all the different versions of your story, so you can go back and read how it looked before you made certain changes. This helps you keep your story organized and allows you to easily go back to previous versions if you need to.",
+        "Imagine you're trying to guess what your friend is going to say next based on their previous words. If you're really good at guessing, you might be able to predict what they'll say even if they don't say anything. But if you're not very good at guessing, you might make a lot of mistakes. In machine learning, overfitting is like that. It's when a model learns the training data too well, including the noise and random variations, and ends up performing poorly on new, unseen data.",
+        "A container is like a virtual home for your computer programs. Imagine you have a toy box, and you want to keep all your toys organized. A container is like a special toy box that keeps your computer programs organized and safe. It's like a mini-computer that runs your programs, just like your toy box holds your toys.",
+        "Public key encryption is a way to send a secret message to someone without them knowing the secret. It uses two different keys - a public key that anyone can use to send a message, and a private key that only the person who created the message knows. When someone sends a message using the public key, it can only be read by the person who has the private key. This makes it very secure and useful for things like online banking and email.",
+        "Latency is like when you're playing a game with your friends, and sometimes it takes a while for the other person to respond. In technology, latency is when something takes a long time to happen, like when you're trying to send a message and it takes a while for it to reach the other person.",
+        "Imagine you have a big book of recipes. To find a recipe quickly, you might use a special index at the beginning of the book. This index helps you quickly find the recipe you're looking for by using a number or letter instead of flipping through the whole book. In a computer, a database index is like that special index in the book. It helps the computer find the information you need much faster than searching through all the data.",
+        "Computers use binary because it's a simple and efficient way to represent and process information. Binary uses only two digits, 0 and 1, which can be easily represented by the on and off states of electronic switches in a computer. This makes it easy for computers to perform calculations and store data.",
+        "A neural network is a type of computer program that is designed to mimic the way the human brain works. It is made up of many interconnected \"neurons\" that can learn and adapt to new information. This allows the neural network to recognize patterns and make predictions based on that information.",
+        "Imagine you're building a big Lego castle, but you're not using the best Lego pieces. You might use smaller pieces that don't fit together as well as the big ones. This means your castle might not be as strong or stable as it could be. In software development, \"technical debt\" is like using less good tools or techniques to get something done faster. It's when you make a decision that saves time or effort now, but later you'll have to spend more time or effort to fix the problems caused by that decision.",
+        "DNS stands for Domain Name System. It's like a phone book for the internet. When you type a website address like \"www.example.com\" into your browser, DNS helps your computer find the right computer that hosts that website. It's like telling your computer, \"Hey, I want to go to example.com, and I know where to find it!\"",
+        "Imagine your computer's memory is like a big sandbox. When you play with toys in the sandbox, you might accidentally drop a toy and it gets stuck in the sand. If you don't pick it up and move it, it will stay there forever, never going back to the sandbox. That's kind of like a memory leak in a computer program.\n\nWhen a program uses memory, it's like playing with toys in the sandbox. If the program doesn't clean up after itself and release the memory it uses, it's like leaving toys in the sandbox without putting them back. Over time, the sandbox gets full of toys that never go away, and eventually, the sandbox can't hold any more toys. This is what happens with a memory leak in a computer program.\n\nTo fix a memory leak, you need to clean up after yourself and release the memory you use, just like picking up your toys and putting them back in the sandbox.",
+        "An operating system is like the boss of your computer. It's the program that tells all the other programs what to do and how to do it. It's like a manager for your computer, making sure everything runs smoothly."
+      ],
+      "scores": [
+        0.6,
+        0.4,
+        0.4,
+        0.6,
+        0.4,
+        0.6,
+        0.4,
+        0.4,
+        0.6,
+        0.4,
+        0.4,
+        0.4,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.4,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.09,
+        "low": 0.030000000000000006,
+        "high": 0.14999999999999997,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.17,
+        "low": -0.24000000000000005,
+        "high": -0.1,
+        "reason": "worse than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.49000000000000005,
+        "low": -0.54,
+        "high": -0.44000000000000006,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 6.8
+    },
+    "sft_25": {
+      "corrections": 25,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.57926806807518
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.5502560138702393
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.6654321253299713
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.7053415775299072
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.4803736209869385
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.5076781809329987
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.3565179109573364
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.4208964705467224
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.2810777723789215
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.2872397750616074
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.082081526517868
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.1689080595970154
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.1227577179670334
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.2474114894866943
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.62,
+          "low": 0.5700000000000001,
+          "high": 0.67
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 0.3,
+          "low": 0.1,
+          "high": 0.5
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "on_topic": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 239.8,
+      "answers": [
+        "Think of a firewall like a gatekeeper for your house. It lets in only the people you trust and keeps out the strangers. In the digital world, it's like a barrier that controls what information can enter or leave your computer or network.",
+        "Imagine a hash table as a magical map where you can quickly find your way to any place you want. It's like having a super-organized friend who knows exactly where everything is.",
+        "Imagine you have a recipe for making a cake. The recipe tells you to mix the ingredients, bake it, and then repeat the process. In programming, recursion is like following that recipe, but instead of mixing ingredients, you're calling a function to solve a problem.",
+        "Imagine you're writing a story in a secret code. To share it with others, you need to translate it into a language they can understand. Similarly, a program needs a compiler to translate its code into instructions that a computer can execute.",
+        "Imagine you have a bunch of friends who each have a toy. A load balancer is like a helper who evenly distributes these toys among all your friends, so everyone gets a fair share.",
+        "Think of an API like a recipe book for your computer. It tells your computer how to do things, just like a recipe tells you how to make a cake.",
+        "Imagine you're playing a game where you need to follow a specific order to win. Now, if you're not careful, you might accidentally skip steps or do things out of order, messing up the game. That's kind of like what a race condition is in computer programming. It happens when the order of operations isn't as expected, leading to unpredictable results.",
+        "Imagine your website is like a big library. When you visit, it's like going to the library to find a book. If you go back to the same spot, you don't have to walk all the way, right? That's because you're already there. Caching is like having a copy of the book in your backpack. When you need it again, you just grab it from your backpack instead of going to the library. This makes it faster and more convenient for you.",
+        "Imagine you're building a big Lego tower. You have different parts (like code) that you need to add to your tower. Version control is like a special box where you keep track of all the parts you've added, so you can always go back and see how your tower was built.",
+        "Imagine you're trying to guess what your friend is thinking by looking at their face. If you focus too much on tiny details that don't really matter, you might end up guessing incorrectly. In machine learning, overfitting is like that. It happens when a model learns the noise in the data instead of the important patterns, making it perform well on training data but poorly on new, unseen data.",
+        "Think of a container like a portable, self-contained home for your computer files. It's like packing up your toys and putting them in a box, so you can take them anywhere. In Docker, it's a way to package your application and all its dependencies into a single, isolated unit, making it easy to run and share.",
+        "Imagine you have a special code that lets you send a secret message to your friend. This code is like a key that only you and your friend know. No one else can read your message because they don't have the same key. It's like having a secret handshake that only you and your friend understand.",
+        "Imagine you're playing a video game where you need to react quickly. Latency is like the delay between when you press a button and when the game responds. In simpler terms, it's how quickly your computer or device can process and respond to commands.",
+        "Imagine a database as a big library. A database index is like a special shelf where you can quickly find books you're looking for. It speeds up searching for information, just like how you can quickly find a book in a specific section of the library.",
+        "Think of binary as a secret code that computers understand. It's like a language they speak to communicate and process information.",
+        "Imagine a neural network as a super smart brain that can learn and understand complex patterns in data. It's like a digital brain that can recognize faces, understand languages, and even play games.",
+        "Think of technical debt as borrowing money from your future self to build a house now. You can't pay back the debt, but you can keep the house.",
+        "DNS is like a phone book for the internet. It helps computers find each other by translating website names into IP addresses, making it easier for people to type in a website's name instead of remembering its long number.",
+        "Imagine your computer's memory is like a big sandbox. If you keep adding toys (data) without cleaning up (releasing space), eventually the sandbox will overflow. That's a memory leak.",
+        "Think of an operating system like the brain of your computer. It controls everything you do on your device, from opening apps to playing games."
+      ],
+      "scores": [
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.4,
+        0.6,
+        0.6,
+        0.4,
+        0.6,
+        0.6,
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.8
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.20999999999999996,
+        "low": 0.13,
+        "high": 0.27999999999999997,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.050000000000000024,
+        "low": -0.12000000000000002,
+        "high": 0.019999999999999973,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.37,
+        "low": -0.42000000000000004,
+        "high": -0.32,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_25": {
+      "corrections": 25,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.57926806807518
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.5502560138702393
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.6654321253299713
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.7053415775299072
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.4803736209869385
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.5076781809329987
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.3565179109573364
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.4208964705467224
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.2810777723789215
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.2872397750616074
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.082081526517868
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.1689080595970154
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.1227577179670334
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.2474114894866943
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931459754705429,
+          "margin": 2.384185791015625e-05,
+          "preference_accuracy": 0.75
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.4720218554139137,
+          "margin": 5.094005584716797,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.2686447873711586,
+          "margin": 11.899211883544922,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.2414923496544361,
+          "margin": 14.027575969696045,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.12673487327992916,
+          "margin": 22.028018951416016,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.030214657075703144,
+          "margin": 36.62472152709961,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.12317796051502228,
+          "margin": 20.31903839111328,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "kl": 0.018121831119060516
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.65,
+          "low": 0.5900000000000001,
+          "high": 0.7
+        },
+        "correct": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 0.55,
+          "low": 0.35,
+          "high": 0.75
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "on_topic": {
+          "mean": 0.7,
+          "low": 0.5,
+          "high": 0.9
+        }
+      },
+      "mean_answer_characters": 199.7,
+      "answers": [
+        "Think of a firewall like a gatekeeper for your house. It lets in only the people you trust and keeps out the strangers.",
+        "Imagine a hash table as a big box where you can quickly find your favorite toy. It's organized in a special way that makes it super fast to find what you're looking for.",
+        "Imagine you have a recipe for making a cake. The recipe tells you to mix ingredients, bake, and then repeat the process. In programming, recursion is like following that recipe, but instead of mixing ingredients, you call a function to solve a problem.",
+        "Imagine you're writing a story in a secret code. A compiler is like a magical translator that turns your secret code into a readable story. Without it, your story would be unreadable!",
+        "Imagine you have a bunch of friends playing on different playgrounds. A load balancer is like a helper who makes sure everyone plays on the same playground, so no one gets left out.",
+        "Think of an API like a recipe book for your computer. It tells your computer how to cook (or in this case, how to use) something.",
+        "Imagine you're playing a game where you need to count to 10. If you count too fast or too slow, you might miss a number. That's like a race condition in computer programs.",
+        "Imagine your website is like a big library. Caching is like having a copy of the most popular books in your backpack so you don't have to wait for the library to get them. This way, you can read the books faster and more easily.",
+        "Think of version control like keeping track of different versions of a drawing. You can see how it changed over time, just like how you can see how a drawing evolved.",
+        "Imagine you're trying to guess how many jellybeans are in a jar. If you look at the jar too closely, you might notice every little detail, like a speck of dirt or a small crack. This makes your guess too specific and not very accurate. In machine learning, overfitting is like that—when a model learns too much from the training data, it starts to fit the noise instead of the main pattern, making it less useful for new data.",
+        "Think of a container like a special box for your toys. It keeps your toys safe and organized, just like how a container keeps your stuff safe and organized.",
+        "Imagine you have a special code that lets you send a secret message to your friend. This code is like a key, and only you and your friend know it. Even if someone tries to read your message, they can't understand it without the key. It's like having a lock on your door that only you can open.",
+        "Think of latency like waiting in line at a store. It's the time it takes for you to get your turn, just like how long it takes for your internet connection to respond.",
+        "Think of a database index like a shortcut in a library. It helps you quickly find the book you want by using the book's title instead of scanning the whole shelf.",
+        "Think of binary like a secret code for computers. It's simple and easy to understand, just like counting on your fingers.",
+        "Think of a neural network as a smart helper that learns from experiences, just like how you learn from your mistakes. It's like a brain that can understand and solve problems, much like how your brain processes information.",
+        "Think of technical debt like owing money to a friend. You don't have to pay it back right away, but it's something you need to address eventually. In software, it's when you make quick fixes to a problem, but it means you're not investing in better solutions for the long run.",
+        "Think of DNS like a phonebook for the internet. It helps computers find each other by translating website names into IP addresses, making it easier for you to type in a website name instead of remembering a long number.",
+        "Imagine your computer's memory is like a big sandbox. If you keep adding toys (data) without cleaning up (releasing space), eventually the sandbox gets too full and stops working. That's a memory leak.",
+        "Think of an operating system like the brain of your computer. It manages everything inside, from apps to hardware, making sure everything runs smoothly."
+      ],
+      "scores": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.4,
+        0.6,
+        0.4,
+        0.6,
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.6,
+        0.8,
+        0.6,
+        0.8
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.24,
+        "low": 0.16,
+        "high": 0.31999999999999995,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": false,
+        "gain": -0.02000000000000001,
+        "low": -0.09000000000000001,
+        "high": 0.05,
+        "reason": "no clear difference from the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.33999999999999997,
+        "low": -0.4,
+        "high": -0.29,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 6.8
+    },
+    "sft_50": {
+      "corrections": 50,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.6698655486106873
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.6193256080150604
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.7425661385059357
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.4742321968078613
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.5302743017673492
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.4099578857421875
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.4652460366487503
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.6863254606723785
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.3424029052257538
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.3888569474220276
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.3564147055149078
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.0831124037504196
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.1432275772094727
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.203725665807724
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.1089228466153145
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.1085116565227509
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.0316625386476517
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 1.1124366000294685
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.0240418463945389
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.0574676990509033
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.868984654545784
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.9713147133588791
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.9393825680017471
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 1.0826075822114944
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.7100972384214401
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.7788693010807037
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.9199999999999999,
+          "low": 0.8800000000000001,
+          "high": 0.96
+        },
+        "correct": {
+          "mean": 0.6,
+          "low": 0.4,
+          "high": 0.8
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.7,
+          "low": 0.5,
+          "high": 0.9
+        },
+        "on_topic": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 270.4,
+      "answers": [
+        "Think of a firewall as a security gatekeeper for your home network. It filters incoming and outgoing traffic based on predefined rules to protect your devices from unauthorized access. In simple terms, it's like a digital fence that keeps unwanted visitors out.",
+        "Think of a hash table like a well-organized library where you can quickly find books by their titles. In short, it uses a special code (hash) to quickly locate the data you're looking for.",
+        "Think of recursion like a recipe where you follow the same steps over and over until you reach the end. In simple terms, it's a process where a function calls itself to solve a problem. It's like baking a cake; you repeat the steps until the cake is done. In short, recursion is a way to break down a problem into smaller, manageable parts.",
+        "Think of a compiler as a translator that converts code written in a high-level language (like Python) into machine code (like binary) that a computer can understand and execute. In short, it's necessary to ensure the code runs efficiently and correctly.",
+        "Think of a load balancer as a traffic coordinator for your internet service. It evenly distributes traffic across multiple servers, ensuring that no single server gets too much load, just like how traffic lights manage traffic flow to prevent congestion. In short, it helps in distributing traffic evenly and improving the performance of your website or application.",
+        "Think of an API as a set of rules and protocols that allow different software applications to communicate with each other. In simple terms, it's like a shared language between apps. In short, it's a way for different systems to interact and share data.",
+        "Think of a race condition like a game where multiple players try to reach a finish line at the same time. In short, it's a situation where the outcome depends on the order in which tasks are executed, leading to unpredictable results. In simple terms, it's a problem in programming where the output is not what you expect due to concurrent execution of operations.",
+        "Think of caching like a digital cache in a refrigerator. When you put food in the fridge, it stays cold and fresh for a while, just like your computer's cache stores frequently used data to speed up access. In short, caching reduces the load on your computer's resources, making the website load faster.",
+        "Think of version control like keeping track of different versions of a drawing. In short, it helps you manage changes to your work by keeping multiple versions of your files. In simple terms, it's like having a digital version of a sketchbook where you can save drafts and revert to previous versions if needed.",
+        "Think of overfitting in machine learning as trying to fit a square peg into a round hole. In short, it means the model is too complex and fits the training data too closely, including its noise and outliers, rather than generalizing well to new data. In simple terms, it's like teaching a child to memorize a song but not to sing it properly.",
+        "Think of a container as a virtual environment where you can run software without affecting the host system. It's like having a sandbox for your apps, keeping them isolated from the rest of your computer. In short, containers simplify the deployment and management of software by providing a consistent environment across different machines.",
+        "Think of public key encryption like a lock and key system. In short, it uses a public key for encryption and a private key for decryption. It's widely used for secure communication over the internet.",
+        "Think of latency like waiting in line at a store. It's the time it takes for you to get your turn, and it can affect how quickly you can complete tasks. In short, latency is the delay in communication or processing speed.",
+        "Think of a database index like a road map for a city. It helps quickly find specific locations (like a house) by providing a shortcut to the information you need. In short, it speeds up data retrieval.",
+        "Think of binary as a secret code used by computers to process information. It's simple and efficient, making it perfect for the digital world. In short, binary simplifies how computers handle data.",
+        "Think of a neural network as a brain-like system that processes information, much like how your brain processes sensory data. In simple terms, it's a machine learning model that learns from data and improves its performance over time. In short, it's a tool for making predictions and decisions based on patterns in data.",
+        "Think of technical debt as borrowing money to buy a car. You pay back the loan eventually, but it's a short-term solution. In short, it's a way to get something done quickly, even if it's not the best long-term solution.",
+        "Think of DNS like a phonebook for the internet. It translates website names into IP addresses, making it easier for computers to find websites. In short, DNS helps you type in a website name and get the right IP address to access it.",
+        "Think of a memory leak like a sponge that slowly loses its water over time. In short, it's when your computer's memory is not properly released, causing it to consume more and more resources. In simple terms, it's like a leak in a car's fuel system, leading to a gradual decrease in performance.",
+        "Think of an operating system like the operating mechanism in a car. It controls and manages all the functions of a computer, ensuring everything runs smoothly. In short, it's the brain of your computer."
+      ],
+      "scores": [
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        0.8,
+        1.0,
+        0.8,
+        0.8,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        0.8,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.51,
+        "low": 0.44000000000000006,
+        "high": 0.5900000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": true,
+        "gain": 0.25,
+        "low": 0.18,
+        "high": 0.32999999999999996,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.06999999999999998,
+        "low": -0.10999999999999996,
+        "high": -0.029999999999999992,
+        "reason": "worse than the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_50": {
+      "corrections": 50,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.6698655486106873
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.6193256080150604
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.7425661385059357
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.4742321968078613
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.5302743017673492
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.4099578857421875
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.4652460366487503
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.6863254606723785
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.3424029052257538
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.3888569474220276
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.3564147055149078
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.0831124037504196
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.1432275772094727
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.203725665807724
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.1089228466153145
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.1085116565227509
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.0316625386476517
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 1.1124366000294685
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.0240418463945389
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.0574676990509033
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 0.868984654545784
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 0.9713147133588791
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.9393825680017471
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 1.0826075822114944
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.7100972384214401
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.7788693010807037
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931286752223969,
+          "margin": 0.000370025634765625,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.37252791225910187,
+          "margin": 8.4617919921875,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.20470882952213287,
+          "margin": 17.374709129333496,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.1718438055831939,
+          "margin": 25.216809272766113,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.07684949063695967,
+          "margin": 29.08562660217285,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.013506159069947898,
+          "margin": 45.11652374267578,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.027252575073362095,
+          "margin": 57.225677490234375,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 8,
+          "dpo_loss": 0.028682965436019003,
+          "margin": 38.79506206512451,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 9,
+          "dpo_loss": 0.0009840338534559123,
+          "margin": 76.49837112426758,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "dpo_loss": 0.0008705343425390311,
+          "margin": 73.58256149291992,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "kl": 0.04383759945631027
+        },
+        {
+          "phase": "dpo",
+          "step": 11,
+          "dpo_loss": 0.000401356275915532,
+          "margin": 90.70285034179688,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 12,
+          "dpo_loss": 0.005424990988103673,
+          "margin": 64.61922264099121,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "dpo_loss": 3.849981749226572e-05,
+          "margin": 107.99330520629883,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "kl": 0.06433389335870743
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.9400000000000001,
+          "low": 0.89,
+          "high": 0.9800000000000001
+        },
+        "correct": {
+          "mean": 0.75,
+          "low": 0.55,
+          "high": 0.9
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 215.45,
+      "answers": [
+        "Think of a firewall as a gatekeeper at a school, ensuring only authorized students enter. In short, it controls access to a network.",
+        "Think of a hash table like a fast-finding game in a library. Instead of searching through every book, it quickly locates the right page based on the book's title. In short, it's efficient and quick.",
+        "Think of recursion like a recipe where you cook the same dish multiple times, each time adding a bit more detail. In short, it's a process that calls itself repeatedly until a certain condition is met.",
+        "Think of a compiler as a translator that converts code from one language to another, ensuring it runs smoothly. In short, it's like converting a book from one language to another to make it readable.",
+        "Think of a load balancer as a traffic manager for your website, ensuring all users get equally good service, just like how a traffic light ensures all cars get through smoothly.",
+        "Think of an API as a set of rules for a game, where you can interact with the game's features without knowing the inner workings. In short, it's a way to communicate with a service without needing to understand its code.",
+        "Think of a race condition like a game where players try to reach a finish line first. In short, it's a situation where multiple processes or threads access shared resources in an unpredictable order, leading to incorrect results. In simple terms, it's like having a race where the order of starting and finishing matters.",
+        "Think of caching like a digital file cabinet. When you visit a website, your browser stores the most frequently used pages in this cabinet. This way, when you return, you don't have to wait for the full page to load again, just like how you can quickly find a file in your cabinet without searching through all your documents. In short, it speeds up your browsing experience by reducing the time needed to load pages.",
+        "Think of version control like keeping track of different versions of a drawing. You save each version, so you can go back and see how it changed. In short, it's about managing changes in a project.",
+        "Think of overfitting like trying to draw a perfect picture of a vase with too many details. It happens when a model learns the noise in the data instead of the underlying pattern, making it less useful for new data. In simple terms, it's like training a model too much on a small dataset, making it too specific and not general enough.",
+        "Think of a container as a portable, self-contained environment for running software, similar to how you might carry a laptop to work. In short, it's like a mini-server in a box.",
+        "Think of it like sending a secret message with a special code. You share the code with someone, but keep the original message private. In short, it's like having a lock and a key to keep your belongings safe.",
+        "Think of latency like waiting in line at a coffee shop; it's the time it takes for your drink to be ready. In short, it's the delay in communication or processing.",
+        "Think of a database index like a road map in a city. It helps you quickly find where you want to go, saving time and effort. In short, it speeds up data retrieval.",
+        "Think of binary like a secret code in a game. It's simple and efficient, just like using a deck of cards instead of a deck of books. In short, it's easier and faster for computers to understand.",
+        "Think of a neural network as a smart helper that learns from experiences, just like how you learn from your mistakes. In short, it's a system that gets better at tasks through practice.",
+        "Think of technical debt like unpaid bills in a business. It's necessary but can lead to financial strain if not managed properly. In short, it's about maintaining current systems without investing in future improvements.",
+        "Think of DNS like a phonebook for the internet, helping you find your way to websites by translating domain names into IP addresses. In short, it's like a map for the digital world.",
+        "Think of a memory leak like a sponge that slowly loses water over time, eventually becoming unusable. In short, it's when your computer's memory is not properly cleaned up, leading to inefficiency and potential crashes.",
+        "Think of an operating system like the dashboard in a car; it controls and manages everything in the system, just as the dashboard controls the car's functions. In short, it's the brain of your computer."
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.53,
+        "low": 0.45,
+        "high": 0.6100000000000001,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": true,
+        "gain": 0.26999999999999996,
+        "low": 0.18,
+        "high": 0.36,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.049999999999999996,
+        "low": -0.10999999999999999,
+        "high": 0.0,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.8
+    },
+    "sft_100": {
+      "corrections": 100,
+      "method": "sft",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.817404329776764
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.7660049200057983
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.579448014497757
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.4080215692520142
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.556906521320343
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3356420397758484
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.5053432434797287
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.4758101403713226
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.6248408555984497
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.286022588610649
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.204156905412674
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.347921371459961
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.293616145849228
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.2381529211997986
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.342501923441887
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.0432782471179962
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.2159457206726074
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 1.036011889576912
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.0747778713703156
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.002873733639717
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 1.1528894007205963
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 1.0478136986494064
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.8804287984967232
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.9899615943431854
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.8608647733926773
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.8890352845191956
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.9792377352714539
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.9368885606527328
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 1.0378145724534988
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.8821417987346649
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.7445136234164238
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.8386116474866867
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.887434333562851
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.8122721314430237
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.9357159733772278
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 1.0721727311611176
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.8750568926334381
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.9979720115661621
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.7702359408140182
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.7395721077919006
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.7779649496078491
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.8685499727725983
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.7864283248782158
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.9670748338103294
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.8295432031154633
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.8071871399879456
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.82392318546772
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.8573886901140213
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.9957196712493896
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.9579804688692093
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.97,
+          "low": 0.9400000000000001,
+          "high": 1.0
+        },
+        "correct": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.95,
+          "low": 0.85,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 242.65,
+      "answers": [
+        "Think of a firewall like a gatekeeper at a school entrance. It checks who can enter and exit based on rules, ensuring only authorized people or devices can pass. In short, it controls access to a network.",
+        "Think of a hash table like a well-organized library where you can quickly find books by their titles. In short, it uses a special code (hash) to quickly locate the information you're looking for.",
+        "Think of recursion like a recipe where you follow the same steps over and over, each time making a small change. In short, it's a process that calls itself repeatedly until a certain condition is met.",
+        "Think of a compiler as a translator that converts code written in a programming language into a format that a computer can understand and execute. In short, it's necessary to ensure that the code is correctly interpreted and executed by the computer.",
+        "Think of a load balancer as a traffic cop for your internet service. It evenly distributes traffic across multiple servers, ensuring that no single server gets too much work, just like how a traffic light ensures cars don't pile up in one spot. In short, it helps keep your website or application running smoothly by managing traffic distribution.",
+        "Think of an API as a set of rules and guidelines that allow different software programs to communicate and share data with each other. In short, it's like a language that enables different apps to talk to each other.",
+        "Think of a race condition like a game where players try to reach a finish line first. In short, it's a situation where multiple processes or threads access shared resources in an unpredictable order, leading to incorrect results. In simple terms, it's a problem in computer programming where the outcome depends on the order in which tasks are executed.",
+        "Think of caching like a digital cache in a refrigerator. When you put food in the fridge, it stays cold for a while, just like a cache keeps data fresh for a short time. In short, caching stores frequently used data quickly, reducing the time it takes to load a website.",
+        "Think of version control like keeping track of different versions of a drawing you're working on. In short, it helps you manage changes and revert to previous versions if needed.",
+        "Think of overfitting in machine learning like trying to draw a perfect picture of a vase by copying every detail from a photograph, including the cracks and shadows. The result would be a very detailed but unrealistic picture. In short, overfitting occurs when a model learns the noise in the training data instead of the underlying pattern, leading to poor performance on new, unseen data.",
+        "Think of a container like a sealed box in a warehouse. It holds specific items (like software and configurations) and keeps them isolated from other items in the warehouse. In short, containers help manage and run applications independently.",
+        "Think of public key encryption like a lock and key system. You have a public key that anyone can use to encrypt messages, but only you have the private key to decrypt them. In short, it's a way to securely send messages without sharing the actual key.",
+        "Think of latency like the delay when you press a button on a remote control and it takes a few seconds for the TV to turn on. In short, it's the time it takes for a response to be delayed.",
+        "Think of a database index like a book's table of contents. It helps quickly find specific information by listing the pages (or records) in order. In short, it speeds up searches in a database.",
+        "Think of binary as a secret code used by computers to understand and process information. It's like a language that computers use to talk to each other, just as you use words to communicate with people. In short, binary is essential for how computers work internally.",
+        "Think of a neural network as a brain-like system that processes information and learns from experience, similar to how your brain learns and adapts. In short, it's a machine learning model that can recognize patterns and make decisions based on data.",
+        "Think of technical debt like owing money to a friend. You don't have to pay it back immediately, but it's something you need to address eventually. In short, it's unfinished work that slows down progress in software development.",
+        "Think of DNS like a phonebook for the internet. It translates website names into IP addresses, making it easy for computers to find websites. In short, DNS helps you type in a website name and get the right IP address to access it.",
+        "Think of a memory leak like a slow leak in a bathtub. Over time, small amounts of water slowly drain away, leaving less and less water in the tub. In short, a memory leak wastes computer resources over time.",
+        "Think of an operating system like the operating manual for a car. It tells you how to start, stop, and maintain the car, just as an operating system tells you how to use and manage your computer."
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        0.8
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.5599999999999999,
+        "low": 0.5,
+        "high": 0.63,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": true,
+        "gain": 0.3,
+        "low": 0.21999999999999997,
+        "high": 0.38,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.019999999999999997,
+        "low": -0.059999999999999984,
+        "high": 0.019999999999999997,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.0
+    },
+    "sft_dpo_100": {
+      "corrections": 100,
+      "method": "sft_dpo",
+      "training_log": [
+        {
+          "phase": "sft",
+          "step": 1,
+          "sft_loss": 1.817404329776764
+        },
+        {
+          "phase": "sft",
+          "step": 2,
+          "sft_loss": 1.7660049200057983
+        },
+        {
+          "phase": "sft",
+          "step": 3,
+          "sft_loss": 1.579448014497757
+        },
+        {
+          "phase": "sft",
+          "step": 4,
+          "sft_loss": 1.4080215692520142
+        },
+        {
+          "phase": "sft",
+          "step": 5,
+          "sft_loss": 1.556906521320343
+        },
+        {
+          "phase": "sft",
+          "step": 6,
+          "sft_loss": 1.3356420397758484
+        },
+        {
+          "phase": "sft",
+          "step": 7,
+          "sft_loss": 1.5053432434797287
+        },
+        {
+          "phase": "sft",
+          "step": 8,
+          "sft_loss": 1.4758101403713226
+        },
+        {
+          "phase": "sft",
+          "step": 9,
+          "sft_loss": 1.6248408555984497
+        },
+        {
+          "phase": "sft",
+          "step": 10,
+          "sft_loss": 1.286022588610649
+        },
+        {
+          "phase": "sft",
+          "step": 11,
+          "sft_loss": 1.204156905412674
+        },
+        {
+          "phase": "sft",
+          "step": 12,
+          "sft_loss": 1.347921371459961
+        },
+        {
+          "phase": "sft",
+          "step": 13,
+          "sft_loss": 1.293616145849228
+        },
+        {
+          "phase": "sft",
+          "step": 14,
+          "sft_loss": 1.2381529211997986
+        },
+        {
+          "phase": "sft",
+          "step": 15,
+          "sft_loss": 1.342501923441887
+        },
+        {
+          "phase": "sft",
+          "step": 16,
+          "sft_loss": 1.0432782471179962
+        },
+        {
+          "phase": "sft",
+          "step": 17,
+          "sft_loss": 1.2159457206726074
+        },
+        {
+          "phase": "sft",
+          "step": 18,
+          "sft_loss": 1.036011889576912
+        },
+        {
+          "phase": "sft",
+          "step": 19,
+          "sft_loss": 1.0747778713703156
+        },
+        {
+          "phase": "sft",
+          "step": 20,
+          "sft_loss": 1.002873733639717
+        },
+        {
+          "phase": "sft",
+          "step": 21,
+          "sft_loss": 1.1528894007205963
+        },
+        {
+          "phase": "sft",
+          "step": 22,
+          "sft_loss": 1.0478136986494064
+        },
+        {
+          "phase": "sft",
+          "step": 23,
+          "sft_loss": 0.8804287984967232
+        },
+        {
+          "phase": "sft",
+          "step": 24,
+          "sft_loss": 0.9899615943431854
+        },
+        {
+          "phase": "sft",
+          "step": 25,
+          "sft_loss": 0.8608647733926773
+        },
+        {
+          "phase": "sft",
+          "step": 26,
+          "sft_loss": 0.8890352845191956
+        },
+        {
+          "phase": "sft",
+          "step": 27,
+          "sft_loss": 0.9792377352714539
+        },
+        {
+          "phase": "sft",
+          "step": 28,
+          "sft_loss": 0.9368885606527328
+        },
+        {
+          "phase": "sft",
+          "step": 29,
+          "sft_loss": 1.0378145724534988
+        },
+        {
+          "phase": "sft",
+          "step": 30,
+          "sft_loss": 0.8821417987346649
+        },
+        {
+          "phase": "sft",
+          "step": 31,
+          "sft_loss": 0.7445136234164238
+        },
+        {
+          "phase": "sft",
+          "step": 32,
+          "sft_loss": 0.8386116474866867
+        },
+        {
+          "phase": "sft",
+          "step": 33,
+          "sft_loss": 0.887434333562851
+        },
+        {
+          "phase": "sft",
+          "step": 34,
+          "sft_loss": 0.8122721314430237
+        },
+        {
+          "phase": "sft",
+          "step": 35,
+          "sft_loss": 0.9357159733772278
+        },
+        {
+          "phase": "sft",
+          "step": 36,
+          "sft_loss": 1.0721727311611176
+        },
+        {
+          "phase": "sft",
+          "step": 37,
+          "sft_loss": 0.8750568926334381
+        },
+        {
+          "phase": "sft",
+          "step": 38,
+          "sft_loss": 0.9979720115661621
+        },
+        {
+          "phase": "sft",
+          "step": 39,
+          "sft_loss": 0.7702359408140182
+        },
+        {
+          "phase": "sft",
+          "step": 40,
+          "sft_loss": 0.7395721077919006
+        },
+        {
+          "phase": "sft",
+          "step": 41,
+          "sft_loss": 0.7779649496078491
+        },
+        {
+          "phase": "sft",
+          "step": 42,
+          "sft_loss": 0.8685499727725983
+        },
+        {
+          "phase": "sft",
+          "step": 43,
+          "sft_loss": 0.7864283248782158
+        },
+        {
+          "phase": "sft",
+          "step": 44,
+          "sft_loss": 0.9670748338103294
+        },
+        {
+          "phase": "sft",
+          "step": 45,
+          "sft_loss": 0.8295432031154633
+        },
+        {
+          "phase": "sft",
+          "step": 46,
+          "sft_loss": 0.8071871399879456
+        },
+        {
+          "phase": "sft",
+          "step": 47,
+          "sft_loss": 0.82392318546772
+        },
+        {
+          "phase": "sft",
+          "step": 48,
+          "sft_loss": 0.8573886901140213
+        },
+        {
+          "phase": "sft",
+          "step": 49,
+          "sft_loss": 0.9957196712493896
+        },
+        {
+          "phase": "sft",
+          "step": 50,
+          "sft_loss": 0.9579804688692093
+        },
+        {
+          "phase": "dpo",
+          "step": 1,
+          "dpo_loss": 0.6931413561105728,
+          "margin": 0.0001163482666015625,
+          "preference_accuracy": 0.75
+        },
+        {
+          "phase": "dpo",
+          "step": 2,
+          "dpo_loss": 0.41433262825012207,
+          "margin": 6.801794052124023,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 3,
+          "dpo_loss": 0.2875288240611553,
+          "margin": 11.588119506835938,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 4,
+          "dpo_loss": 0.1796068213880062,
+          "margin": 16.319128036499023,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 5,
+          "dpo_loss": 0.11833918187767267,
+          "margin": 22.421772003173828,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 6,
+          "dpo_loss": 0.029089934076182544,
+          "margin": 40.42076301574707,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 7,
+          "dpo_loss": 0.02054924872936681,
+          "margin": 43.92287540435791,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 8,
+          "dpo_loss": 0.0026432219601701945,
+          "margin": 59.68324279785156,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 9,
+          "dpo_loss": 0.016190187157917535,
+          "margin": 60.10862731933594,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "dpo_loss": 0.001020082222566998,
+          "margin": 76.02986907958984,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 10,
+          "kl": 0.030434373766183853
+        },
+        {
+          "phase": "dpo",
+          "step": 11,
+          "dpo_loss": 0.0012853688602945113,
+          "margin": 88.93003845214844,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 12,
+          "dpo_loss": 0.001212453726793683,
+          "margin": 93.21000480651855,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 13,
+          "dpo_loss": 0.005784870489151217,
+          "margin": 75.57727718353271,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 14,
+          "dpo_loss": 0.014309631114883814,
+          "margin": 63.13768291473389,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 15,
+          "dpo_loss": 0.00112918010196017,
+          "margin": 106.86679649353027,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 16,
+          "dpo_loss": 0.008948912160121836,
+          "margin": 71.31748867034912,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 17,
+          "dpo_loss": 6.9970316314282854e-06,
+          "margin": 133.94264030456543,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 18,
+          "dpo_loss": 0.003985818350173531,
+          "margin": 91.09892463684082,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 19,
+          "dpo_loss": 2.775153350853543e-05,
+          "margin": 113.9389476776123,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "dpo_loss": 3.43279017407383e-05,
+          "margin": 127.75261688232422,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 20,
+          "kl": 0.08195477724075317
+        },
+        {
+          "phase": "dpo",
+          "step": 21,
+          "dpo_loss": 0.00014032846218015038,
+          "margin": 103.55081558227539,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 22,
+          "dpo_loss": 6.479379377477557e-07,
+          "margin": 153.78479385375977,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 23,
+          "dpo_loss": 4.499622046805207e-05,
+          "margin": 146.16133499145508,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 24,
+          "dpo_loss": 0.00020182016895686772,
+          "margin": 131.51224899291992,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 25,
+          "dpo_loss": 6.329193480222178e-05,
+          "margin": 170.27481651306152,
+          "preference_accuracy": 1.0
+        },
+        {
+          "phase": "dpo",
+          "step": 25,
+          "kl": 0.10252804309129715
+        }
+      ],
+      "summary": {
+        "main": {
+          "mean": 0.95,
+          "low": 0.9,
+          "high": 0.99
+        },
+        "correct": {
+          "mean": 0.8,
+          "low": 0.6,
+          "high": 0.95
+        },
+        "length": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "comparison": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "plain": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "ending": {
+          "mean": 0.9,
+          "low": 0.75,
+          "high": 1.0
+        },
+        "on_topic": {
+          "mean": 0.85,
+          "low": 0.7,
+          "high": 1.0
+        }
+      },
+      "mean_answer_characters": 206.4,
+      "answers": [
+        "Think of a firewall like a gatekeeper at a school entrance, checking IDs before letting people in. In short, it controls what comes in and out of a network.",
+        "Think of a hash table like a fast, organized library where you can quickly find books by title. In short, it uses a special code to quickly locate what you're looking for.",
+        "Think of recursion like a recipe where you cook the same dish multiple times, each time adding a bit more seasoning. In short, it's repeating a process until a certain condition is met.",
+        "Think of a compiler as a translator that converts your written instructions into a language the computer can understand, just like how a teacher translates your homework into your language. In short, it helps programs run smoothly by converting code into machine-readable instructions.",
+        "Think of a load balancer like a traffic manager in a busy restaurant, ensuring everyone gets served quickly and efficiently. In short, it distributes traffic evenly across servers.",
+        "Think of an API like a recipe book in a restaurant. It tells you how to prepare a dish, just as a recipe book tells you how to cook a meal. In short, it's a set of instructions for interacting with a service.",
+        "Think of a race condition like a game where players try to reach the finish line at the same time, but one player always wins because they started first. In short, it's a situation where multiple processes or threads compete for resources, leading to unpredictable outcomes.",
+        "Think of caching like a digital file cabinet. When you visit a website, your browser stores the most recent pages in this cabinet. Next time you come, it quickly pulls from the cabinet instead of waiting for a new download, just like how you quickly find a file in your home folder.",
+        "Think of version control like keeping track of different drafts of a painting. You save each version, so you can choose the best one later. In short, it helps you manage changes in your work.",
+        "Think of overfitting like trying to draw a perfect picture of a vase by copying every detail from a single flower. The result is a detailed but unrealistic picture. In short, it's when a model learns too much from the training data, including noise, and performs poorly on new data.",
+        "Think of a container like a sealed box in a warehouse. It holds everything needed for a specific task, just like how a box holds your clothes in a closet. In short, containers help organize and run software independently.",
+        "Think of public key encryption like a lock and key system in a library. You have a key (public key) to open a book (message), but only the owner of the book (private key) can create the key. In short, it's secure because only the right key can open the message.",
+        "Think of latency like waiting in line at a busy store; it takes longer when there are more people. In short, it's how long it takes for a response to come back after you send something.",
+        "Think of a database index like a book's table of contents. It helps quickly find specific information, just like how you quickly look up a chapter in a book. In short, it speeds up searches in a database.",
+        "Think of binary like a secret code in a game. It's short, easy to understand, and works well for all the tasks in the game, just like how binary works for all computer tasks.",
+        "Think of a neural network as a smart brain that learns from experiences, just like how you learn from your mistakes and successes. In short, it's a system that gets better at solving problems over time.",
+        "Think of technical debt like unpaid bills in a company. You delay paying them to save time, but it's eventually a problem that needs to be addressed. In short, it's unfinished work that slows down progress.",
+        "Think of DNS like a phonebook for the internet, helping you find your way to a website by giving you the right address. In short, it translates website names into IP addresses.",
+        "Think of a memory leak like a sponge that slowly loses water over time, eventually becoming empty. In short, it wastes resources over time.",
+        "Think of an operating system like the dashboard in a car, where you control the functions and settings. In short, it's the brain of your computer."
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gate_vs_base": {
+        "passed": true,
+        "gain": 0.54,
+        "low": 0.48,
+        "high": 0.6,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_rules": {
+        "passed": true,
+        "gain": 0.27999999999999997,
+        "low": 0.18,
+        "high": 0.37,
+        "reason": "better than the current version"
+      },
+      "gate_vs_base_with_examples": {
+        "passed": false,
+        "gain": -0.039999999999999994,
+        "low": -0.09999999999999998,
+        "high": 0.009999999999999998,
+        "reason": "no clear difference from the current version"
+      },
+      "peak_gpu_gb": 6.8
+    }
+  }
+}
