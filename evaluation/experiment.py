@@ -15,6 +15,7 @@ from trainer.train import DriftLimitExceeded, RoundConfig, run_round
 
 # How many corrections the strongest prompt shows as examples.
 SHOTS = 5
+BASELINES = ("base", "base_with_rules", "base_with_examples")
 
 # Scores one answer. "main" is compared between versions and "correct" is 1 when a
 # user would have nothing to correct. Other entries are details for the report.
@@ -42,6 +43,29 @@ def collect_corrections(
     return pairs, read
 
 
+def score_version(score: Scorer, heldout: list[dict], answers: list[str]) -> dict:
+    scores = [score(a, e["expected"]) for a, e in zip(answers, heldout, strict=True)]
+    summary = {}
+    for name in scores[0]:
+        values = [entry[name] for entry in scores]
+        low, high = bootstrap_interval(values)
+        summary[name] = {"mean": mean(values), "low": low, "high": high}
+    return {
+        "summary": summary,
+        "mean_answer_characters": mean([len(a) for a in answers]),
+        "answers": answers,
+        "scores": [entry["main"] for entry in scores],
+    }
+
+
+def compare_with_baselines(versions: dict, entry: dict) -> dict:
+    return {
+        f"gate_vs_{name}": asdict(gate(versions[name]["scores"], entry["scores"]))
+        for name in BASELINES
+        if name in versions
+    }
+
+
 def evaluate(
     model,
     tokenizer,
@@ -62,18 +86,7 @@ def evaluate(
         system, user = task_messages(task, example["input"], with_rules)
         prompts.append([system, *shown, user])
     answers = generate(model, tokenizer, prompts, max_new_tokens=256)
-    scores = [score(a, e["expected"]) for a, e in zip(answers, heldout, strict=True)]
-    summary = {}
-    for name in scores[0]:
-        values = [entry[name] for entry in scores]
-        low, high = bootstrap_interval(values)
-        summary[name] = {"mean": mean(values), "low": low, "high": high}
-    return {
-        "summary": summary,
-        "mean_answer_characters": mean([len(a) for a in answers]),
-        "answers": answers,
-        "scores": [entry["main"] for entry in scores],
-    }
+    return score_version(score, heldout, answers)
 
 
 def run_experiment(
@@ -138,10 +151,7 @@ def run_experiment(
                 save()
                 raise
             entry |= evaluate(trained, tokenizer, task, score, heldout, with_rules=False)
-            for baseline in ("base", "base_with_rules", "base_with_examples"):
-                entry[f"gate_vs_{baseline}"] = asdict(
-                    gate(results["versions"][baseline]["scores"], entry["scores"])
-                )
+            entry |= compare_with_baselines(results["versions"], entry)
             trained.save_pretrained(output / "adapters" / name)
             model = trained.unload()
             if torch.cuda.is_available():
