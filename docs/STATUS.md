@@ -9,18 +9,19 @@ Last updated: 2026-12-18
 | 3. First result on Kaggle | Done: three runs in `docs/results/`. Training beats rules in the prompt, but only matches or slightly beats rules with five examples |
 | 4. Teaching loop | Done, used with the real model and teacher |
 | 5. Rounds, switch and rollback | Done with real Kaggle jobs. One round was rejected, a later one went live |
-| 6. Web app | All three pages work in a browser with stand-ins for the model and Kaggle. Not tried with the real ones yet |
-| 7. Resume package | Started: all five tasks, README and threat model ready. Last two results, demo video and resume bullets left |
+| 6. Web app | Done, used with the real model and Kaggle |
+| 7. Resume package | Done: five tasks, README, threat model, demo, `docs/resume.md` |
 
 The checkpoint before the web app is passed: training on 50 or more simulated
 corrections beats rules in the prompt. DPO did not improve on SFT for that task.
 
 ## Next
 
-1. Results for job posts and explanations (`.local/jobs/job-posts-seed0` and
-   `.local/jobs/explanations-seed0`).
-2. Demo video and resume bullets.
-3. Optional: gentler DPO settings, or DPO on corrections of an already trained model.
+All planned steps are done. Ideas, in order of value:
+
+1. Real users and larger test sets. The app's gate is too confident with few examples.
+2. Gentler DPO settings, or DPO on corrections of an already trained model.
+3. Before making the repo public, decide if the commit email may be visible.
 
 ## Needed from the owner
 

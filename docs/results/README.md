@@ -1,11 +1,26 @@
 # Results
 
-Four runs on 2026-12-18, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
+Six comparison runs, a cause experiment and one full round on 2026-12-18 and 19, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
 corrections are simulated. Each trained model gets only the short prompt.
 
 ![Email to JSON, seed 1](email_json_seed1.svg)
 
 ![Support replies, seed 0](support_replies_seed0.svg)
+
+## Summary
+
+Best score of the prompt with rules and five examples, against SFT on 100 corrections:
+
+| Task | Prompt with 5 examples | SFT, 100 corrections | Verdict |
+|---|---|---|---|
+| Email to JSON (seed 1) | 92% | 98% | training is better |
+| Support replies | 93% | 94% | no clear difference |
+| Commit messages | 87% | 88% | no clear difference |
+| Job posts | 92% | 86% | no clear difference, prompt ahead |
+| Explanations | 99% | 97% | no clear difference |
+
+**A good prompt with five examples is hard to beat.** Training clearly wins on one task of
+five. It reaches the same level on most others with a much shorter prompt.
 
 ## What they show
 
@@ -16,8 +31,8 @@ corrections are simulated. Each trained model gets only the short prompt.
    untrained model from 80% to 92% on emails and 93% on support replies. SFT beats that
    by about 5 points on emails with 100 or more corrections, and ties on support replies
    and commit messages.
-3. **DPO is not reliably better than SFT.** In 20 comparisons it clearly helped three
-   times, twice with only 10 corrections, and once cost 17.5 points.
+3. **DPO is not reliably better than SFT.** In 29 comparisons it clearly helped three
+   times, twice with only 10 corrections, and clearly hurt twice, once by 17.5 points.
 4. **Ten corrections are too few to train on.** The prompt is better at that point.
 
 ## What follows for the product
@@ -92,6 +107,88 @@ are harder than average. More feedback makes it more reliable.
   from their saved answers. Before that, the five-example prompt scored 100%.
 - In email answers, a code fence counts as an error. That is why the original model scores
   0% with the short prompt.
+
+## Job posts, seed 0
+
+![Job posts](job_posts_seed0.svg)
+
+Claude read all 16 test answers of the five-example prompt and of SFT with 50 corrections:
+
+- **Red flags:** the prompt missed 3 of 5, including a scam that asks for a passport and bank
+  details. The trained version missed 1 and raised one false alarm.
+- **Level:** the trained version often says "not stated" for posts such as "Senior Android
+  engineer". The simulated posts never put the level in the title, so it learned that gap.
+  The data was not changed after seeing this, because that would flatter the result.
+- **The scorer was corrected after seeing the results.** It had refused skills with extra
+  words, such as "PostgreSQL tuning". All versions were scored again.
+
+[Raw data](job_posts_seed0.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt | Compared with rules and 5 examples |
+|---|---|---|---|---|
+| Original model, short prompt | 0% (0% to 0%) | 0% (0% to 0%) |  |  |
+| Original model, rules in prompt | 69% (57% to 78%) | 0% (0% to 0%) |  |  |
+| Original model, rules and 5 examples in prompt | 92% (86% to 98%) | 69% (44% to 88%) |  |  |
+| SFT, 10 corrections | 78% (74% to 80%) | 0% (0% to 0%) | unclear, +8.8 points (+0.0 to +20.0) | worse, -15.0 points (-20.0 to -10.0) |
+| SFT + DPO, 10 corrections | 75% (70% to 79%) | 0% (0% to 0%) | unclear, +6.2 points (-2.5 to +17.5) | worse, -17.5 points (-23.7 to -11.2) |
+| SFT, 25 corrections | 79% (71% to 86%) | 25% (6% to 50%) | better, +10.0 points (+1.2 to +21.3) | worse, -13.8 points (-20.0 to -8.7) |
+| SFT + DPO, 25 corrections | 81% (75% to 88%) | 25% (6% to 44%) | better, +12.5 points (+2.5 to +25.0) | worse, -11.2 points (-16.3 to -5.0) |
+| SFT, 50 corrections | 88% (80% to 94%) | 50% (25% to 75%) | better, +18.8 points (+7.5 to +32.5) | unclear, -5.0 points (-12.5 to +3.8) |
+| SFT + DPO, 50 corrections | 79% (71% to 88%) | 31% (12% to 56%) | unclear, +10.0 points (-2.5 to +26.2) | worse, -13.8 points (-18.8 to -8.7) |
+| SFT, 100 corrections | 86% (82% to 91%) | 31% (12% to 56%) | better, +17.5 points (+10.0 to +27.5) | unclear, -6.2 points (-12.5 to +0.0) |
+| SFT + DPO, 100 corrections | 83% (75% to 89%) | 25% (6% to 50%) | better, +13.8 points (+2.5 to +26.2) | worse, -10.0 points (-16.2 to -2.5) |
+| SFT, 200 corrections | 85% (79% to 91%) | 38% (12% to 62%) | better, +16.3 points (+7.5 to +27.5) | unclear, -7.5 points (-16.3 to +2.5) |
+| SFT + DPO, 200 corrections | 81% (76% to 86%) | 19% (0% to 38%) | better, +12.5 points (+3.7 to +23.8) | worse, -11.2 points (-16.3 to -5.0) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | unclear, -2.5 points (-6.3 to +0.0) |
+| 25 | unclear, +2.5 points (-2.5 to +8.8) |
+| 50 | worse, -8.8 points (-17.5 to -0.0) |
+| 100 | unclear, -3.8 points (-12.5 to +3.7) |
+| 200 | unclear, -3.7 points (-11.2 to +2.5) |
+
+
+## Explanations, seed 0
+
+![Explanations](explanations_seed0.svg)
+
+The 7B teacher wrote the corrections. 186 of 210 passed every rule and were used.
+
+The scores only cover style. So Claude also compared the 20 test answers of the five-example
+prompt and of SFT with 100 corrections, without knowing which was which:
+
+| | Prompt with 5 examples | SFT, 100 corrections |
+|---|---|---|
+| Preferred (7 ties) | 8 | 5 |
+| Misleading statement or comparison | 5 of 20 | 4 of 20 |
+
+That is no real difference. It does show that **an almost perfect style score says little
+about whether an explanation is right**. One reader judged this, and it was an AI.
+
+[Raw data](explanations_seed0.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt | Compared with rules and 5 examples |
+|---|---|---|---|---|
+| Original model, short prompt | 41% (35% to 47%) | 0% (0% to 0%) |  |  |
+| Original model, rules in prompt | 67% (59% to 74%) | 5% (0% to 15%) |  |  |
+| Original model, rules and 5 examples in prompt | 99% (97% to 100%) | 95% (85% to 100%) |  |  |
+| SFT, 10 corrections | 48% (42% to 54%) | 0% (0% to 0%) | worse, -19.0 points (-27.0 to -11.0) | worse, -51.0 points (-57.0 to -45.0) |
+| SFT + DPO, 10 corrections | 50% (46% to 54%) | 0% (0% to 0%) | worse, -17.0 points (-24.0 to -10.0) | worse, -49.0 points (-54.0 to -44.0) |
+| SFT, 25 corrections | 62% (57% to 67%) | 0% (0% to 0%) | unclear, -5.0 points (-12.0 to +2.0) | worse, -37.0 points (-42.0 to -32.0) |
+| SFT + DPO, 25 corrections | 65% (59% to 70%) | 0% (0% to 0%) | unclear, -2.0 points (-9.0 to +5.0) | worse, -34.0 points (-40.0 to -29.0) |
+| SFT, 50 corrections | 92% (88% to 96%) | 60% (40% to 80%) | better, +25.0 points (+18.0 to +33.0) | worse, -7.0 points (-11.0 to -3.0) |
+| SFT + DPO, 50 corrections | 94% (89% to 98%) | 75% (55% to 90%) | better, +27.0 points (+18.0 to +36.0) | unclear, -5.0 points (-11.0 to +0.0) |
+| SFT, 100 corrections | 97% (94% to 100%) | 85% (70% to 100%) | better, +30.0 points (+22.0 to +38.0) | unclear, -2.0 points (-6.0 to +2.0) |
+| SFT + DPO, 100 corrections | 95% (90% to 99%) | 80% (60% to 95%) | better, +28.0 points (+18.0 to +37.0) | unclear, -4.0 points (-10.0 to +1.0) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | unclear, +2.0 points (-4.0 to +9.0) |
+| 25 | unclear, +3.0 points (-3.0 to +9.0) |
+| 50 | unclear, +2.0 points (-4.0 to +8.0) |
+| 100 | unclear, -2.0 points (-8.0 to +3.0) |
+
 
 ## Commit messages, seed 0
 

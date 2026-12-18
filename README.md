@@ -23,7 +23,8 @@ simulated corrections and a 1.5B model:
 - Training on 100 corrections gets 98% of fields right, with a short prompt.
 - Rules in the prompt get 80%. Rules and five worked examples get 92%, so good
   prompting closes most of the gap.
-- On a second task, support replies, training only ties with that stronger prompt.
+- That was the only clear win in five tasks. On the other four, training and the
+  stronger prompt cannot be told apart.
 - A larger model writing similar examples adds about 20 points when there are only 24
   corrections.
 - DPO made models worse on real app data, so training rounds use plain fine-tuning (SFT).
