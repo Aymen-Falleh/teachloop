@@ -6,7 +6,7 @@ Last updated: 2026-12-18
 |---|---|
 | 1. Feasibility | Started. Kaggle CLI works; laptop speed and memory not measured yet |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
-| 3. First result on Kaggle | Code ready and tested on a tiny random model. Waiting for a Kaggle token |
+| 3. First result on Kaggle | Third run started 2026-12-18 as `aymenfalleh/teachloop-first-result`, after fixing a package conflict and a GPU memory problem. Output goes to `.local/jobs/first-result/output`; read it with `python -m evaluation.report` |
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
 | 6. Web app | Not started |
@@ -26,8 +26,6 @@ There are no real training results yet.
 
 ## Needed from the owner
 
-- Kaggle account verified for GPU and internet, API token saved in
-  `~/.kaggle/access_token` with `chmod 600`
 - About 50 corrections on the job-post task, once the web app works
 - Corrections on the explanations task. Templates cannot imitate good explanations,
   so it has no simulated users
@@ -35,8 +33,8 @@ There are no real training results yet.
 
 ## Known problems
 
-- The laptop's connection was very slow on 2026-12-18, so `uv sync`
-  times out there. CI tests the locked environment. The model download resumes
-  with `curl -C -`.
+- The laptop's connection is slow, so a full `uv sync` times out there. Use
+  `uv sync --no-default-groups` to run the app. CI runs the tests in the full
+  locked environment. The model download resumes with `curl -C -`.
 - The Kaggle CLI package misses a dependency. Install it with
   `uv tool install --with six kaggle`.

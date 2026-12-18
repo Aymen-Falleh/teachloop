@@ -1,5 +1,7 @@
 import json
 import sqlite3
+import subprocess
+import sys
 
 import pytest
 from fastapi.testclient import TestClient
@@ -116,3 +118,8 @@ def test_audit_log_records_actions_and_cannot_be_changed(client, store, task):
             store._connect() as db,
         ):
             db.execute(statement)
+
+
+def test_app_does_not_need_pytorch():
+    code = "import sys, backend.main; sys.exit('torch' in sys.modules)"
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0

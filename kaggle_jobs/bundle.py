@@ -21,6 +21,8 @@ import base64, importlib, io, subprocess, sys, zipfile
 from pathlib import Path
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft"], check=True)
+# Kaggle ships an old torchao. We do not use it, and PEFT refuses to add LoRA next to it.
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-q", "-y", "torchao"], check=True)
 project = Path("/tmp/teachloop")
 zipfile.ZipFile(io.BytesIO(base64.b64decode("{payload}"))).extractall(project)
 sys.path.insert(0, str(project))
