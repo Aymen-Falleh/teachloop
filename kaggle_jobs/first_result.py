@@ -1,11 +1,11 @@
-"""Kaggle job: the first real result, email to JSON. Runs inside the bundled project."""
+"""Kaggle job: does teaching by correction beat the baselines? One run per task."""
 
+import importlib
 import json
 from pathlib import Path
 
 from evaluation.experiment import run_experiment
 from kaggle_jobs.models import STUDENT, load, require_gpu
-from tasks.email_json.simulate import simulate
 from trainer.train import RoundConfig
 
 COUNTS = [10, 25, 50, 100, 200]
@@ -13,13 +13,16 @@ COUNTS = [10, 25, 50, 100, 200]
 
 def main(project: Path, output: Path) -> None:
     require_gpu()
+    data = project / "data.json"
+    name = json.loads(data.read_text())["task"] if data.exists() else "email_json"
+    folder = project / "tasks" / name
     model, tokenizer = load(STUDENT)
-    folder = project / "tasks" / "email_json"
     run_experiment(
         model,
         tokenizer,
         task=json.loads((folder / "task.json").read_text(encoding="utf-8")),
-        examples=simulate(400),
+        score=importlib.import_module(f"tasks.{name}.scoring").score,
+        examples=importlib.import_module(f"tasks.{name}.simulate").simulate(400),
         heldout=[
             json.loads(line)
             for line in (folder / "heldout.jsonl").read_text(encoding="utf-8").splitlines()

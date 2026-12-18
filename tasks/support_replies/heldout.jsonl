@@ -1,0 +1,30 @@
+{"input": "The oak desk I got yesterday wobbles on a flat floor. Order 48213. Sofia Lindqvist", "expected": {"name": "Sofia", "ask_order": false}}
+{"input": "Two of the six chairs are a different colour from the rest. Can you sort it out? Darnell", "expected": {"name": "Darnell", "ask_order": true}}
+{"input": "It's been three weeks. Where is my sofa?? Order 77102", "expected": {"name": null, "ask_order": false}}
+{"input": "I assembled the shelf and one panel is drilled wrong. I'd like a refund. Ines", "expected": {"name": "Ines", "ask_order": true}}
+{"input": "Hi, will the walnut coffee table get lighter if it stands in the sun? Thanks, Tomasz", "expected": {"name": "Tomasz", "ask_order": false}}
+{"input": "You sent me a lamp. I ordered a mirror. Order number 30958. Hannah Okafor", "expected": {"name": "Hannah", "ask_order": false}}
+{"input": "Please don't ship the cabinet, we are moving house. Yuki", "expected": {"name": "Yuki", "ask_order": true}}
+{"input": "What is the biggest mattress that fits your Harlow bed? Regards, Callum", "expected": {"name": "Callum", "ask_order": false}}
+{"input": "The courier left my nightstand out in the rain and the box is soaked. 61547 is the order. Priya", "expected": {"name": "Priya", "ask_order": false}}
+{"input": "I was told Tuesday, then Friday, now nothing. I took a day off work for this. When is my table coming? Gus", "expected": {"name": "Gus", "ask_order": true}}
+{"input": "Can I paint the pine dresser, or does it have a coating? Leila", "expected": {"name": "Leila", "ask_order": false}}
+{"input": "The drawer handle snapped after a week. Order 92036. Not impressed. Oskar", "expected": {"name": "Oskar", "ask_order": false}}
+{"input": "Refund me now or I leave a bad review. Order 15870", "expected": {"name": null, "ask_order": false}}
+{"input": "Is it possible to change the fabric on the armchair I ordered last night? Ruth", "expected": {"name": "Ruth", "ask_order": true}}
+{"input": "Love the new bench, but how do I stop it scratching my floor? Bao", "expected": {"name": "Bao", "ask_order": false}}
+{"input": "The invoice for order 54409 shows the wrong address. Could you correct it? Elif Kaya", "expected": {"name": "Elif", "ask_order": false}}
+{"input": "One of the glass doors came shattered. My kids were next to me when I opened it. Nadia", "expected": {"name": "Nadia", "ask_order": true}}
+{"input": "Do you deliver to the fourth floor without a lift? Birna", "expected": {"name": "Birna", "ask_order": false}}
+{"input": "I returned the stool on the 3rd and still see no payment. Order 83621. Joel", "expected": {"name": "Joel", "ask_order": false}}
+{"input": "The instructions for the bunk bed are only in German. Do you have another version? Amara", "expected": {"name": "Amara", "ask_order": false}}
+{"input": "My order says delivered, but there is nothing here. Henrik", "expected": {"name": "Henrik", "ask_order": true}}
+{"input": "Cancel order 20745 please. Found something that fits better. Deshawn", "expected": {"name": "Deshawn", "ask_order": false}}
+{"input": "How much weight can the floating shelf take?", "expected": {"name": null, "ask_order": false}}
+{"input": "I need the wardrobe before my guests arrive on Saturday. Can you promise that? Order 69318. Paulo", "expected": {"name": "Paulo", "ask_order": false}}
+{"input": "The table smells strongly of varnish even after a week. Is that normal? Katya", "expected": {"name": "Katya", "ask_order": false}}
+{"input": "You charged my card twice for the same rug! Simon Achebe", "expected": {"name": "Simon", "ask_order": true}}
+{"input": "I'd like to add a second chair to order 37264 before it goes out. Fatima", "expected": {"name": "Fatima", "ask_order": false}}
+{"input": "The leg of my new sofa cracked when I sat down. Is this covered? Wen", "expected": {"name": "Wen", "ask_order": true}}
+{"input": "Are your cushions suitable for someone with a feather allergy? Colette", "expected": {"name": "Colette", "ask_order": false}}
+{"input": "This is my fourth email about order 41886. Does anyone read these? Andrei", "expected": {"name": "Andrei", "ask_order": false}}

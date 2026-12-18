@@ -6,6 +6,7 @@ import torch
 
 from evaluation.experiment import collect_corrections, run_experiment
 from evaluation.generate import generate, task_messages
+from tasks.email_json.scoring import score
 from tasks.email_json.simulate import simulate
 from tests.tiny import ByteTokenizer, tiny_model
 from trainer.train import DriftLimitExceeded, RoundConfig
@@ -33,9 +34,9 @@ def test_batching_does_not_change_answers():
 def test_corrections_use_the_models_own_mistakes():
     model, tokenizer = tiny_model(), ByteTokenizer()
     examples = simulate(4)
-    pairs, read = collect_corrections(model, tokenizer, TASK, examples, limit=3)
+    pairs, read = collect_corrections(model, tokenizer, TASK, score, examples, limit=3)
     assert len(pairs) == read == 3
-    expected = generate(model, tokenizer, [pairs[0].messages])[0]
+    expected = generate(model, tokenizer, [pairs[0].messages], max_new_tokens=256)[0]
     assert pairs[0].rejected == expected
     assert pairs[0].chosen == examples[0]["answer"]
     assert {pair.source for pair in pairs} == {"simulated"}
@@ -44,7 +45,7 @@ def test_corrections_use_the_models_own_mistakes():
 def run(tmp_path, model, **settings):
     config = RoundConfig(lora_rank=2, batch_size=2, kl_limit=100).__dict__ | settings
     return run_experiment(
-        model, ByteTokenizer(), TASK, simulate(6), HELDOUT[:3], [2, 4],
+        model, ByteTokenizer(), TASK, score, simulate(6), HELDOUT[:3], [2, 4],
         RoundConfig(**config), tmp_path, lambda entry: None,
     )  # fmt: skip
 
