@@ -89,20 +89,20 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
 
     @app.get("/api/tasks")
     def list_tasks() -> list[dict]:
-        return store.tasks()
+        return [rounds.describe(task) for task in store.tasks()]
 
     @app.post("/api/tasks", status_code=201)
     def create_task(body: NewTask) -> dict:
-        return store.create_task(body.title, body.instruction)
+        return rounds.describe(store.create_task(body.title, body.instruction))
 
     @app.get("/api/tasks/{task_id}")
     def get_task(task_id: int) -> dict:
-        return store.task(task_id)
+        return rounds.describe(store.task(task_id))
 
     @app.post("/api/tasks/{task_id}/rules/remove")
     def remove_rule(task_id: int, body: Rule) -> dict:
         store.remove_rule(task_id, body.text)
-        return store.task(task_id)
+        return rounds.describe(store.task(task_id))
 
     @app.get("/api/tasks/{task_id}/readiness")
     def readiness(task_id: int) -> dict:
@@ -115,12 +115,13 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
 
     @app.post("/api/tasks/{task_id}/messages")
     def chat(task_id: int, body: ChatInput) -> StreamingResponse:
-        # Every message stands alone: a task turns one input into one answer.
-        prompt = task_messages(store.task(task_id), body.text, with_rules=True)
+        store.task(task_id)  # a missing task must fail before the answer starts
 
         async def events() -> AsyncIterator[str]:
             answer = ""
             live = store.live_version(task_id)
+            # Every message stands alone: a task turns one input into one answer.
+            prompt = task_messages(rounds.prompt_task(task_id, live), body.text, with_rules=True)
             try:
                 async with router.use(as_version(live)) as server:
                     async for token in stream_tokens(server.url, prompt):
