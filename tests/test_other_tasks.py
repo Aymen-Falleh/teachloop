@@ -74,6 +74,7 @@ SUMMARY = "Role: Data Analyst\nLevel: junior\nSkills: SQL, Python\nRed flags: no
         ("Data Analyst", "Developer", ["role"]),
         ("junior", "Junior level", ["level"]),
         ("Python", "Python, Excel", ["skills"]),
+        ("SQL, Python", "SQL tuning, some Python", []),
         ("none", "unpaid trial", ["red_flags"]),
         ("Role:", "Here it is:\nRole:", ["format"]),
     ],
