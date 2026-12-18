@@ -7,8 +7,11 @@ immediately as a rule in the prompt. Once there are enough fixes, a training rou
 runs in the background and builds them into the model. The new version replaces the
 old one only if it does better on examples it has never seen.
 
-> **Status: in development.** Training works on a real model. The web app works
-> with stand-ins for the model and Kaggle, and has not run with the real ones yet. See [docs/STATUS.md](docs/STATUS.md).
+![Correcting an answer, then the versions page](docs/demo.gif)
+
+The real app on a laptop without a GPU, at real speed. The model misses a deadline, gets
+corrected, and recognises the next one. It also invents a date in that second answer,
+which would be the next thing to correct. [Video](docs/demo.mp4)
 
 ## Results so far
 
