@@ -28,7 +28,21 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
   files live in `.local/`, which is ignored.
 - The Kaggle token lives in `~/.kaggle/`. Never print or copy it.
 
+## Commands
+
+- `uv sync`, then `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`
+- Run the app: copy `.env.example` to `.env`, then
+  `uv run --env-file .env uvicorn --factory backend.main:app`
+- Build a Kaggle job by hand: `uv run python -m kaggle_jobs.bundle first_result <user> <folder>`
+
 ## Layout
+
+- `trainer/` losses, training round, teacher examples
+- `evaluation/` generation, scoring, judge, the first experiment
+- `tasks/` demo tasks with held-out examples
+- `kaggle_jobs/` scripts that run on Kaggle, and the bundler
+- `backend/` API, storage, rounds, version switching
+- `docs/decisions/` why things are the way they are
 
 Job code lives in `kaggle_jobs/`, not `kaggle/`, because a folder with that name
 would hide the `kaggle` Python package.
