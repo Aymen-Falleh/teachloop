@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# node
+node_modules/
+dist/
+
+# local runtime: binaries, models, adapters, databases, job outputs
+.local/
+*.gguf
+*.safetensors
+*.db
+*.db-*
