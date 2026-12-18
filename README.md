@@ -21,7 +21,9 @@ simulated corrections and a 1.5B model:
 - Rules in the prompt get 80%. Rules and five worked examples get 92%, so good
   prompting closes most of the gap.
 - On a second task, support replies, training only ties with that stronger prompt.
-- DPO did not reliably improve on plain fine-tuning (SFT), and once made it worse.
+- A larger model writing similar examples adds about 20 points when there are only 24
+  corrections.
+- DPO made models worse on real app data, so training rounds use plain fine-tuning (SFT).
 
 [All runs, with their limits](docs/results/README.md)
 
@@ -34,7 +36,7 @@ flowchart LR
     B --> D[Preference pair<br/>corrected beats original]
     D --> E[Teacher model writes<br/>similar examples]
     E --> F[You check a sample]
-    F --> G[Training round on a GPU<br/>SFT, then DPO, LoRA]
+    F --> G[Training round on a GPU<br/>SFT with LoRA]
     D --> G
     G --> H{Clearly better on<br/>held-out examples?}
     H -->|yes| I[Switch, without<br/>dropping answers]
@@ -53,7 +55,8 @@ behind the main choices are in [docs/decisions](docs/decisions/README.md).
 - **Safe switching:** answers in progress finish on the old version, and a version
   that crashes or was modified never goes live
 - **Rollback** to any version that was live before
-- **A drift limit** that stops training when the model moves too far from its start
+- **Findings that changed the design:** DPO is built and tested, but off, because
+  [the measurements](docs/results/README.md) went against it
 
 ## Demo tasks
 
