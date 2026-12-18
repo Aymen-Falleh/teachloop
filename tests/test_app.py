@@ -123,3 +123,22 @@ def test_audit_log_records_actions_and_cannot_be_changed(client, store, task):
 def test_app_does_not_need_pytorch():
     code = "import sys, backend.main; sys.exit('torch' in sys.modules)"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+def test_rule_can_be_removed(client, task):
+    message = chat(client, task, "hello")[-1][1]["message"]
+    body = {"answer": "better", "rule": "Be brief."}
+    client.post(f"/api/messages/{message['id']}/correction", json=body)
+    url = f"/api/tasks/{task['id']}/rules/remove"
+    assert client.post(url, json={"text": "Be brief."}).json()["rules"] == []
+    assert client.post(url, json={"text": "Be brief."}).status_code == 404
+
+
+def test_readiness_counts_training_and_test_examples(client, task):
+    for number in range(6):
+        message = chat(client, task, f"email {number}")[-1][1]["message"]
+        client.post(f"/api/messages/{message['id']}/correction", json={"answer": "better"})
+    result = client.get(f"/api/tasks/{task['id']}/readiness").json()
+    assert (result["corrections"], result["train"], result["heldout"]) == (6, 5, 1)
+    assert result["pending"] == 0
+    assert client.get("/api/tasks/99/readiness").status_code == 404

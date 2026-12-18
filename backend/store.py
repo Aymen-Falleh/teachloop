@@ -136,6 +136,15 @@ class Store:
             ids = [row["id"] for row in db.execute("SELECT id FROM task ORDER BY id DESC")]
         return [self.task(id) for id in ids]
 
+    def remove_rule(self, task_id: int, text: str) -> None:
+        with self._connect() as db:
+            removed = db.execute(
+                "DELETE FROM rule WHERE task_id = ? AND text = ?", (task_id, text)
+            ).rowcount
+            if not removed:
+                raise NotFound("this task has no such rule")
+            self._audit(db, "rule_removed", task_id=task_id, rule=text)
+
     def add_message(
         self, task_id: int, version_id: int | None, prompt: list[dict], input: str, answer: str
     ) -> dict:
