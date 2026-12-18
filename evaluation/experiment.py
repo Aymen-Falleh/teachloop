@@ -5,6 +5,8 @@ from collections.abc import Callable
 from dataclasses import asdict, replace
 from pathlib import Path
 
+import torch
+
 from evaluation.generate import generate
 from evaluation.prompts import task_messages
 from evaluation.score import bootstrap_interval, gate, mean
@@ -121,7 +123,11 @@ def run_experiment(
                 )
             trained.save_pretrained(output / "adapters" / name)
             model = trained.unload()
+            if torch.cuda.is_available():
+                entry["peak_gpu_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
+                torch.cuda.reset_peak_memory_stats()
+                torch.cuda.empty_cache()
             results["versions"][name] = entry
             save()
-            log({"version": name, **entry["summary"]["main"]})
+            log({"version": name, "gpu_gb": entry.get("peak_gpu_gb"), **entry["summary"]["main"]})
     return results
