@@ -1,4 +1,11 @@
-export type Task = { id: number; title: string; instruction: string; rules: string[] };
+export type Task = {
+  id: number;
+  title: string;
+  instruction: string;
+  rules: string[];
+  learned_rules: string[];
+  examples_shown: number;
+};
 
 export type Message = {
   id: number;
