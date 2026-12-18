@@ -24,8 +24,9 @@ def score(answer: str, expected: dict) -> dict[str, float]:
         and len(re.findall(r"\b(?:sorry|apologi[sz]e|apologies)\b", text)) <= 1
         and "sorry for the inconvenience" not in text,
         "no_promise": bool(lines) and PROMISES.search(text) is None,
+        # Asking again for a number the customer already gave is as wrong as not asking.
         "order_number": bool(lines)
-        and (("order number" in text and "?" in text) or not expected["ask_order"]),
+        and ("order number" in text and "?" in text) == expected["ask_order"],
         "sign_off": bool(lines) and lines[-1] == SIGN_OFF,
     }
     values = {name: float(passed) for name, passed in checks.items()}

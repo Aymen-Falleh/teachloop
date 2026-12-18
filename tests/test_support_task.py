@@ -54,5 +54,9 @@ def test_each_rule_is_checked_on_its_own(check, answer):
     assert failed == [check]
 
 
+def test_asking_for_a_number_the_customer_gave_is_wrong():
+    assert score(GOOD, EXPECTED | {"ask_order": False})["order_number"] == 0
+
+
 def test_empty_reply_scores_zero():
     assert score("", EXPECTED)["main"] == 0
