@@ -28,7 +28,7 @@ def load(model: tuple[str, str]):
     loaded = AutoModelForCausalLM.from_pretrained(
         name,
         revision=revision,
-        torch_dtype=torch.float32 if student else torch.float16,
+        dtype=torch.float32 if student else torch.float16,
         device_map={"": 0} if student else "auto",
     )
     return loaded, AutoTokenizer.from_pretrained(name, revision=revision)
