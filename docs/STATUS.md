@@ -10,7 +10,7 @@ Last updated: 2026-12-18
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
 | 6. Web app | Not started |
-| 7. Resume package | Started: support replies task ready. Three tasks, README, threat model and demo left |
+| 7. Resume package | Started: all five tasks, README and threat model ready. Results, demo video and resume bullets left |
 
 There are no real training results yet.
 
@@ -29,6 +29,8 @@ There are no real training results yet.
 - Kaggle account verified for GPU and internet, API token saved in
   `~/.kaggle/access_token` with `chmod 600`
 - About 50 corrections on the job-post task, once the web app works
+- Corrections on the explanations task. Templates cannot imitate good explanations,
+  so it has no simulated users
 - Approval of a sample of the teacher's examples for that task
 
 ## Known problems
