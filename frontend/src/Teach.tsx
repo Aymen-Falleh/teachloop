@@ -124,9 +124,24 @@ export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => 
           ) : (
             <ul className="mt-2 divide-y divide-line text-sm">
               {task.rules.map((rule) => (
-                <RuleItem key={rule} task={task.id} rule={rule} onRemoved={onTaskChange} />
+                <RuleItem
+                  key={rule}
+                  task={task.id}
+                  rule={rule}
+                  learned={task.learned_rules.includes(rule)}
+                  onRemoved={onTaskChange}
+                />
               ))}
             </ul>
+          )}
+          {task.examples_shown > 0 && (
+            <p className="mt-3 text-sm text-soft">
+              The model also sees your{" "}
+              {task.examples_shown === 1
+                ? "latest correction"
+                : `${task.examples_shown} latest corrections`}{" "}
+              as examples.
+            </p>
           )}
         </section>
         {readiness.data && (
@@ -161,22 +176,37 @@ function Input({ children }: { children: string }) {
   );
 }
 
-function RuleItem({ task, rule, onRemoved }: { task: number; rule: string; onRemoved: () => void }) {
+function RuleItem({
+  task,
+  rule,
+  learned,
+  onRemoved,
+}: {
+  task: number;
+  rule: string;
+  learned: boolean;
+  onRemoved: () => void;
+}) {
   const removing = useAction();
   return (
     <li className="py-2">
       <p>{rule}</p>
-      <Button
-        look="quiet"
-        busy={removing.busy}
-        aria-label={`Remove rule: ${rule}`}
-        onClick={() => removing.run(async () => {
-          await api.removeRule(task, rule);
-          onRemoved();
-        })}
-      >
-        Remove
-      </Button>
+      {learned ? (
+        // Removing it would change nothing: it is part of the model now.
+        <p className="py-1.5 text-soft">Learned by the version in use</p>
+      ) : (
+        <Button
+          look="quiet"
+          busy={removing.busy}
+          aria-label={`Remove rule: ${rule}`}
+          onClick={() => removing.run(async () => {
+            await api.removeRule(task, rule);
+            onRemoved();
+          })}
+        >
+          Remove
+        </Button>
+      )}
       <Problem>{removing.error}</Problem>
     </li>
   );

@@ -20,12 +20,12 @@ LLAMA_CPP = "b13465"
 def train_and_answer(model, tokenizer, data: dict, config: RoundConfig, adapter: Path, log) -> list:
     """Train on the approved pairs, save the adapter, and answer the held-out inputs.
 
-    Prompts include the rules, because the chat sends them too.
+    Prompts are short: the chat leaves out the rules and examples a version has learned.
     """
     task = data["task"]
     pairs = [
         Pair(
-            task_messages(task, p["input"], with_rules=True),
+            task_messages(task, p["input"], with_rules=False),
             p["chosen"],
             p["rejected"],
             p["source"],
@@ -34,7 +34,7 @@ def train_and_answer(model, tokenizer, data: dict, config: RoundConfig, adapter:
     ]
     trained = run_round(model, tokenizer, pairs, config, log)
     trained.save_pretrained(adapter)
-    prompts = [task_messages(task, e["input"], with_rules=True) for e in data["heldout"]]
+    prompts = [task_messages(task, e["input"], with_rules=False) for e in data["heldout"]]
     return generate(trained, tokenizer, prompts, max_new_tokens=512)
 
 

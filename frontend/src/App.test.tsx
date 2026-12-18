@@ -2,7 +2,10 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 
-const TASK = { id: 1, title: "Emails", instruction: "Extract the details.", rules: ["Be brief."] };
+const TASK = {
+  id: 1, title: "Emails", instruction: "Extract the details.", rules: ["Be brief."],
+  learned_rules: [] as string[], examples_shown: 2,
+};
 const READY = {
   corrections: 20, train: 16, min_train: 16, heldout: 4, min_heldout: 4,
   pending: 0, reviewed: 0, min_reviewed: 10,
@@ -140,6 +143,14 @@ test("a rule can be removed", async () => {
   const user = open("#/tasks/1/teach");
   await user.click(await screen.findByRole("button", { name: "Remove rule: Be brief." }));
   await waitFor(() => expect(screen.queryByText("Be brief.")).toBeNull());
+});
+
+test("a learned rule cannot be removed, and shown corrections are mentioned", async () => {
+  routes["GET /tasks"] = [{ ...TASK, learned_rules: ["Be brief."] }];
+  open("#/tasks/1/teach");
+  expect(await screen.findByText("Learned by the version in use")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Remove rule/ })).toBeNull();
+  expect(screen.getByText(/your 2 latest corrections as examples/)).toBeTruthy();
 });
 
 test("the rest can be approved only after the sample was checked", async () => {
