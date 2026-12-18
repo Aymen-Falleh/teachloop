@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="system-ui, sans-serif" font-size="13" role="img" aria-label="Teaching by correction: email json">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="56.0" y="30.0" fill="#191919" font-size="17" font-weight="600">Teaching by correction: email json</text>
+<text x="56.0" y="51.0" fill="#666666" >Average share of correct fields on 40 test examples. Bars show the 95% interval.</text>
+<line x1="56" x2="74" y1="75" y2="75" stroke="#257de0" stroke-width="2"/><circle cx="65" cy="75" r="4" fill="#257de0"/>
+<text x="81.0" y="79.5" fill="#191919" >SFT only</text>
+<line x1="166" x2="184" y1="75" y2="75" stroke="#f47230" stroke-width="2"/><circle cx="175" cy="75" r="4" fill="#f47230"/>
+<text x="191.0" y="79.5" fill="#191919" >SFT + DPO</text>
+<line x1="56" x2="736" y1="384.0" y2="384.0" stroke="#e6e6e6"/>
+<text x="48.0" y="388.0" fill="#666666" text-anchor="end">0%</text>
+<line x1="56" x2="736" y1="315.0" y2="315.0" stroke="#e6e6e6"/>
+<text x="48.0" y="319.0" fill="#666666" text-anchor="end">25%</text>
+<line x1="56" x2="736" y1="246.0" y2="246.0" stroke="#e6e6e6"/>
+<text x="48.0" y="250.0" fill="#666666" text-anchor="end">50%</text>
+<line x1="56" x2="736" y1="177.0" y2="177.0" stroke="#e6e6e6"/>
+<text x="48.0" y="181.0" fill="#666666" text-anchor="end">75%</text>
+<line x1="56" x2="736" y1="108.0" y2="108.0" stroke="#e6e6e6"/>
+<text x="48.0" y="112.0" fill="#666666" text-anchor="end">100%</text>
+<text x="86.0" y="404.0" fill="#666666" text-anchor="middle">10</text>
+<text x="275.6" y="404.0" fill="#666666" text-anchor="middle">25</text>
+<text x="419.1" y="404.0" fill="#666666" text-anchor="middle">50</text>
+<text x="562.5" y="404.0" fill="#666666" text-anchor="middle">100</text>
+<text x="706.0" y="404.0" fill="#666666" text-anchor="middle">200</text>
+<text x="396.0" y="428.0" fill="#666666" text-anchor="middle">Corrections used for training (simulated)</text>
+<line x1="56" x2="736" y1="163.2" y2="163.2" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="736.0" y="181.2" fill="#666666" text-anchor="end" stroke="#ffffff" stroke-width="5" paint-order="stroke">Untrained, rules in prompt: 80%</text>
+<line x1="81.0" x2="81.0" y1="214.3" y2="183.9" stroke="#257de0" stroke-width="1.5" opacity="0.55"/>
+<line x1="270.6" x2="270.6" y1="170.1" y2="141.1" stroke="#257de0" stroke-width="1.5" opacity="0.55"/>
+<line x1="414.1" x2="414.1" y1="128.7" y2="110.8" stroke="#257de0" stroke-width="1.5" opacity="0.55"/>
+<line x1="557.5" x2="557.5" y1="119.0" y2="109.4" stroke="#257de0" stroke-width="1.5" opacity="0.55"/>
+<line x1="701.0" x2="701.0" y1="123.2" y2="110.8" stroke="#257de0" stroke-width="1.5" opacity="0.55"/>
+<polyline points="81.0,199.1 270.6,154.9 414.1,119.0 557.5,113.5 701.0,116.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="81.0" cy="199.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="270.6" cy="154.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="414.1" cy="119.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="557.5" cy="113.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="701.0" cy="116.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="91.0" x2="91.0" y1="208.7" y2="179.8" stroke="#f47230" stroke-width="1.5" opacity="0.55"/>
+<line x1="280.6" x2="280.6" y1="182.5" y2="146.6" stroke="#f47230" stroke-width="1.5" opacity="0.55"/>
+<line x1="424.1" x2="424.1" y1="125.9" y2="110.8" stroke="#f47230" stroke-width="1.5" opacity="0.55"/>
+<line x1="567.5" x2="567.5" y1="120.4" y2="109.4" stroke="#f47230" stroke-width="1.5" opacity="0.55"/>
+<line x1="711.0" x2="711.0" y1="123.2" y2="110.8" stroke="#f47230" stroke-width="1.5" opacity="0.55"/>
+<polyline points="91.0,193.6 280.6,163.2 424.1,117.7 567.5,114.9 711.0,116.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="91.0" cy="193.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.6" cy="163.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="424.1" cy="117.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="567.5" cy="114.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="711.0" cy="116.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</svg>

@@ -7,8 +7,17 @@ immediately as a rule in the prompt. Once there are enough fixes, a training rou
 runs in the background and builds them into the model. The new version replaces the
 old one only if it does better on examples it has never seen.
 
-> **Status: in development.** The training code and backend work in tests. There are
-> no results with a real model yet, and no web app yet. See [docs/STATUS.md](docs/STATUS.md).
+> **Status: in development.** Training works on a real model. The backend works in
+> tests, and there is no web app yet. See [docs/STATUS.md](docs/STATUS.md).
+
+## First result
+
+![Score against number of corrections](docs/results/email_json_seed0.svg)
+
+Turning customer emails into JSON, tested on 40 emails the model never saw. With 50
+simulated corrections, the trained 1.5B model gets 96% of fields right, against 80%
+for the same model with the rules in its prompt. DPO did not improve on SFT here.
+[Full results and limits](docs/results/email_json.md).
 
 ## How it works
 
