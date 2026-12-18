@@ -11,6 +11,10 @@ from pathlib import Path
 WIDTH, HEIGHT = 760, 440
 LEFT, RIGHT, TOP, BOTTOM = 56, 24, 108, 56
 SERIES = {"sft": ("SFT only", "#257de0", -5), "sft_dpo": ("SFT + DPO", "#f47230", 5)}
+BASELINES = {
+    "base_with_rules": "Untrained, rules in prompt",
+    "base_with_examples": "Untrained, rules and 5 examples in prompt",
+}
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e6e6e6", "#ffffff"
 
 
@@ -40,7 +44,7 @@ def chart(results: dict, title: str) -> str:
         text(
             LEFT,
             51,
-            f"Average share of correct fields on {len(versions['base']['scores'])} test"
+            f"Average score on {len(versions['base']['scores'])} test"
             " examples. Bars show the 95% interval.",
         ),
     ]
@@ -65,15 +69,17 @@ def chart(results: dict, title: str) -> str:
     label = f"Corrections used for training ({results['correction_source']})"
     parts.append(text(middle, HEIGHT - 12, label, extra='text-anchor="middle"'))
 
-    target = versions["base_with_rules"]["summary"]["main"]["mean"]
-    parts.append(
-        f'<line x1="{LEFT}" x2="{WIDTH - RIGHT}" y1="{y(target):.1f}" y2="{y(target):.1f}" '
-        f'stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>'
-    )
-    words = f"Untrained, rules in prompt: {target:.0%}"
-    # The outline in the background color keeps the label readable on top of a gridline.
-    halo = f'text-anchor="end" stroke="{SURFACE}" stroke-width="5" paint-order="stroke"'
-    parts.append(text(WIDTH - RIGHT, y(target) + 18, words, extra=halo))
+    # The outline in the background color keeps a label readable on top of a gridline.
+    halo = f'stroke="{SURFACE}" stroke-width="5" paint-order="stroke"'
+    for key, name in BASELINES.items():
+        if key not in versions:
+            continue
+        target = versions[key]["summary"]["main"]["mean"]
+        parts.append(
+            f'<line x1="{LEFT}" x2="{WIDTH - RIGHT}" y1="{y(target):.1f}" y2="{y(target):.1f}" '
+            f'stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>'
+        )
+        parts.append(text(LEFT + 2, y(target) - 7, f"{name}: {target:.0%}", extra=halo))
 
     for method, (_, color, shift) in SERIES.items():
         points = [

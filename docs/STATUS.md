@@ -6,7 +6,7 @@ Last updated: 2026-12-18
 |---|---|
 | 1. Feasibility | Started. Kaggle CLI works; laptop speed and memory not measured yet |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
-| 3. First result on Kaggle | Passed on 2026-12-18: see `docs/results/email_json.md`. Two follow-up runs started: email with seed 1, support replies with seed 0 |
+| 3. First result on Kaggle | Done: three runs in `docs/results/`. Training beats rules in the prompt, but only matches or slightly beats rules with five examples |
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
 | 6. Web app | All three pages work in a browser with stand-ins for the model and Kaggle. Not tried with the real ones yet |
@@ -17,8 +17,8 @@ corrections beats rules in the prompt. DPO did not improve on SFT for that task.
 
 ## Next
 
-1. Compare with the stronger baseline, rules and five examples in the prompt
-   (`.local/jobs/email-json-seed1` and `.local/jobs/support-replies-seed0`).
+1. Show corrections to the model as examples right away, and make new versions beat
+   that stronger prompt.
 2. Measure chat speed and memory on the laptop with llama.cpp build b13465 and
    `qwen2.5-1.5b-instruct-q4_k_m.gguf`, both stored in `.local/`.
 3. Convert a trained adapter to GGUF and load it in llama.cpp.

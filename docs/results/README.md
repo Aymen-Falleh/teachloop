@@ -1,0 +1,133 @@
+# Results
+
+Three runs on 2026-12-18, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
+corrections are simulated. Each trained model gets only the short prompt.
+
+![Email to JSON, seed 1](email_json_seed1.svg)
+
+![Support replies, seed 0](support_replies_seed0.svg)
+
+## What they show
+
+1. **Training beats rules in the prompt from 50 corrections on**, by 16 to 18 points
+   with SFT in both email runs, and by 9 to 14 points for support replies.
+2. **Five worked examples in the prompt are a much stronger baseline.** They raise the
+   untrained model from 80% to 92% on emails and 93% on support replies. SFT beats that
+   by about 5 points on emails with 100 or more corrections, and ties on support replies.
+3. **DPO is not reliably better than SFT.** In 15 comparisons it clearly helped three
+   times, twice with only 10 corrections, and once cost 17.5 points.
+4. **Ten corrections are too few to train on.** The prompt is better at that point.
+
+## What follows for the product
+
+- Corrections should be shown to the model as examples right away, not only as rules.
+  That is the largest gain for the least work.
+- A new version has to beat that stronger prompt before it goes live.
+- What training still offers is a shorter prompt, and a higher score on some tasks.
+
+## Why DPO may struggle here
+
+The rejected answers come from the model before SFT. After SFT, the model already avoids
+those mistakes, so the DPO loss falls to almost zero and the pairs teach little. This is
+an explanation to test, not a finding. One test is to collect corrections from a model
+that was already trained, as happens in a second round.
+
+## Limits
+
+- Simulated corrections come from templates. One author wrote them and the test examples.
+- The email runs use two seeds, the support run one. With 30 to 40 test examples, small
+  differences mean little.
+- Many comparisons were made, so one or two "clear" results can be luck.
+- Support replies are scored by style rules, not by how helpful or true they are.
+- **The support scorer was corrected after seeing the results.** It had ignored replies
+  that ask for an order number the customer already gave. All versions were scored again
+  from their saved answers. Before that, the five-example prompt scored 100%.
+- In email answers, a code fence counts as an error. That is why the original model scores
+  0% with the short prompt.
+
+## Email to JSON, seed 1
+
+[Raw data](email_json_seed1.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt | Compared with rules and 5 examples |
+|---|---|---|---|---|
+| Original model, short prompt | 0% (0% to 0%) | 0% (0% to 0%) |  |  |
+| Original model, rules in prompt | 80% (75% to 85%) | 25% (12% to 40%) |  |  |
+| Original model, rules and 5 examples in prompt | 92% (89% to 96%) | 65% (50% to 80%) |  |  |
+| SFT, 10 corrections | 61% (55% to 67%) | 2% (0% to 8%) | worse, -19.0 points (-24.5 to -13.0) | worse, -31.5 points (-37.5 to -26.0) |
+| SFT + DPO, 10 corrections | 68% (61% to 74%) | 10% (2% to 20%) | worse, -12.5 points (-18.5 to -6.5) | worse, -25.0 points (-31.5 to -19.0) |
+| SFT, 25 corrections | 86% (82% to 90%) | 40% (25% to 55%) | unclear, +6.0 points (-0.5 to +12.5) | worse, -6.5 points (-11.5 to -1.5) |
+| SFT + DPO, 25 corrections | 84% (78% to 89%) | 42% (28% to 57%) | unclear, +4.0 points (-3.5 to +11.5) | worse, -8.5 points (-15.0 to -2.0) |
+| SFT, 50 corrections | 96% (92% to 99%) | 85% (72% to 95%) | better, +16.0 points (+10.0 to +22.0) | unclear, +3.5 points (-1.5 to +8.0) |
+| SFT + DPO, 50 corrections | 78% (66% to 89%) | 68% (52% to 82%) | unclear, -1.5 points (-16.0 to +12.0) | worse, -14.0 points (-28.0 to -1.5) |
+| SFT, 100 corrections | 98% (96% to 99%) | 90% (80% to 98%) | better, +18.0 points (+13.0 to +23.0) | better, +5.5 points (+1.5 to +9.5) |
+| SFT + DPO, 100 corrections | 96% (93% to 98%) | 82% (70% to 92%) | better, +16.0 points (+11.0 to +21.0) | unclear, +3.5 points (-0.5 to +7.5) |
+| SFT, 200 corrections | 97% (94% to 99%) | 85% (72% to 95%) | better, +17.0 points (+11.5 to +22.5) | better, +4.5 points (+0.5 to +8.5) |
+| SFT + DPO, 200 corrections | 98% (96% to 99%) | 90% (80% to 98%) | better, +18.0 points (+13.0 to +23.0) | better, +5.5 points (+1.5 to +9.5) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | better, +6.5 points (+3.0 to +10.5) |
+| 25 | unclear, -2.0 points (-5.0 to +0.5) |
+| 50 | worse, -17.5 points (-30.0 to -6.5) |
+| 100 | unclear, -2.0 points (-4.5 to +0.0) |
+| 200 | unclear, +1.0 points (-1.0 to +3.0) |
+
+
+## Email to JSON, seed 0 (before the stronger baseline existed)
+
+[Raw data](email_json_seed0.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt |
+|---|---|---|---|
+| Original model, short prompt | 0% (0% to 0%) | 0% (0% to 0%) |  |
+| Original model, rules in prompt | 80% (75% to 85%) | 25% (12% to 40%) |  |
+| SFT, 10 corrections | 67% (62% to 72%) | 5% (0% to 12%) | worse, -13.0 points (-20.0 to -6.5) |
+| SFT + DPO, 10 corrections | 69% (64% to 74%) | 5% (0% to 12%) | worse, -11.0 points (-17.5 to -4.5) |
+| SFT, 25 corrections | 83% (78% to 88%) | 35% (20% to 50%) | unclear, +3.0 points (-4.0 to +9.5) |
+| SFT + DPO, 25 corrections | 80% (73% to 86%) | 32% (18% to 48%) | unclear, +0.0 points (-9.0 to +8.0) |
+| SFT, 50 corrections | 96% (92% to 99%) | 85% (72% to 95%) | better, +16.0 points (+10.0 to +22.0) |
+| SFT + DPO, 50 corrections | 97% (94% to 99%) | 85% (72% to 95%) | better, +16.5 points (+11.0 to +22.0) |
+| SFT, 100 corrections | 98% (96% to 99%) | 90% (80% to 98%) | better, +18.0 points (+13.0 to +23.0) |
+| SFT + DPO, 100 corrections | 98% (96% to 99%) | 88% (78% to 98%) | better, +17.5 points (+12.0 to +22.5) |
+| SFT, 200 corrections | 97% (94% to 99%) | 85% (72% to 95%) | better, +17.0 points (+11.5 to +22.5) |
+| SFT + DPO, 200 corrections | 97% (94% to 99%) | 85% (72% to 95%) | better, +17.0 points (+11.5 to +22.0) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | better, +2.0 points (+0.5 to +4.0) |
+| 25 | unclear, -3.0 points (-9.5 to +1.0) |
+| 50 | unclear, +0.5 points (-1.0 to +2.0) |
+| 100 | unclear, -0.5 points (-1.5 to +0.0) |
+| 200 | unclear, +0.0 points (-1.5 to +1.5) |
+
+
+## Support replies, seed 0
+
+[Raw data](support_replies_seed0.json)
+
+| Version | Score | Fully correct | Compared with rules in prompt | Compared with rules and 5 examples |
+|---|---|---|---|---|
+| Original model, short prompt | 57% (54% to 60%) | 0% (0% to 0%) |  |  |
+| Original model, rules in prompt | 80% (76% to 84%) | 10% (0% to 23%) |  |  |
+| Original model, rules and 5 examples in prompt | 93% (90% to 95%) | 50% (33% to 67%) |  |  |
+| SFT, 10 corrections | 71% (68% to 75%) | 0% (0% to 0%) | worse, -8.6 points (-13.3 to -3.3) | worse, -21.4 points (-27.1 to -16.2) |
+| SFT + DPO, 10 corrections | 73% (70% to 77%) | 0% (0% to 0%) | worse, -6.7 points (-11.4 to -1.9) | worse, -19.5 points (-24.8 to -14.3) |
+| SFT, 25 corrections | 80% (76% to 83%) | 0% (0% to 0%) | unclear, -0.5 points (-4.3 to +3.3) | worse, -13.3 points (-18.6 to -8.1) |
+| SFT + DPO, 25 corrections | 82% (78% to 86%) | 20% (7% to 33%) | unclear, +1.9 points (-1.9 to +5.7) | worse, -11.0 points (-16.7 to -5.2) |
+| SFT, 50 corrections | 94% (91% to 97%) | 60% (43% to 77%) | better, +13.8 points (+9.5 to +18.1) | unclear, +1.0 points (-3.8 to +5.7) |
+| SFT + DPO, 50 corrections | 90% (86% to 94%) | 47% (30% to 63%) | better, +10.5 points (+6.2 to +14.3) | unclear, -2.4 points (-7.6 to +2.4) |
+| SFT, 100 corrections | 94% (91% to 97%) | 60% (43% to 77%) | better, +13.8 points (+9.0 to +18.6) | unclear, +1.0 points (-3.8 to +5.2) |
+| SFT + DPO, 100 corrections | 90% (86% to 94%) | 50% (33% to 67%) | better, +10.5 points (+4.8 to +16.2) | unclear, -2.4 points (-7.6 to +2.4) |
+| SFT, 200 corrections | 89% (87% to 91%) | 27% (13% to 43%) | better, +9.0 points (+4.3 to +13.8) | unclear, -3.8 points (-7.6 to +0.0) |
+| SFT + DPO, 200 corrections | 93% (90% to 96%) | 60% (43% to 77%) | better, +13.3 points (+8.6 to +18.1) | unclear, +0.5 points (-4.3 to +5.2) |
+
+| Corrections | What DPO adds to SFT |
+|---|---|
+| 10 | unclear, +1.9 points (+0.0 to +4.3) |
+| 25 | unclear, +2.4 points (-0.5 to +5.2) |
+| 50 | unclear, -3.3 points (-7.6 to +0.0) |
+| 100 | unclear, -3.3 points (-7.6 to +1.0) |
+| 200 | better, +4.3 points (+0.0 to +8.1) |
+
+

@@ -10,14 +10,20 @@ old one only if it does better on examples it has never seen.
 > **Status: in development.** Training works on a real model. The web app works
 > with stand-ins for the model and Kaggle, and has not run with the real ones yet. See [docs/STATUS.md](docs/STATUS.md).
 
-## First result
+## Results so far
 
-![Score against number of corrections](docs/results/email_json_seed0.svg)
+![Score against number of corrections](docs/results/email_json_seed1.svg)
 
-Turning customer emails into JSON, tested on 40 emails the model never saw. With 50
-simulated corrections, the trained 1.5B model gets 96% of fields right, against 80%
-for the same model with the rules in its prompt. DPO did not improve on SFT here.
-[Full results and limits](docs/results/email_json.md).
+Turning customer emails into JSON, tested on 40 emails the model never saw, with
+simulated corrections and a 1.5B model:
+
+- Training on 100 corrections gets 98% of fields right, with a short prompt.
+- Rules in the prompt get 80%. Rules and five worked examples get 92%, so good
+  prompting closes most of the gap.
+- On a second task, support replies, training only ties with that stronger prompt.
+- DPO did not reliably improve on plain fine-tuning (SFT), and once made it worse.
+
+[All runs, with their limits](docs/results/README.md)
 
 ## How it works
 
