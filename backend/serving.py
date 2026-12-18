@@ -131,12 +131,15 @@ class Router:
     async def switch(self, version: Version) -> None:
         """Make `version` live. If it cannot start, the current version stays live."""
         async with self._switching:
-            new = await self._launch(version)
-            old, self._live = self._live, new
-            if old:
-                task = asyncio.create_task(self._drain(old))
-                self._draining.add(task)
-                task.add_done_callback(self._draining.discard)
+            await self._replace(version)
+
+    async def _replace(self, version: Version) -> None:
+        new = await self._launch(version)
+        old, self._live = self._live, new
+        if old:
+            task = asyncio.create_task(self._drain(old))
+            self._draining.add(task)
+            task.add_done_callback(self._draining.discard)
 
     @staticmethod
     async def _drain(server: Server) -> None:
@@ -144,19 +147,30 @@ class Router:
         await server.stop()
 
     @asynccontextmanager
-    async def use(self) -> AsyncIterator[Server]:
-        """Hold the live server for one answer, even if a switch happens meanwhile."""
-        server = self._live
-        if server is None:
-            raise LaunchError("no version is live")
-        server.active += 1
-        server.idle.clear()
+    async def use(self, version: Version) -> AsyncIterator[Server]:
+        """Hold a server for one answer, even if a switch happens meanwhile.
+
+        Each task has its own version, so moving to another task loads that one first.
+        """
+        if self.live_version == version:
+            server = self._hold()
+        else:
+            async with self._switching:
+                if self.live_version != version:
+                    await self._replace(version)
+                server = self._hold()
         try:
             yield server
         finally:
             server.active -= 1
             if server.active == 0:
                 server.idle.set()
+
+    def _hold(self) -> Server:
+        server = self._live
+        server.active += 1
+        server.idle.clear()
+        return server
 
     async def close(self) -> None:
         async with self._switching:

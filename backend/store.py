@@ -23,14 +23,16 @@ CREATE TABLE IF NOT EXISTS version (
     id INTEGER PRIMARY KEY,
     task_id INTEGER NOT NULL REFERENCES task(id),
     state TEXT NOT NULL CHECK (state IN
-        ('training', 'evaluating', 'failed', 'rejected', 'ready', 'live', 'retired')),
+        ('training', 'failed', 'rejected', 'ready', 'live', 'retired')),
+    job TEXT,
     adapter_path TEXT,
     sha256 TEXT,
     scores TEXT,
     reason TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
-CREATE UNIQUE INDEX IF NOT EXISTS one_live_version ON version (state) WHERE state = 'live';
+CREATE UNIQUE INDEX IF NOT EXISTS one_live_version ON version (task_id) WHERE state = 'live';
+CREATE UNIQUE INDEX IF NOT EXISTS one_round_at_a_time ON version (state) WHERE state = 'training';
 CREATE TABLE IF NOT EXISTS message (
     id INTEGER PRIMARY KEY,
     task_id INTEGER NOT NULL REFERENCES task(id),
@@ -176,6 +178,72 @@ class Store:
             db.execute("UPDATE pair SET status = ? WHERE id = ?", (status, id))
             self._audit(db, f"pair_{status}", pair_id=id)
             return self._one(db, "pair", id)
+
+    def start_version(self, task_id: int) -> dict:
+        """Record a new round. Only one can train at a time."""
+        with self._connect() as db:
+            self._one(db, "task", task_id)
+            try:
+                id = db.execute(
+                    "INSERT INTO version (task_id, state) VALUES (?, 'training')", (task_id,)
+                ).lastrowid
+            except sqlite3.IntegrityError as error:
+                raise ValueError("a round is already training") from error
+            self._audit(db, "round_started", task_id=task_id, version_id=id)
+            return self._version(db, id)
+
+    def _version(self, db: sqlite3.Connection, id: int) -> dict:
+        row = self._one(db, "version", id)
+        return row | {"scores": json.loads(row["scores"]) if row["scores"] else None}
+
+    def version(self, id: int) -> dict:
+        with self._connect() as db:
+            return self._version(db, id)
+
+    def versions(self, task_id: int | None = None, state: str | None = None) -> list[dict]:
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT id FROM version WHERE (? IS NULL OR task_id = ?)"
+                " AND (? IS NULL OR state = ?) ORDER BY id DESC",
+                (task_id, task_id, state, state),
+            ).fetchall()
+            return [self._version(db, row["id"]) for row in rows]
+
+    def live_version(self, task_id: int) -> dict | None:
+        return next(iter(self.versions(task_id, "live")), None)
+
+    def set_job(self, id: int, job: str) -> None:
+        with self._connect() as db:
+            db.execute("UPDATE version SET job = ? WHERE id = ?", (job, id))
+
+    def finish_version(
+        self,
+        id: int,
+        state: str,
+        reason: str,
+        scores: dict | None = None,
+        adapter_path: str | None = None,
+        sha256: str | None = None,
+    ) -> None:
+        with self._connect() as db:
+            db.execute(
+                "UPDATE version SET state = ?, reason = ?, scores = COALESCE(?, scores),"
+                " adapter_path = COALESCE(?, adapter_path), sha256 = COALESCE(?, sha256)"
+                " WHERE id = ?",
+                (state, reason, json.dumps(scores) if scores else None, adapter_path, sha256, id),
+            )
+            self._audit(db, f"version_{state}", version_id=id, reason=reason)
+
+    def make_live(self, task_id: int, version_id: int | None, reason: str) -> None:
+        """Point a task at a version. None means the original model."""
+        with self._connect() as db:
+            db.execute(
+                "UPDATE version SET state = 'retired' WHERE task_id = ? AND state = 'live'",
+                (task_id,),
+            )
+            if version_id is not None:
+                db.execute("UPDATE version SET state = 'live' WHERE id = ?", (version_id,))
+            self._audit(db, "made_live", task_id=task_id, version_id=version_id, reason=reason)
 
     def audit_log(self, limit: int = 200) -> list[dict]:
         with self._connect() as db:
