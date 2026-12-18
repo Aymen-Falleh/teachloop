@@ -5,6 +5,9 @@ import gc
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from trainer.data import Pair, encode
+from trainer.train import RoundConfig, run_round
+
 STUDENT = ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306")
 TEACHER = ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c702b33eeacc393d103063234e8bc28")
 # From a different family than the teacher, so it does not favour the teacher's style.
@@ -38,3 +41,19 @@ def free_memory() -> None:
     """Call after dropping the last reference to a model."""
     gc.collect()
     torch.cuda.empty_cache()
+
+
+def check_memory(model, tokenizer, config: RoundConfig):
+    """Train briefly on the longest examples allowed, so a lack of memory shows at once."""
+    messages = [{"role": "user", "content": " hello" * (config.max_length // 2)}]
+    used = len(encode(tokenizer, messages, "", config.max_length)["input_ids"])
+    answer = " hello" * (config.max_length - used)
+    pairs = [Pair(messages, answer, answer.replace("hello", "world"), "simulated")]
+    torch.cuda.reset_peak_memory_stats()
+    trained = run_round(model, tokenizer, pairs * config.batch_size, config, log=lambda entry: None)
+    peak = torch.cuda.max_memory_allocated() / 2**30
+    print(f"worst case uses {peak:.1f} GB of GPU memory", flush=True)
+    model = trained.unload()
+    free_memory()
+    torch.cuda.reset_peak_memory_stats()
+    return model
