@@ -6,7 +6,7 @@ Last updated: 2026-12-18
 |---|---|
 | 1. Feasibility | Started. Kaggle CLI works; laptop speed and memory not measured yet |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
-| 3. First result on Kaggle | First run started 2026-12-18 as `aymenfalleh/teachloop-first-result`. Output goes to `.local/jobs/first-result/output` |
+| 3. First result on Kaggle | Third run started 2026-12-18 as `aymenfalleh/teachloop-first-result`, after fixing a package conflict and a GPU memory problem. Output goes to `.local/jobs/first-result/output`; read it with `python -m evaluation.report` |
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
 | 6. Web app | Not started |
