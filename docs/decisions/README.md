@@ -58,3 +58,12 @@ must not be exposed to a network without adding one.
 Experiments showed that rules with five worked examples get 92% on emails, against 80%
 for rules alone. So corrections help from the next message on. A trained version leaves
 out what it has learned, and its prompt is short again.
+
+## 10. App rounds use SFT only
+
+DPO was the original plan. Measured on real app data, it made new versions 15 to 20 points
+worse, while SFT on the same data beat the prompt. The DPO code stays, tested and off by
+default (`ROUND` in `kaggle_jobs/teach_round.py`).
+
+The KL limit only runs during DPO, so it plays no part in SFT rounds. The held-out test is
+what keeps a bad version out.

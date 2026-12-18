@@ -17,7 +17,8 @@ specialized model they can export.
 2. Correct a bad answer. The correction becomes a prompt rule, which applies
    immediately, and a preference pair: original = worse, corrected = better.
 3. A larger teacher model writes similar examples. The user approves a sample.
-4. A training round runs in the background on a Kaggle GPU (SFT, then DPO, LoRA).
+4. A training round runs in the background on a Kaggle GPU (SFT with LoRA). DPO was
+   planned as a second step and is off, because it made versions worse.
 5. The new version is tested on held-out examples and checked against a KL limit.
 6. If it is better, new messages switch to it. If not, nothing changes.
 
