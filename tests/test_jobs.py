@@ -7,8 +7,10 @@ import torch
 
 from evaluation.judge import judge_answer, score_answers
 from evaluation.prompts import task_messages
+from kaggle_jobs.ablation import run_ablation
 from kaggle_jobs.laptop_model import answer_all
 from kaggle_jobs.teach_round import train
+from tasks.email_json.scoring import score as email_score
 from tests.test_serving import fake_command
 from tests.tiny import ByteTokenizer, tiny_model
 from trainer import expand
@@ -92,3 +94,29 @@ async def test_heldout_answers_come_from_the_served_model(tmp_path):
     adapter.write_bytes(b"weights")
     prompts = [task_messages(TASK, text, with_rules=False) for text in ("a", "b")]
     assert answer_all(fake_command(), adapter, prompts) == ["v1 rules=0 a", "v1 rules=0 b"]
+
+
+def test_ablation_trains_every_combination_on_the_right_pairs(tmp_path):
+    pair = {"input": "a", "chosen": '{"x": 1}', "rejected": "no", "source": "human"}
+    data = {
+        "task": TASK,
+        "train": [pair] * 2 + [pair | {"source": "teacher"}] * 4,
+        "seeds": [0],
+    }
+    config = RoundConfig(lora_rank=2, batch_size=2, sft_epochs=1, kl_limit=100)
+    heldout = [{"input": "b", "expected": {"x": 1}}]
+    results = run_ablation(
+        tiny_model(), ByteTokenizer(), data, email_score, heldout, config, tmp_path
+    )
+    assert results["counts"] == {"corrections": 2, "with_teacher": 6}
+    steps = {
+        name: [entry["phase"] for entry in version["training_log"] if "kl" not in entry]
+        for name, version in results["versions"].items()
+        if "training_log" in version
+    }
+    assert steps == {
+        "corrections_sft_seed0": ["sft"],
+        "corrections_sft_dpo_seed0": ["sft", "dpo"],
+        "with_teacher_sft_seed0": ["sft"] * 3,
+        "with_teacher_sft_dpo_seed0": ["sft"] * 3 + ["dpo"] * 3,
+    }
