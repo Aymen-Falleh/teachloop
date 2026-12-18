@@ -13,6 +13,10 @@ from kaggle_jobs.models import JUDGE, STUDENT, free_memory, load, require_gpu
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round
 
+# SFT only. On real app data DPO made the new version 15 to 20 points worse, see
+# docs/results/README.md. Set dpo_epochs to 1 to turn it on again.
+ROUND = RoundConfig(dpo_epochs=0)
+
 
 def train(model, tokenizer, data: dict, config: RoundConfig, adapter: Path, log) -> None:
     """Train on the approved pairs and save the adapter.
@@ -60,7 +64,7 @@ def main(project: Path, output: Path) -> None:
 
     model, tokenizer = load(STUDENT)
     try:
-        train(model, tokenizer, data, RoundConfig(), Path("/tmp/adapter"), training_log.append)
+        train(model, tokenizer, data, ROUND, Path("/tmp/adapter"), training_log.append)
     except (DriftLimitExceeded, ValueError) as error:
         save({"stopped": str(error)})
         return
