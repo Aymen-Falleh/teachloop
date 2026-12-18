@@ -5,8 +5,16 @@ import torch
 
 from tests.tiny import ByteTokenizer, tiny_model
 from trainer.data import Pair, collate, encode
-from trainer.losses import IGNORE_INDEX, mean_token_kl, sequence_logprobs
-from trainer.train import DriftLimitExceeded, RoundConfig, answer_logits, run_round
+from trainer.losses import IGNORE_INDEX, dpo_loss, mean_token_kl, sequence_logprobs
+from trainer.train import (
+    DriftLimitExceeded,
+    RoundConfig,
+    add_lora,
+    answer_logits,
+    dpo_backward,
+    run_round,
+    sft_backward,
+)
 
 PAIRS = [
     Pair([{"role": "user", "content": f"say {i}"}], chosen="yes", rejected="no", source="simulated")
@@ -54,6 +62,53 @@ def test_leaving_out_prompt_logits_changes_no_result():
     torch.testing.assert_close(
         mean_token_kl(logits, other, labels), mean_token_kl(full, other_full, batch["labels"])
     )
+
+
+def test_one_at_a_time_gives_the_same_gradients_as_one_batch():
+    tokenizer = ByteTokenizer()
+    torch.manual_seed(0)
+    model = add_lora(tiny_model(), FAST)
+    for name, parameter in model.named_parameters():
+        if "lora_B" in name:  # zero at the start, which would hide differences
+            torch.nn.init.normal_(parameter, std=0.02)
+    model.gradient_checkpointing_enable({"use_reentrant": False})
+    model.train()
+    prompt = [{"role": "user", "content": "hi"}]
+    chosen, rejected = (
+        [encode(tokenizer, prompt, text, 100) for text in texts]
+        for texts in (["yes", "a longer answer"], ["certainly not", "no"])
+    )
+    pad_id = tokenizer.pad_token_id
+
+    def gradients():
+        found = {n: p.grad.clone() for n, p in model.named_parameters() if p.requires_grad}
+        model.zero_grad()
+        return found
+
+    def batch_logprobs(rows):
+        batch = collate(rows, pad_id, "cpu")
+        output = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"])
+        return sequence_logprobs(output.logits, batch["labels"])
+
+    tokens = sum(label != IGNORE_INDEX for row in chosen for label in row["labels"])
+    expected = -batch_logprobs(chosen).sum() / tokens
+    expected.backward()
+    expected_gradients = gradients()
+    assert sft_backward(model, chosen, pad_id) == pytest.approx(expected.item(), abs=1e-5)
+    torch.testing.assert_close(gradients(), expected_gradients, atol=1e-5, rtol=1e-3)
+
+    references = [torch.tensor([-9.0]), torch.tensor([-20.0])]
+    expected, metrics = dpo_loss(
+        batch_logprobs(chosen),
+        batch_logprobs(rejected),
+        torch.cat(references),
+        torch.cat(references),
+    )
+    expected.backward()
+    expected_gradients = gradients()
+    group = list(zip(chosen, rejected, references, references, strict=True))
+    assert dpo_backward(model, group, pad_id, beta=0.1) == pytest.approx(metrics, abs=1e-5)
+    torch.testing.assert_close(gradients(), expected_gradients, atol=1e-5, rtol=1e-3)
 
 
 def test_round_learns_the_preference_and_only_trains_lora():
