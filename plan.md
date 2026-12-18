@@ -41,9 +41,9 @@ Training is never real time. The current version keeps answering throughout.
 
 1. Email to JSON (exact scoring)
 2. Support replies in a company style (rule checks and a judge)
-3. Job post to summary (taught with about 50 real corrections)
+3. Job post to summary (format, level, skills and red flags)
 4. Git diff to commit message (format checks and a judge)
-5. Simple explanations (taught with real corrections, hardest to score)
+5. Simple explanations (corrections written by the teacher model, hardest to score)
 
 Scripted corrections are always labelled as simulated.
 

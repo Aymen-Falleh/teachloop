@@ -103,8 +103,9 @@ def run_experiment(
 ) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     pairs, read = collect_corrections(model, tokenizer, task, score, examples, max(counts))
-    if len(pairs) < max(counts):
-        raise ValueError(f"only {len(pairs)} corrections found, {max(counts)} needed")
+    counts = [count for count in counts if count <= len(pairs)]
+    if not counts:
+        raise ValueError(f"only {len(pairs)} corrections found")
     (output / "pairs.jsonl").write_text(
         "".join(json.dumps(asdict(pair), ensure_ascii=False) + "\n" for pair in pairs),
         encoding="utf-8",

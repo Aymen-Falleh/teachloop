@@ -7,26 +7,25 @@ Last updated: 2026-12-18
 | 1. Feasibility | Done: see `docs/results/laptop.md` |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
 | 3. First result on Kaggle | Done: three runs in `docs/results/`. Training beats rules in the prompt, but only matches or slightly beats rules with five examples |
-| 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
-| 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
+| 4. Teaching loop | Done, used with the real model and teacher |
+| 5. Rounds, switch and rollback | Done with real Kaggle jobs. One round was rejected, a later one went live |
 | 6. Web app | All three pages work in a browser with stand-ins for the model and Kaggle. Not tried with the real ones yet |
-| 7. Resume package | Started: all five tasks, README and threat model ready. Results, demo video and resume bullets left |
+| 7. Resume package | Started: all five tasks, README and threat model ready. Last two results, demo video and resume bullets left |
 
 The checkpoint before the web app is passed: training on 50 or more simulated
 corrections beats rules in the prompt. DPO did not improve on SFT for that task.
 
 ## Next
 
-1. Demo video and resume bullets.
-2. The owner teaches the job post task in the app.
-3. Optional: try gentler DPO settings, or DPO on corrections of an already trained model.
+1. Results for job posts and explanations (`.local/jobs/job-posts-seed0` and
+   `.local/jobs/explanations-seed0`).
+2. Demo video and resume bullets.
+3. Optional: gentler DPO settings, or DPO on corrections of an already trained model.
 
 ## Needed from the owner
 
-- About 50 corrections on the job-post task, once the web app works
-- Corrections on the explanations task. Templates cannot imitate good explanations,
-  so it has no simulated users
-- Approval of a sample of the teacher's examples for that task
+Nothing. On 2026-12-18 the owner decided that the job post and explanation tasks are
+evaluated with simulated corrections instead of their own.
 
 ## Known problems
 
