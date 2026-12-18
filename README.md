@@ -60,10 +60,12 @@ You need Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/), a
 GGUF model, and a Kaggle account for training.
 
 ```bash
-uv sync
+uv sync --no-default-groups   # the app only, without PyTorch
+cp .env.example .env           # then set the paths and your Kaggle username
+uv run --no-sync --env-file .env uvicorn --factory backend.main:app
+
+uv sync                        # everything, to run the tests
 uv run pytest
-cp .env.example .env   # then set the paths and your Kaggle username
-uv run --env-file .env uvicorn --factory backend.main:app
 ```
 
 The app has no login. Keep it on your own computer, as explained in the

@@ -2,7 +2,8 @@
 
 import json
 
-from evaluation.generate import generate, task_messages
+from evaluation.generate import generate
+from evaluation.prompts import task_messages
 
 INPUTS_PROMPT = """Here is a task, one input for it, a wrong answer and the corrected answer.
 

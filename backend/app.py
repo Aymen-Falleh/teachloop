@@ -14,7 +14,7 @@ from backend.llama import stream_tokens
 from backend.rounds import BASE, Rounds, as_version
 from backend.serving import LaunchError, Router
 from backend.store import NotFound, Store
-from evaluation.generate import task_messages
+from evaluation.prompts import task_messages
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]

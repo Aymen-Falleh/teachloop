@@ -6,8 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from evaluation.generate import generate, task_messages
+from evaluation.generate import generate
 from evaluation.judge import needs_judge, score_answers
+from evaluation.prompts import task_messages
 from kaggle_jobs.models import JUDGE, STUDENT, free_memory, load, require_gpu
 from trainer.data import Pair
 from trainer.train import DriftLimitExceeded, RoundConfig, run_round

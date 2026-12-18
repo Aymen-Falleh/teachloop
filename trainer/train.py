@@ -11,7 +11,7 @@ import torch
 from peft import LoraConfig, get_peft_model
 
 from trainer.data import Pair, collate, encode
-from trainer.losses import dpo_loss, mean_token_kl, sequence_logprobs
+from trainer.losses import IGNORE_INDEX, dpo_loss, mean_token_kl, sequence_logprobs
 
 
 class DriftLimitExceeded(RuntimeError):
@@ -54,8 +54,19 @@ def batches(items: list, size: int, rng: random.Random) -> Iterator[list]:
         yield order[start : start + size]
 
 
-def forward_logits(model, batch: dict) -> torch.Tensor:
-    return model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).logits
+def answer_logits(model, batch: dict) -> tuple[torch.Tensor, torch.Tensor]:
+    """Logits and labels from just before the first answer token to the end.
+
+    Each position has one number per vocabulary word, so keeping the prompt's
+    logits as well would waste several gigabytes of GPU memory.
+    """
+    labels = batch["labels"]
+    first_answer = (labels != IGNORE_INDEX).any(0).int().argmax().item()
+    keep = labels.shape[1] - first_answer + 1
+    logits = model(
+        input_ids=batch["input_ids"], attention_mask=batch["attention_mask"], logits_to_keep=keep
+    ).logits
+    return logits, labels[:, -keep:]
 
 
 def optimizer_step(model, optimizer, loss: torch.Tensor, max_grad_norm: float) -> None:
@@ -80,8 +91,8 @@ def run_sft(model, examples: list[dict], pad_id: int, config: RoundConfig, log: 
     for _ in range(config.sft_epochs):
         for group in batches(examples, config.batch_size, rng):
             batch = collate(group, pad_id, model.device)
-            answer_tokens = (batch["labels"][:, 1:] != -100).sum()
-            logprobs = sequence_logprobs(forward_logits(model, batch), batch["labels"])
+            answer_tokens = (batch["labels"][:, 1:] != IGNORE_INDEX).sum()
+            logprobs = sequence_logprobs(*answer_logits(model, batch))
             loss = -logprobs.sum() / answer_tokens
             optimizer_step(model, optimizer, loss, config.max_grad_norm)
             step += 1
@@ -99,7 +110,7 @@ def run_dpo(
         # One forward pass: the first half is chosen, the second half is rejected.
         rows = [chosen for chosen, _ in group] + [rejected for _, rejected in group]
         batch = collate(rows, pad_id, model.device)
-        logprobs = sequence_logprobs(forward_logits(model, batch), batch["labels"])
+        logprobs = sequence_logprobs(*answer_logits(model, batch))
         return logprobs[: len(group)], logprobs[len(group) :]
 
     # The reference never changes, so compute it once instead of keeping a second model.
@@ -110,16 +121,14 @@ def run_dpo(
             chosen, rejected = pair_logprobs(group)
             items += list(zip(group, chosen, rejected, strict=True))
         probes = [collate([c], pad_id, model.device) for c, _ in pairs[: config.kl_probe_size]]
-        probe_references = [forward_logits(model, probe).half().cpu() for probe in probes]
+        probe_references = [answer_logits(model, probe)[0].half().cpu() for probe in probes]
 
     def drift() -> float:
         with torch.no_grad():
-            values = [
-                mean_token_kl(
-                    forward_logits(model, probe), reference.to(model.device), probe["labels"]
-                )
-                for probe, reference in zip(probes, probe_references, strict=True)
-            ]
+            values = []
+            for probe, reference in zip(probes, probe_references, strict=True):
+                logits, labels = answer_logits(model, probe)
+                values.append(mean_token_kl(logits, reference.to(model.device), labels))
         return torch.stack(values).mean().item()
 
     def check_drift(step: int) -> None:
