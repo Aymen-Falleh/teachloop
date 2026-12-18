@@ -3,11 +3,13 @@
 import json
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Literal
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from backend.llama import stream_tokens
@@ -18,6 +20,9 @@ from evaluation.prompts import task_messages
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+
+# Created by `npm run build` in frontend/.
+WEB_APP = Path(__file__).parent.parent / "frontend" / "dist"
 
 
 class Body(BaseModel):
@@ -36,6 +41,10 @@ class ChatInput(Body):
 class Correction(Body):
     answer: Text
     rule: ShortText | None = None
+
+
+class Rule(Body):
+    text: ShortText
 
 
 class Review(Body):
@@ -89,6 +98,15 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
     @app.get("/api/tasks/{task_id}")
     def get_task(task_id: int) -> dict:
         return store.task(task_id)
+
+    @app.post("/api/tasks/{task_id}/rules/remove")
+    def remove_rule(task_id: int, body: Rule) -> dict:
+        store.remove_rule(task_id, body.text)
+        return store.task(task_id)
+
+    @app.get("/api/tasks/{task_id}/readiness")
+    def readiness(task_id: int) -> dict:
+        return rounds.readiness(task_id)
 
     @app.get("/api/tasks/{task_id}/messages")
     def list_messages(task_id: int) -> list[dict]:
@@ -178,4 +196,6 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
     def audit() -> list[dict]:
         return store.audit_log()
 
+    if WEB_APP.is_dir():
+        app.mount("/", StaticFiles(directory=WEB_APP, html=True))
     return app

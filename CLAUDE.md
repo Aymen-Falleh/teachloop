@@ -34,6 +34,8 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 - Run the app: copy `.env.example` to `.env`, then
   `uv run --no-sync --env-file .env uvicorn --factory backend.main:app`. The app must
   not import PyTorch: `uv sync --no-default-groups` is enough to run it
+- Web app, in `frontend/`: `npm ci`, `npm test`, `npm run build`, or `npm run dev` with the
+  backend running
 - Build a Kaggle job by hand: `uv run python -m kaggle_jobs.bundle first_result <user> <folder>`
 
 ## Layout
@@ -42,7 +44,8 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 - `evaluation/` generation, scoring, judge, the first experiment
 - `tasks/` demo tasks with held-out examples
 - `kaggle_jobs/` scripts that run on Kaggle, and the bundler
-- `backend/` API, storage, rounds, version switching
+- `backend/` API, storage, rounds, version switching. Also serves `frontend/dist`
+- `frontend/` the web app: Teach, Review and Versions pages. `PRODUCT.md` has its principles
 - `docs/decisions/` why things are the way they are
 
 Job code lives in `kaggle_jobs/`, not `kaggle/`, because a folder with that name

@@ -11,7 +11,7 @@ import httpx
 
 from backend.llama import stream_tokens
 from backend.serving import LaunchError, Router, Version, file_sha256
-from backend.store import Store
+from backend.store import MIN_REVIEWED, Store
 from evaluation.prompts import task_messages
 from evaluation.score import gate
 
@@ -68,6 +68,23 @@ class Rounds:
         self._folder = folder
         self._poll_seconds = poll_seconds
         self._tasks: set[asyncio.Task] = set()
+
+    def readiness(self, task_id: int) -> dict:
+        """How close a task is to its next round, for the web app."""
+        self._store.task(task_id)
+        pairs = self._store.pairs(task_id)
+        train, heldout = split_pairs([p for p in pairs if p["status"] == "approved"])
+        teacher = [p["status"] for p in pairs if p["source"] == "teacher"]
+        return {
+            "corrections": sum(p["source"] == "human" for p in pairs),
+            "train": len(train),
+            "min_train": MIN_TRAIN,
+            "heldout": len(heldout),
+            "min_heldout": MIN_HELDOUT,
+            "pending": teacher.count("pending"),
+            "reviewed": len(teacher) - teacher.count("pending"),
+            "min_reviewed": MIN_REVIEWED,
+        }
 
     def start(self, task_id: int) -> dict:
         task = self._store.task(task_id)

@@ -9,7 +9,7 @@ Last updated: 2026-12-18
 | 3. First result on Kaggle | Passed on 2026-12-18: see `docs/results/email_json.md`. Two follow-up runs started: email with seed 1, support replies with seed 0 |
 | 4. Teaching loop | Backend done: chat, corrections, rules, teacher examples, review |
 | 5. Rounds, switch and rollback | Backend done and tested with stand-ins for Kaggle and llama.cpp. Kaggle jobs written but never run on a GPU |
-| 6. Web app | Not started |
+| 6. Web app | All three pages work in a browser with stand-ins for the model and Kaggle. Not tried with the real ones yet |
 | 7. Resume package | Started: all five tasks, README and threat model ready. Results, demo video and resume bullets left |
 
 The checkpoint before the web app is passed: training on 50 or more simulated
