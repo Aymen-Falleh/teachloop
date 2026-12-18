@@ -87,5 +87,9 @@ def simulate(count: int, seed: int = 0) -> list[dict]:
             "date": day.isoformat() if day else None,
             "urgent": urgent,
         }
-        examples[email] = {"input": email, "answer": json.dumps(answer, ensure_ascii=False)}
+        examples[email] = {
+            "input": email,
+            "answer": json.dumps(answer, ensure_ascii=False),
+            "expected": answer,
+        }
     return list(examples.values())
