@@ -65,10 +65,11 @@ behind the main choices are in [docs/decisions](docs/decisions/README.md).
 | Email to JSON | simulated | exact |
 | Support replies | simulated | style rules |
 | Git diff to commit message | simulated | format and change type |
-| Job post to summary | human | format, level, skills, red flags |
-| Simple explanations | human | style rules only |
+| Job post to summary | simulated | format, level, skills, red flags |
+| Simple explanations | simulated, written by a 7B model | style rules only |
 
-Simulated corrections come from templates and are always labelled. Style rules do
+Simulated corrections are always labelled. They come from templates, except for
+explanations, where a larger model writes them. Style rules do
 not measure whether an answer is helpful or true.
 
 ## Run it
