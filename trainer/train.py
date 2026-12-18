@@ -3,6 +3,7 @@
 Only the LoRA adapter is trained. The base model stays frozen.
 """
 
+import math
 import random
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -69,10 +70,10 @@ def answer_logits(model, batch: dict) -> tuple[torch.Tensor, torch.Tensor]:
     return logits, labels[:, -keep:]
 
 
-def optimizer_step(model, optimizer, loss: torch.Tensor, max_grad_norm: float) -> None:
-    if not torch.isfinite(loss):
-        raise RuntimeError(f"loss is {loss.item()}, stopping the round")
-    loss.backward()
+def optimizer_step(model, optimizer, loss: float, max_grad_norm: float) -> None:
+    """Apply the gradients that the backward functions below have added up."""
+    if not math.isfinite(loss):
+        raise RuntimeError(f"loss is {loss}, stopping the round")
     torch.nn.utils.clip_grad_norm_(
         [p for p in model.parameters() if p.requires_grad], max_grad_norm
     )
@@ -84,42 +85,69 @@ def new_optimizer(model, lr: float) -> torch.optim.Optimizer:
     return torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
 
 
+def answer_logprob(model, example: dict, pad_id: int) -> torch.Tensor:
+    batch = collate([example], pad_id, model.device)
+    return sequence_logprobs(*answer_logits(model, batch))
+
+
+# The two functions below work through a group one example or pair at a time and add
+# up the gradients. The result is the same as one large batch, but the GPU only has
+# to hold one example or pair in memory.
+
+
+def sft_backward(model, group: list[dict], pad_id: int) -> float:
+    """Average loss per answer token."""
+    answer_tokens = sum(label != IGNORE_INDEX for e in group for label in e["labels"])
+    total = 0.0
+    for example in group:
+        loss = -answer_logprob(model, example, pad_id).sum() / answer_tokens
+        loss.backward()
+        total += loss.item()
+    return total
+
+
+def dpo_backward(model, group: list[tuple], pad_id: int, beta: float) -> dict[str, float]:
+    """Average loss per pair. Each item is (chosen, rejected, two reference scores)."""
+    totals: dict[str, float] = {}
+    for chosen, rejected, reference_chosen, reference_rejected in group:
+        # One row each way, padded together, so the pair shares a forward pass.
+        batch = collate([chosen, rejected], pad_id, model.device)
+        logprobs = sequence_logprobs(*answer_logits(model, batch))
+        loss, metrics = dpo_loss(
+            logprobs[:1], logprobs[1:], reference_chosen, reference_rejected, beta
+        )
+        (loss / len(group)).backward()
+        for name, value in metrics.items():
+            totals[name] = totals.get(name, 0.0) + value / len(group)
+    return totals
+
+
 def run_sft(model, examples: list[dict], pad_id: int, config: RoundConfig, log: Callable) -> None:
     """Teach the task by imitating the chosen answers."""
     optimizer, rng, step = new_optimizer(model, config.sft_lr), random.Random(config.seed), 0
-    model.train()
     for _ in range(config.sft_epochs):
         for group in batches(examples, config.batch_size, rng):
-            batch = collate(group, pad_id, model.device)
-            answer_tokens = (batch["labels"][:, 1:] != IGNORE_INDEX).sum()
-            logprobs = sequence_logprobs(*answer_logits(model, batch))
-            loss = -logprobs.sum() / answer_tokens
+            loss = sft_backward(model, group, pad_id)
             optimizer_step(model, optimizer, loss, config.max_grad_norm)
             step += 1
-            log({"phase": "sft", "step": step, "sft_loss": loss.item()})
+            log({"phase": "sft", "step": step, "sft_loss": loss})
 
 
 def run_dpo(
     model, pairs: list[tuple[dict, dict]], pad_id: int, config: RoundConfig, log: Callable
 ) -> None:
     """Teach the preference. The reference is the model as SFT left it."""
-    # Evaluation mode keeps the reference and the policy comparable.
-    model.eval()
-
-    def pair_logprobs(group: list[tuple[dict, dict]]) -> tuple[torch.Tensor, torch.Tensor]:
-        # One forward pass: the first half is chosen, the second half is rejected.
-        rows = [chosen for chosen, _ in group] + [rejected for _, rejected in group]
-        batch = collate(rows, pad_id, model.device)
-        logprobs = sequence_logprobs(*answer_logits(model, batch))
-        return logprobs[: len(group)], logprobs[len(group) :]
-
     # The reference never changes, so compute it once instead of keeping a second model.
-    items = []
     with torch.no_grad():
-        for start in range(0, len(pairs), config.batch_size):
-            group = pairs[start : start + config.batch_size]
-            chosen, rejected = pair_logprobs(group)
-            items += list(zip(group, chosen, rejected, strict=True))
+        items = [
+            (
+                chosen,
+                rejected,
+                answer_logprob(model, chosen, pad_id),
+                answer_logprob(model, rejected, pad_id),
+            )
+            for chosen, rejected in pairs
+        ]
         probes = [collate([c], pad_id, model.device) for c, _ in pairs[: config.kl_probe_size]]
         probe_references = [answer_logits(model, probe)[0].half().cpu() for probe in probes]
 
@@ -140,15 +168,8 @@ def run_dpo(
     optimizer, rng, step = new_optimizer(model, config.dpo_lr), random.Random(config.seed), 0
     for _ in range(config.dpo_epochs):
         for group in batches(items, config.batch_size, rng):
-            chosen, rejected = pair_logprobs([pair for pair, _, _ in group])
-            loss, metrics = dpo_loss(
-                chosen,
-                rejected,
-                torch.stack([reference for _, reference, _ in group]),
-                torch.stack([reference for _, _, reference in group]),
-                config.beta,
-            )
-            optimizer_step(model, optimizer, loss, config.max_grad_norm)
+            metrics = dpo_backward(model, group, pad_id, config.beta)
+            optimizer_step(model, optimizer, metrics["dpo_loss"], config.max_grad_norm)
             step += 1
             log({"phase": "dpo", "step": step, **metrics})
             if step % config.kl_every == 0:
@@ -171,7 +192,13 @@ def run_round(model, tokenizer, pairs: list[Pair], config: RoundConfig, log: Cal
         for pair in pairs
     ]
     model = add_lora(model, config)
+    # Recompute inner values during the backward pass instead of storing them all. This
+    # only happens in training mode, which changes nothing else: there is no dropout.
+    model.gradient_checkpointing_enable({"use_reentrant": False})
+    model.train()
     run_sft(model, [chosen for chosen, _ in encoded], pad_id, config, log)
     if config.dpo_epochs:
         run_dpo(model, encoded, pad_id, config, log)
+    model.gradient_checkpointing_disable()
+    model.eval()
     return model
