@@ -1,0 +1,100 @@
+import importlib
+import json
+from pathlib import Path
+
+import pytest
+
+from tasks.commit_messages import scoring as commits
+from tasks.commit_messages.simulate import simulate
+from tasks.explanations import scoring as explanations
+from tasks.job_posts import scoring as jobs
+
+TASKS = Path(__file__).parent.parent / "tasks"
+
+
+def heldout(task):
+    return [json.loads(line) for line in (TASKS / task / "heldout.jsonl").read_text().splitlines()]
+
+
+def failed(result):
+    return [name for name, value in result.items() if value == 0 and name != "correct"]
+
+
+@pytest.mark.parametrize("folder", sorted(p.parent for p in TASKS.glob("*/task.json")))
+def test_every_task_is_complete(folder):
+    task = json.loads((folder / "task.json").read_text())
+    assert task["name"] == folder.name
+    assert task["title"] and task["instruction"] and task["rules"]
+    examples = heldout(folder.name)
+    assert len(examples) >= 16
+    assert len({e["input"] for e in examples}) == len(examples)
+    scorer = importlib.import_module(f"tasks.{folder.name}.scoring").score
+    for example in examples:
+        assert scorer("", example["expected"])["main"] == 0
+
+
+def test_simulated_commit_messages_follow_the_rules():
+    examples = simulate(400)
+    assert not {e["input"] for e in examples} & {e["input"] for e in heldout("commit_messages")}
+    for example in examples:
+        result = commits.score(example["answer"], example["expected"])
+        assert result["correct"] == 1, (example, result)
+
+
+@pytest.mark.parametrize(
+    ("answer", "problems"),
+    [
+        ("fix: stop timer on exit", []),
+        ("feat: stop timer on exit", ["type"]),
+        ("fix: stopped timer on exit", ["imperative"]),
+        ("fix: fixes timer", ["imperative"]),
+        ("fix: stop timer.", ["no_full_stop"]),
+        ("fix: stop the timer " + "x" * 60, ["length"]),
+        ("fix: stop it", ["on_topic"]),
+        ("Stop timer", ["format", "type", "imperative"]),
+        ("fix: stop timer\n\nMore text", ["format", "type", "imperative"]),
+    ],
+)
+def test_commit_checks(answer, problems):
+    assert failed(commits.score(answer, {"type": "fix", "topic": ["timer"]})) == problems
+
+
+POST = {"role": "data analyst", "level": "junior", "skills": ["SQL", "Python"], "red_flag": False}
+SUMMARY = "Role: Data Analyst\nLevel: junior\nSkills: SQL, Python\nRed flags: none"
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "problems"),
+    [
+        ("", "", []),
+        ("Data Analyst", "Developer", ["role"]),
+        ("junior", "Junior level", ["level"]),
+        ("Python", "Python, Excel", ["skills"]),
+        ("none", "unpaid trial", ["red_flags"]),
+        ("Role:", "Here it is:\nRole:", ["format"]),
+    ],
+)
+def test_job_post_checks(old, new, problems):
+    assert failed(jobs.score(SUMMARY.replace(old, new, 1), POST)) == problems
+
+
+EXPLANATION = (
+    "A cache keeps a copy of things you use often. Think of a fruit bowl on the table, which "
+    "saves a trip to the shop. In short, a cache keeps useful things close."
+)
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "problems"),
+    [
+        ("", "", []),
+        ("Think of", "Picture", ["comparison"]),
+        ("In short,", "So", ["ending"]),
+        ("A cache keeps", "**A cache** keeps", ["plain"]),
+        ("A cache", "- A cache", ["plain"]),
+        ("often.", "often. " + "word " * 80 + ".", ["length"]),
+    ],
+)
+def test_explanation_checks(old, new, problems):
+    answer = EXPLANATION.replace(old, new, 1)
+    assert failed(explanations.score(answer, {"topic": ["copy"]})) == problems

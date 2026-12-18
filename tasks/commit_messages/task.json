@@ -1,0 +1,12 @@
+{
+  "name": "commit_messages",
+  "title": "Git diff to commit message",
+  "instruction": "Write the commit message for this git diff.",
+  "rules": [
+    "Reply with one line only: no body, no quotes and no code fence.",
+    "Use the form 'type: summary', where type is one of feat, fix, docs, test, refactor.",
+    "Start the summary with a lowercase verb in the imperative, such as add, not added or adds.",
+    "Use at most 60 characters.",
+    "Do not end with a full stop."
+  ]
+}

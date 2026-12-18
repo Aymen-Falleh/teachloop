@@ -1,0 +1,11 @@
+{
+  "name": "explanations",
+  "title": "Simple explanations",
+  "instruction": "Explain this to someone who is new to it.",
+  "rules": [
+    "Use at most 80 words.",
+    "Compare it to something from everyday life, starting a sentence with 'Think of'.",
+    "Write plain sentences: no lists, headings or bold text.",
+    "End with one sentence that starts with 'In short,'."
+  ]
+}
