@@ -3,7 +3,6 @@ export type Task = {
   title: string;
   instruction: string;
   rules: string[];
-  learned_rules: string[];
   examples_shown: number;
 };
 

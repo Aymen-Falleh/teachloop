@@ -146,9 +146,8 @@ function Context({
   readiness?: Readiness;
   onTaskChange: () => void;
 }) {
-  const active = task.rules.filter((rule) => !task.learned_rules.includes(rule));
   const sees = [
-    active.length > 0 && many(active.length, "rule"),
+    task.rules.length > 0 && many(task.rules.length, "rule"),
     task.examples_shown > 0 &&
       `your ${task.examples_shown === 1 ? "latest correction" : `${task.examples_shown} latest corrections`}`,
   ].filter(Boolean);
@@ -189,7 +188,6 @@ function Context({
                   key={rule}
                   task={task.id}
                   rule={rule}
-                  learned={task.learned_rules.includes(rule)}
                   onRemoved={onTaskChange}
                 />
               ))}
@@ -201,29 +199,24 @@ function Context({
   );
 }
 
-function RuleItem(props: { task: number; rule: string; learned: boolean; onRemoved: () => void }) {
+function RuleItem(props: { task: number; rule: string; onRemoved: () => void }) {
   const removing = useAction();
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-6 py-1.5">
       <p className="min-w-0 flex-1 basis-60">{props.rule}</p>
-      {props.learned ? (
-        // Removing it would change nothing: it is part of the model now.
-        <p className="text-soft">Learned by the version in use</p>
-      ) : (
-        <Button
-          look="quiet"
-          busy={removing.busy}
-          aria-label={`Remove rule: ${props.rule}`}
-          onClick={() =>
-            removing.run(async () => {
-              await api.removeRule(props.task, props.rule);
-              props.onRemoved();
-            })
-          }
-        >
-          Remove
-        </Button>
-      )}
+      <Button
+        look="quiet"
+        busy={removing.busy}
+        aria-label={`Remove rule: ${props.rule}`}
+        onClick={() =>
+          removing.run(async () => {
+            await api.removeRule(props.task, props.rule);
+            props.onRemoved();
+          })
+        }
+      >
+        Remove
+      </Button>
       <Problem>{removing.error}</Problem>
     </li>
   );

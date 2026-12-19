@@ -5,7 +5,7 @@ import { since } from "./Versions";
 
 const TASK = {
   id: 1, title: "Emails", instruction: "Extract the details.", rules: ["Be brief."],
-  learned_rules: [] as string[], examples_shown: 2,
+  examples_shown: 2,
 };
 const READY = {
   corrections: 20, train: 16, min_train: 16, heldout: 4, min_heldout: 4,
@@ -147,12 +147,11 @@ test("a rule can be removed", async () => {
   await waitFor(() => expect(screen.queryByText("Be brief.")).toBeNull());
 });
 
-test("a learned rule cannot be removed, and shown corrections are mentioned", async () => {
-  routes["GET /tasks"] = [{ ...TASK, learned_rules: ["Be brief."] }];
+test("what the model sees is summed up in one line", async () => {
   open("#/tasks/1/teach");
-  expect(await screen.findByText("Learned by the version in use")).toBeTruthy();
-  expect(screen.getByText("The model sees your 2 latest corrections.")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: /Remove rule/ })).toBeNull();
+  expect(
+    await screen.findByText("The model sees 1 rule and your 2 latest corrections."),
+  ).toBeTruthy();
 });
 
 test("the rest can be approved only after the sample was checked", async () => {

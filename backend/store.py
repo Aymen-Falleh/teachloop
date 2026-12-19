@@ -30,9 +30,6 @@ CREATE TABLE IF NOT EXISTS version (
     sha256 TEXT,
     scores TEXT,
     reason TEXT,
-    -- The newest rule and pair this version was trained with.
-    rules_upto INTEGER NOT NULL DEFAULT 0,
-    pairs_upto INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_live_version ON version (task_id) WHERE state = 'live';
@@ -137,11 +134,6 @@ class Store:
             task = self._one(db, "task", id)
             rules = db.execute("SELECT text FROM rule WHERE task_id = ? ORDER BY id", (id,))
             return task | {"rules": [row["text"] for row in rules]}
-
-    def rules(self, task_id: int) -> list[dict]:
-        with self._connect() as db:
-            rows = db.execute("SELECT id, text FROM rule WHERE task_id = ? ORDER BY id", (task_id,))
-            return [dict(row) for row in rows]
 
     def tasks(self) -> list[dict]:
         with self._connect() as db:
@@ -302,11 +294,7 @@ class Store:
             self._one(db, "task", task_id)
             try:
                 id = db.execute(
-                    "INSERT INTO version (task_id, state, rules_upto, pairs_upto)"
-                    " VALUES (:task, 'training',"
-                    " (SELECT COALESCE(MAX(id), 0) FROM rule WHERE task_id = :task),"
-                    " (SELECT COALESCE(MAX(id), 0) FROM pair WHERE task_id = :task))",
-                    {"task": task_id},
+                    "INSERT INTO version (task_id, state) VALUES (?, 'training')", (task_id,)
                 ).lastrowid
             except sqlite3.IntegrityError as error:
                 raise ValueError("a round is already training") from error
