@@ -38,8 +38,9 @@ export function Showcase() {
             </span>
           </h1>
           <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-on-desk-soft sm:text-xl">
-            You fix a small language model’s answers, like an editor. It uses each fix from the next
-            message on, and later trains on them.
+            Small language models run on your own laptop, but often get your task wrong. Here you fix
+            their answers, like an editor. The model uses each fix from the next message on, and later
+            trains on them.
           </p>
         </section>
 
