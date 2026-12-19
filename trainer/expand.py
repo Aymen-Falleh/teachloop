@@ -1,6 +1,7 @@
 """Turn a few corrections into many similar examples with a larger teacher model."""
 
 import json
+import re
 
 from evaluation.generate import generate
 from evaluation.prompts import task_messages
@@ -21,6 +22,9 @@ Corrected answer:
 Write {count} new inputs of the same kind that would test whether someone learned from this \
 correction. Vary the names, details, length and tone. Do not copy the input above and do not \
 answer the inputs. Reply with a JSON array of {count} strings and nothing else."""
+
+# Sometimes the teacher copies the layout of the prompt, so its "input" holds an answer too.
+COPIED_LAYOUT = re.compile(r"^(wrong|corrected) answer:", re.IGNORECASE | re.MULTILINE)
 
 
 def parse_strings(text: str) -> list[str]:
@@ -58,7 +62,7 @@ def write_examples(
     inputs, conversations = [], []
     for pair, reply in zip(corrections, replies, strict=True):
         for text in parse_strings(reply)[:per_correction]:
-            if text in seen:
+            if text in seen or COPIED_LAYOUT.search(text):
                 continue
             seen.add(text)
             system, user = task_messages(task, text, with_rules=True)
