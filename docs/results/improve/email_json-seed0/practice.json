@@ -1,0 +1,1609 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9349999999999999,
+    "low": 0.9,
+    "high": 0.9650000000000001
+   },
+   "correct": {
+    "mean": 0.7,
+    "low": 0.55,
+    "high": 0.825
+   },
+   "valid_json": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "field_accuracy": {
+    "mean": 0.9349999999999999,
+    "low": 0.9,
+    "high": 0.9650000000000001
+   },
+   "exact_match": {
+    "mean": 0.7,
+    "low": 0.55,
+    "high": 0.825
+   }
+  },
+  "mean_answer_characters": 101.1,
+  "answers": [
+   "{\"name\": \"Sofia Lindqvist\", \"order_id\": \"KT-4821\", \"request\": \"refund\", \"date\": \"2026-03-14\", \"urgent\": true}",
+   "{\"name\": \"Darnell\", \"order_id\": \"RM-1190\", \"request\": \"delivery\", \"date\": \"2026-04-22\", \"urgent\": false}",
+   "{\"name\": \"Ines Duarte\", \"order_id\": \"pq-7745\", \"request\": \"cancel\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Tomasz\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Hannah Okafor\", \"order_id\": \"LD-3308\", \"request\": \"change\", \"date\": \"2026-05-02\", \"urgent\": false}",
+   "{\"name\": \"Customer\", \"order_id\": \"ZX-9014\", \"request\": \"refund\", \"date\": \"2026-01-19\", \"urgent\": false}",
+   "{\"name\": \"Marcel Aubert\", \"order_id\": \"BN-2267\", \"request\": \"delivery\", \"date\": \"2026-06-18\", \"urgent\": false}",
+   "{\"name\": \"Yuki\", \"order_id\": \"GH-5512\", \"request\": \"change\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Callum Reid\", \"order_id\": null, \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Priya Nair\", \"order_id\": \"VT-6083\", \"request\": \"change\", \"date\": \"2026-02-27\", \"urgent\": false}",
+   "{\"name\": \"Gus Petrakis\", \"order_id\": \"CE-7731\", \"request\": \"refund\", \"date\": \"2026-08-30\", \"urgent\": false}",
+   "{\"name\": \"Leila\", \"order_id\": \"WQ-4410\", \"request\": \"delivery\", \"date\": \"2026-07-21\", \"urgent\": true}",
+   "{\"name\": \"Oskar Blom\", \"order_id\": \"JN-8126\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Ruth\", \"order_id\": \"DS-3954\", \"request\": \"question\", \"date\": \"2025-11-05\", \"urgent\": false}",
+   "{\"name\": \"Bao Tran\", \"order_id\": \"MH-2075\", \"request\": \"change\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Elif Kaya\", \"order_id\": \"FX-6690\", \"request\": \"refund\", \"date\": \"2026-10-13\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"UO-1843\", \"request\": \"delivery\", \"date\": \"2026-09-17\", \"urgent\": false}",
+   "{\"name\": \"Nadia Haddad\", \"order_id\": \"AS-5529\", \"request\": \"cancel\", \"date\": \"2026-08-24\", \"urgent\": true}",
+   "{\"name\": \"Birna\", \"order_id\": null, \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Joel Stern\", \"order_id\": \"KB-9362\", \"request\": \"change\", \"date\": \"2025-12-15\", \"urgent\": false}",
+   "{\"name\": \"Amara\", \"order_id\": \"TY-2718\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Henrik Dahl\", \"order_id\": \"PL-8045\", \"request\": \"delivery\", \"date\": \"2026-01-29\", \"urgent\": false}",
+   "{\"name\": \"Deshawn\", \"order_id\": \"CV-3176\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Margaret Finch\", \"order_id\": null, \"request\": \"question\", \"date\": \"2025-04-16\", \"urgent\": false}",
+   "{\"name\": \"Paulo\", \"order_id\": \"NR-7201\", \"request\": \"delivery\", \"date\": \"2026-05-23\", \"urgent\": false}",
+   "{\"name\": \"Katya Morozova\", \"order_id\": \"EG-4497\", \"request\": \"refund\", \"date\": \"2026-02-19\", \"urgent\": true}",
+   "{\"name\": \"Simon Achebe\", \"order_id\": \"IW-6358\", \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Fatima Zahra\", \"order_id\": \"OB-1582\", \"request\": \"cancel\", \"date\": \"2026-03-31\", \"urgent\": false}",
+   "{\"name\": \"Customer\", \"order_id\": null, \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Wen Li\", \"order_id\": \"HY-9640\", \"request\": \"change\", \"date\": \"2026-06-25\", \"urgent\": false}",
+   "{\"name\": \"Isak\", \"order_id\": \"SR-5067\", \"request\": \"refund\", \"date\": \"2026-09-28\", \"urgent\": false}",
+   "{\"name\": \"Colette Marchand\", \"order_id\": \"DA-8813\", \"request\": \"delivery\", \"date\": \"2023-04-14\", \"urgent\": true}",
+   "{\"name\": \"Andrei Popescu\", \"order_id\": \"LF-2394\", \"request\": \"cancel\", \"date\": \"2026-07-13\", \"urgent\": false}",
+   "{\"name\": \"Greta\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Luca Ferri\", \"order_id\": \"QM-7158\", \"request\": \"change\", \"date\": \"2026-11-02\", \"urgent\": true}",
+   "{\"name\": \"Zainab\", \"order_id\": \"BT-6021\", \"request\": \"refund\", \"date\": \"2026-04-30\", \"urgent\": false}",
+   "{\"name\": \"Viktor Hale\", \"order_id\": \"GL-3745\", \"request\": \"delivery\", \"date\": \"2026-08-15\", \"urgent\": false}",
+   "{\"name\": \"Noor\", \"order_id\": \"XE-9083\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Edmund Vale\", \"order_id\": \"RC-4236\", \"request\": \"question\", \"date\": \"2025-12-17\", \"urgent\": false}",
+   "{\"name\": \"Femi Adeyemi\", \"order_id\": \"ND-1407\", \"request\": \"change\", \"date\": null, \"urgent\": false}"
+  ],
+  "scores": [
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.6,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.99,
+    "low": 0.975,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.95,
+    "low": 0.875,
+    "high": 1.0
+   },
+   "valid_json": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "field_accuracy": {
+    "mean": 0.99,
+    "low": 0.975,
+    "high": 1.0
+   },
+   "exact_match": {
+    "mean": 0.95,
+    "low": 0.875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 100.6,
+  "answers": [
+   "{\"name\": \"Sofia Lindqvist\", \"order_id\": \"KT-4821\", \"request\": \"refund\", \"date\": \"2026-03-14\", \"urgent\": false}",
+   "{\"name\": \"Darnell\", \"order_id\": \"RM-1190\", \"request\": \"delivery\", \"date\": \"2026-04-22\", \"urgent\": false}",
+   "{\"name\": \"Ines Duarte\", \"order_id\": \"PQ-7745\", \"request\": \"cancel\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Tomasz\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Hannah Okafor\", \"order_id\": \"LD-3308\", \"request\": \"change\", \"date\": \"2026-05-02\", \"urgent\": true}",
+   "{\"name\": null, \"order_id\": \"ZX-9014\", \"request\": \"refund\", \"date\": \"2026-01-19\", \"urgent\": false}",
+   "{\"name\": \"Marcel Aubert\", \"order_id\": \"BN-2267\", \"request\": \"delivery\", \"date\": \"2026-06-18\", \"urgent\": true}",
+   "{\"name\": \"Yuki\", \"order_id\": \"GH-5512\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Callum Reid\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Priya Nair\", \"order_id\": \"VT-6083\", \"request\": \"change\", \"date\": \"2026-02-27\", \"urgent\": false}",
+   "{\"name\": \"Gus Petrakis\", \"order_id\": \"CE-7731\", \"request\": \"refund\", \"date\": \"2026-08-30\", \"urgent\": false}",
+   "{\"name\": \"Leila\", \"order_id\": \"WQ-4410\", \"request\": \"delivery\", \"date\": \"2026-07-21\", \"urgent\": true}",
+   "{\"name\": \"Oskar Blom\", \"order_id\": \"JN-8126\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Ruth\", \"order_id\": \"DS-3954\", \"request\": \"question\", \"date\": \"2025-11-05\", \"urgent\": false}",
+   "{\"name\": \"Bao Tran\", \"order_id\": \"MH-2075\", \"request\": \"change\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Elif Kaya\", \"order_id\": \"FX-6690\", \"request\": \"refund\", \"date\": \"2026-10-13\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"UO-1843\", \"request\": \"delivery\", \"date\": \"2026-09-17\", \"urgent\": false}",
+   "{\"name\": \"Nadia Haddad\", \"order_id\": \"AS-5529\", \"request\": \"cancel\", \"date\": \"2026-08-24\", \"urgent\": false}",
+   "{\"name\": \"Birna\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Joel Stern\", \"order_id\": \"KB-9362\", \"request\": \"change\", \"date\": \"2025-12-15\", \"urgent\": false}",
+   "{\"name\": \"Amara\", \"order_id\": \"TY-2718\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Henrik Dahl\", \"order_id\": \"PL-8045\", \"request\": \"delivery\", \"date\": \"2026-01-29\", \"urgent\": false}",
+   "{\"name\": \"Deshawn\", \"order_id\": \"CV-3176\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Margaret Finch\", \"order_id\": null, \"request\": \"question\", \"date\": \"2025-04-16\", \"urgent\": false}",
+   "{\"name\": \"Paulo\", \"order_id\": \"NR-7201\", \"request\": \"change\", \"date\": \"2026-05-23\", \"urgent\": false}",
+   "{\"name\": \"Katya Morozova\", \"order_id\": \"EG-4497\", \"request\": \"refund\", \"date\": \"2026-02-19\", \"urgent\": true}",
+   "{\"name\": \"Simon Achebe\", \"order_id\": \"IW-6358\", \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Fatima Zahra\", \"order_id\": \"OB-1582\", \"request\": \"cancel\", \"date\": \"2026-03-31\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Wen Li\", \"order_id\": \"HY-9640\", \"request\": \"change\", \"date\": \"2026-06-25\", \"urgent\": false}",
+   "{\"name\": \"Isak\", \"order_id\": \"SR-5067\", \"request\": \"refund\", \"date\": \"2026-09-28\", \"urgent\": false}",
+   "{\"name\": \"Colette Marchand\", \"order_id\": \"DA-8813\", \"request\": \"delivery\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Andrei Popescu\", \"order_id\": \"LF-2394\", \"request\": \"cancel\", \"date\": \"2026-07-13\", \"urgent\": false}",
+   "{\"name\": \"Greta\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Luca Ferri\", \"order_id\": \"QM-7158\", \"request\": \"change\", \"date\": \"2026-11-20\", \"urgent\": true}",
+   "{\"name\": \"Zainab\", \"order_id\": \"BT-6021\", \"request\": \"refund\", \"date\": \"2026-04-30\", \"urgent\": false}",
+   "{\"name\": \"Viktor Hale\", \"order_id\": \"GL-3745\", \"request\": \"delivery\", \"date\": \"2026-08-15\", \"urgent\": false}",
+   "{\"name\": \"Noor\", \"order_id\": \"XE-9083\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Edmund Vale\", \"order_id\": \"RC-4236\", \"request\": \"question\", \"date\": \"2025-12-17\", \"urgent\": false}",
+   "{\"name\": \"Femi Adeyemi\", \"order_id\": \"ND-1407\", \"request\": \"change\", \"date\": null, \"urgent\": false}"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.5493654906749725
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.48583193123340607
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.6308099702000618
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.39128275215625763
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.41297008842229843
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.2739162966609001
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.17580117098987103
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.19248867593705654
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.2608864065259695
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.09504937846213579
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.1558222621679306
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.14697556756436825
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.11664978880435228
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.10973848588764668
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.14488125778734684
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.08073863573372364
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.0737031539902091
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.06076864805072546
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.05294567998498678
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.03765721502713859
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.0492032440379262
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.030661158496513963
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.025498137110844254
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.04512924514710903
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.01708829269045964
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.030373641464393586
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.014486585510894656
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.24034236575243995
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.05736001089098863
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.0028080948686692864
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.030766299547394738
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.00786378953489475
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.01628707634517923
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.010314280109014362
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.08488725294591859
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.006331353943096474
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.016700884560123086
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.004347243462689221
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.007760701118968427
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.013573399046435952
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.0030492846271954477
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.039869027968961746
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.0122749253641814
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.05787963990587741
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.0019745325262192637
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.002022831962676719
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.0060571422800421715
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.012473109090933576
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.006295515922829509
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.020834082970395684
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.004200551120447926
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.0015019293350633234
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.0017915895332407672
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.029821054748026654
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.025116981323662912
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.006090428229072131
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.015827191178686917
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.013165396798285656
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.0007591421745019034
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.0006855214378447272
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.001104487746488303
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.001117697000154294
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.0007898424155428074
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.00039052182182786055
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.01393921636918094
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.001400617285980843
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.014690877775137778
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.00581220789172221
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.0006700967642245814
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.08913918142934563
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.009048603278642986
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.014623211227444699
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.003638773938291706
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.003503659063426312
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.0006382632091117557
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.000634464451650274
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.0012036671832902357
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.011789238080382347
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.0018251492583658546
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.005727579606173094
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.002292364777531475
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.03912575489812298
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.002613442120491527
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.03394991847744677
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.0008297373678942677
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.002078801982861478
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.0003815672862401698
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.010708595928008435
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.0006785826135455864
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.000878222190294764
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.07829489724826999
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.005720621600630693
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.004902361586573534
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.0019975201721535996
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.00152495924703544
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.0014585117605747655
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.0010912046636804007
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.0019204264099244028
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.985,
+    "low": 0.9650000000000001,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.925,
+    "low": 0.825,
+    "high": 1.0
+   },
+   "valid_json": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "field_accuracy": {
+    "mean": 0.985,
+    "low": 0.9650000000000001,
+    "high": 1.0
+   },
+   "exact_match": {
+    "mean": 0.925,
+    "low": 0.825,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 100.625,
+  "answers": [
+   "{\"name\": \"Sofia Lindqvist\", \"order_id\": \"KT-4821\", \"request\": \"refund\", \"date\": \"2026-03-14\", \"urgent\": false}",
+   "{\"name\": \"Darnell\", \"order_id\": \"RM-1190\", \"request\": \"delivery\", \"date\": \"2026-04-22\", \"urgent\": false}",
+   "{\"name\": \"Ines Duarte\", \"order_id\": \"PQ-7745\", \"request\": \"cancel\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Tomasz\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Hannah Okafor\", \"order_id\": \"LD-3308\", \"request\": \"change\", \"date\": \"2026-05-02\", \"urgent\": true}",
+   "{\"name\": null, \"order_id\": \"ZX-9014\", \"request\": \"refund\", \"date\": \"2026-01-19\", \"urgent\": false}",
+   "{\"name\": \"Marcel Aubert\", \"order_id\": \"BN-2267\", \"request\": \"delivery\", \"date\": \"2026-06-18\", \"urgent\": true}",
+   "{\"name\": \"Yuki\", \"order_id\": \"GH-5512\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Callum Reid\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Priya Nair\", \"order_id\": \"VT-6083\", \"request\": \"change\", \"date\": \"2026-02-27\", \"urgent\": false}",
+   "{\"name\": \"Gus Petrakis\", \"order_id\": \"CE-7731\", \"request\": \"refund\", \"date\": \"2026-08-30\", \"urgent\": false}",
+   "{\"name\": \"Leila\", \"order_id\": \"WQ-4410\", \"request\": \"delivery\", \"date\": \"2026-07-21\", \"urgent\": true}",
+   "{\"name\": \"Oskar Blom\", \"order_id\": \"JN-8126\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Ruth\", \"order_id\": \"DS-3954\", \"request\": \"question\", \"date\": \"2025-11-05\", \"urgent\": false}",
+   "{\"name\": \"Bao Tran\", \"order_id\": \"MH-2075\", \"request\": \"change\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Elif Kaya\", \"order_id\": \"FX-6690\", \"request\": \"refund\", \"date\": \"2026-10-13\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"UO-1843\", \"request\": \"delivery\", \"date\": \"2026-09-17\", \"urgent\": false}",
+   "{\"name\": \"Nadia Haddad\", \"order_id\": \"AS-5529\", \"request\": \"cancel\", \"date\": \"2026-08-24\", \"urgent\": false}",
+   "{\"name\": \"Birna\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Joel Stern\", \"order_id\": \"KB-9362\", \"request\": \"change\", \"date\": \"2025-12-15\", \"urgent\": false}",
+   "{\"name\": \"Amara\", \"order_id\": \"TY-2718\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Henrik Dahl\", \"order_id\": \"PL-8045\", \"request\": \"delivery\", \"date\": \"2026-01-29\", \"urgent\": false}",
+   "{\"name\": \"Deshawn\", \"order_id\": \"CV-3176\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Margaret Finch\", \"order_id\": null, \"request\": \"question\", \"date\": \"2025-04-16\", \"urgent\": false}",
+   "{\"name\": \"Paulo\", \"order_id\": \"NR-7201\", \"request\": \"change\", \"date\": \"2026-05-23\", \"urgent\": false}",
+   "{\"name\": \"Katya Morozova\", \"order_id\": \"EG-4497\", \"request\": \"refund\", \"date\": \"2026-02-19\", \"urgent\": true}",
+   "{\"name\": \"Simon Achebe\", \"order_id\": \"IW-6358\", \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Fatima Zahra\", \"order_id\": \"OB-1582\", \"request\": \"cancel\", \"date\": \"2026-03-31\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Wen Li\", \"order_id\": \"HY-9640\", \"request\": \"change\", \"date\": \"2026-06-25\", \"urgent\": false}",
+   "{\"name\": \"Isak\", \"order_id\": \"SR-5067\", \"request\": \"refund\", \"date\": \"2026-09-28\", \"urgent\": false}",
+   "{\"name\": \"Colette Marchand\", \"order_id\": \"DA-8813\", \"request\": \"delivery\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Andrei Popescu\", \"order_id\": \"LF-2394\", \"request\": \"cancel\", \"date\": \"2026-07-13\", \"urgent\": false}",
+   "{\"name\": \"Greta\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Luca Ferri\", \"order_id\": \"QM-7158\", \"request\": \"change\", \"date\": \"2026-11-20\", \"urgent\": false}",
+   "{\"name\": \"Zainab\", \"order_id\": \"BT-6021\", \"request\": \"refund\", \"date\": \"2026-04-30\", \"urgent\": false}",
+   "{\"name\": \"Viktor Hale\", \"order_id\": \"GL-3745\", \"request\": \"delivery\", \"date\": \"2026-08-15\", \"urgent\": false}",
+   "{\"name\": \"Noor\", \"order_id\": \"XE-9083\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Edmund Vale\", \"order_id\": \"RC-4236\", \"request\": \"question\", \"date\": \"2025-12-17\", \"urgent\": false}",
+   "{\"name\": \"Femi Adeyemi\", \"order_id\": \"ND-1407\", \"request\": \"change\", \"date\": null, \"urgent\": false}"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 10
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931469291448593,
+    "margin": 4.559755325317383e-06,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6750789284706116,
+    "margin": 0.367432564496994,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6376044154167175,
+    "margin": 1.143943190574646,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "kl": 0.005000901408493519
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.99,
+    "low": 0.975,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.95,
+    "low": 0.875,
+    "high": 1.0
+   },
+   "valid_json": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "field_accuracy": {
+    "mean": 0.99,
+    "low": 0.975,
+    "high": 1.0
+   },
+   "exact_match": {
+    "mean": 0.95,
+    "low": 0.875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 100.6,
+  "answers": [
+   "{\"name\": \"Sofia Lindqvist\", \"order_id\": \"KT-4821\", \"request\": \"refund\", \"date\": \"2026-03-14\", \"urgent\": false}",
+   "{\"name\": \"Darnell\", \"order_id\": \"RM-1190\", \"request\": \"delivery\", \"date\": \"2026-04-22\", \"urgent\": false}",
+   "{\"name\": \"Ines Duarte\", \"order_id\": \"PQ-7745\", \"request\": \"cancel\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Tomasz\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Hannah Okafor\", \"order_id\": \"LD-3308\", \"request\": \"change\", \"date\": \"2026-05-02\", \"urgent\": true}",
+   "{\"name\": null, \"order_id\": \"ZX-9014\", \"request\": \"refund\", \"date\": \"2026-01-19\", \"urgent\": false}",
+   "{\"name\": \"Marcel Aubert\", \"order_id\": \"BN-2267\", \"request\": \"delivery\", \"date\": \"2026-06-18\", \"urgent\": true}",
+   "{\"name\": \"Yuki\", \"order_id\": \"GH-5512\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Callum Reid\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Priya Nair\", \"order_id\": \"VT-6083\", \"request\": \"change\", \"date\": \"2026-02-27\", \"urgent\": false}",
+   "{\"name\": \"Gus Petrakis\", \"order_id\": \"CE-7731\", \"request\": \"refund\", \"date\": \"2026-08-30\", \"urgent\": false}",
+   "{\"name\": \"Leila\", \"order_id\": \"WQ-4410\", \"request\": \"delivery\", \"date\": \"2026-07-21\", \"urgent\": true}",
+   "{\"name\": \"Oskar Blom\", \"order_id\": \"JN-8126\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Ruth\", \"order_id\": \"DS-3954\", \"request\": \"question\", \"date\": \"2025-11-05\", \"urgent\": false}",
+   "{\"name\": \"Bao Tran\", \"order_id\": \"MH-2075\", \"request\": \"change\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Elif Kaya\", \"order_id\": \"FX-6690\", \"request\": \"refund\", \"date\": \"2026-10-13\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"UO-1843\", \"request\": \"delivery\", \"date\": \"2026-09-17\", \"urgent\": false}",
+   "{\"name\": \"Nadia Haddad\", \"order_id\": \"AS-5529\", \"request\": \"cancel\", \"date\": \"2026-08-24\", \"urgent\": false}",
+   "{\"name\": \"Birna\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Joel Stern\", \"order_id\": \"KB-9362\", \"request\": \"change\", \"date\": \"2025-12-15\", \"urgent\": false}",
+   "{\"name\": \"Amara\", \"order_id\": \"TY-2718\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Henrik Dahl\", \"order_id\": \"PL-8045\", \"request\": \"delivery\", \"date\": \"2026-01-29\", \"urgent\": false}",
+   "{\"name\": \"Deshawn\", \"order_id\": \"CV-3176\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Margaret Finch\", \"order_id\": null, \"request\": \"question\", \"date\": \"2025-04-16\", \"urgent\": false}",
+   "{\"name\": \"Paulo\", \"order_id\": \"NR-7201\", \"request\": \"change\", \"date\": \"2026-05-23\", \"urgent\": false}",
+   "{\"name\": \"Katya Morozova\", \"order_id\": \"EG-4497\", \"request\": \"refund\", \"date\": \"2026-02-19\", \"urgent\": true}",
+   "{\"name\": \"Simon Achebe\", \"order_id\": \"IW-6358\", \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Fatima Zahra\", \"order_id\": \"OB-1582\", \"request\": \"cancel\", \"date\": \"2026-03-31\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Wen Li\", \"order_id\": \"HY-9640\", \"request\": \"change\", \"date\": \"2026-06-25\", \"urgent\": false}",
+   "{\"name\": \"Isak\", \"order_id\": \"SR-5067\", \"request\": \"refund\", \"date\": \"2026-09-28\", \"urgent\": false}",
+   "{\"name\": \"Colette Marchand\", \"order_id\": \"DA-8813\", \"request\": \"delivery\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Andrei Popescu\", \"order_id\": \"LF-2394\", \"request\": \"cancel\", \"date\": \"2026-07-13\", \"urgent\": false}",
+   "{\"name\": \"Greta\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Luca Ferri\", \"order_id\": \"QM-7158\", \"request\": \"change\", \"date\": \"2026-11-20\", \"urgent\": true}",
+   "{\"name\": \"Zainab\", \"order_id\": \"BT-6021\", \"request\": \"refund\", \"date\": \"2026-04-30\", \"urgent\": false}",
+   "{\"name\": \"Viktor Hale\", \"order_id\": \"GL-3745\", \"request\": \"delivery\", \"date\": \"2026-08-15\", \"urgent\": false}",
+   "{\"name\": \"Noor\", \"order_id\": \"XE-9083\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Edmund Vale\", \"order_id\": \"RC-4236\", \"request\": \"question\", \"date\": \"2025-12-17\", \"urgent\": false}",
+   "{\"name\": \"Femi Adeyemi\", \"order_id\": \"ND-1407\", \"request\": \"change\", \"date\": null, \"urgent\": false}"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 10
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931464672088623,
+    "margin": 4.559755325317383e-06,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6793408840894699,
+    "margin": 0.09321434795856476,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6495641767978668,
+    "margin": 0.2972574234008789,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "kl": 0.0003863243036903441
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.97,
+    "low": 0.945,
+    "high": 0.99
+   },
+   "correct": {
+    "mean": 0.85,
+    "low": 0.725,
+    "high": 0.95
+   },
+   "valid_json": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "field_accuracy": {
+    "mean": 0.97,
+    "low": 0.945,
+    "high": 0.99
+   },
+   "exact_match": {
+    "mean": 0.85,
+    "low": 0.725,
+    "high": 0.95
+   }
+  },
+  "mean_answer_characters": 100.85,
+  "answers": [
+   "{\"name\": \"Sofia Lindqvist\", \"order_id\": \"KT-4821\", \"request\": \"refund\", \"date\": \"2026-03-14\", \"urgent\": false}",
+   "{\"name\": \"Darnell\", \"order_id\": \"RM-1190\", \"request\": \"delivery\", \"date\": \"2026-04-22\", \"urgent\": false}",
+   "{\"name\": \"Ines Duarte\", \"order_id\": \"pq-7745\", \"request\": \"cancel\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Tomasz\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Hannah Okafor\", \"order_id\": \"LD-3308\", \"request\": \"change\", \"date\": \"2026-05-02\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"ZX-9014\", \"request\": \"refund\", \"date\": \"2026-01-19\", \"urgent\": false}",
+   "{\"name\": \"Marcel Aubert\", \"order_id\": \"BN-2267\", \"request\": \"delivery\", \"date\": \"2026-06-18\", \"urgent\": true}",
+   "{\"name\": \"Yuki\", \"order_id\": \"GH-5512\", \"request\": \"change\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Callum Reid\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Priya Nair\", \"order_id\": \"VT-6083\", \"request\": \"change\", \"date\": \"2026-02-27\", \"urgent\": false}",
+   "{\"name\": \"Gus Petrakis\", \"order_id\": \"CE-7731\", \"request\": \"refund\", \"date\": \"2026-08-30\", \"urgent\": false}",
+   "{\"name\": \"Leila\", \"order_id\": \"WQ-4410\", \"request\": \"delivery\", \"date\": \"2026-07-21\", \"urgent\": true}",
+   "{\"name\": \"Oskar Blom\", \"order_id\": \"JN-8126\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Ruth\", \"order_id\": \"DS-3954\", \"request\": \"question\", \"date\": \"2025-11-05\", \"urgent\": false}",
+   "{\"name\": \"Bao Tran\", \"order_id\": \"MH-2075\", \"request\": \"change\", \"date\": null, \"urgent\": true}",
+   "{\"name\": \"Elif Kaya\", \"order_id\": \"FX-6690\", \"request\": \"refund\", \"date\": \"2026-10-13\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": \"UO-1843\", \"request\": \"delivery\", \"date\": \"2026-09-17\", \"urgent\": false}",
+   "{\"name\": \"Nadia Haddad\", \"order_id\": \"AS-5529\", \"request\": \"cancel\", \"date\": \"2026-08-24\", \"urgent\": true}",
+   "{\"name\": \"Birna\", \"order_id\": null, \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Joel Stern\", \"order_id\": \"KB-9362\", \"request\": \"change\", \"date\": \"2025-12-15\", \"urgent\": false}",
+   "{\"name\": \"Amara\", \"order_id\": \"TY-2718\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Henrik Dahl\", \"order_id\": \"PL-8045\", \"request\": \"delivery\", \"date\": \"2026-01-29\", \"urgent\": false}",
+   "{\"name\": \"Deshawn\", \"order_id\": \"CV-3176\", \"request\": \"refund\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Margaret Finch\", \"order_id\": null, \"request\": \"question\", \"date\": \"2025-04-16\", \"urgent\": false}",
+   "{\"name\": \"Paulo\", \"order_id\": \"NR-7201\", \"request\": \"change\", \"date\": \"2026-05-23\", \"urgent\": false}",
+   "{\"name\": \"Katya Morozova\", \"order_id\": \"EG-4497\", \"request\": \"refund\", \"date\": \"2026-02-19\", \"urgent\": true}",
+   "{\"name\": \"Simon Achebe\", \"order_id\": \"IW-6358\", \"request\": \"delivery\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Fatima Zahra\", \"order_id\": \"OB-1582\", \"request\": \"cancel\", \"date\": \"2026-03-31\", \"urgent\": false}",
+   "{\"name\": null, \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Wen Li\", \"order_id\": \"HY-9640\", \"request\": \"change\", \"date\": \"2026-06-25\", \"urgent\": false}",
+   "{\"name\": \"Isak\", \"order_id\": \"SR-5067\", \"request\": \"refund\", \"date\": \"2026-09-28\", \"urgent\": false}",
+   "{\"name\": \"Colette Marchand\", \"order_id\": \"DA-8813\", \"request\": \"delivery\", \"date\": \"2023-02-14\", \"urgent\": true}",
+   "{\"name\": \"Andrei Popescu\", \"order_id\": \"LF-2394\", \"request\": \"cancel\", \"date\": \"2026-07-13\", \"urgent\": false}",
+   "{\"name\": \"Greta\", \"order_id\": null, \"request\": \"question\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Luca Ferri\", \"order_id\": \"QM-7158\", \"request\": \"delivery\", \"date\": \"2026-11-20\", \"urgent\": true}",
+   "{\"name\": \"Zainab\", \"order_id\": \"BT-6021\", \"request\": \"refund\", \"date\": \"2026-04-30\", \"urgent\": false}",
+   "{\"name\": \"Viktor Hale\", \"order_id\": \"GL-3745\", \"request\": \"delivery\", \"date\": \"2026-08-15\", \"urgent\": false}",
+   "{\"name\": \"Noor\", \"order_id\": \"XE-9083\", \"request\": \"cancel\", \"date\": null, \"urgent\": false}",
+   "{\"name\": \"Edmund Vale\", \"order_id\": \"RC-4236\", \"request\": \"question\", \"date\": \"2025-12-17\", \"urgent\": false}",
+   "{\"name\": \"Femi Adeyemi\", \"order_id\": \"ND-1407\", \"request\": \"change\", \"date\": null, \"urgent\": false}"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.051790544763207436
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.027264459989964962
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.06852298160083592
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.05799022677820176
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.009417850349564105
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.019487570789351594
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.056953289691591635
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.020739597428473644
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.0019699296390172094
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.005249516107141972
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.0029224122408777475
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.0037496387740247883
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.018967316995258443
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.006087764573749155
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.0230366019095527
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.07148277451051399
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.02771819112240337
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.0051189853402320296
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.008322262321598828
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.036030728195328265
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.002687412212253548
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.0025037956656888127
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.0017578433325979859
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.0008710212932783179
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.0045604117040056735
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.009191646560793743
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.02779852718958864
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.002553002610511612
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.016174350603250787
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.009675854424131103
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.005935189503361471
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.009287149179726839
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.0019045941735384986
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.002030359042691998
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.027502362128871027
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.0007734405226074159
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.004424860437211464
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.000868883103976259
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.0012379862782836426
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.011748096851079026
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.0018432421056786552
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.005305690618115477
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.00030494784277834697
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.005190597057662671
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.0015131876607483719
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.02559703554470616
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.0014191507889336208
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 5.9092177252750844e-05
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.00022991194782662205
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.0005956245186098386
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.0010814754186867503
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.018204415010586672
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.0003265285849920474
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.0023859480661485577
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.00029627162803080864
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.04631311034790997
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.0003218096480850363
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.0009188046005874639
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.0001355853000859497
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.0003081183458562009
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.0012236859074619133
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.013354856684600236
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.0014409105579034076
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.0023945462962728925
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.00034190010501333745
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.005212132831729832
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.004972248962076264
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.0003566200139175635
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.10600669059567736
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.0008311702695209533
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.004696261494245846
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.012027916254737647
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.0004429451946634799
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.0004803529918717686
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.0010031333622464444
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.0010340653971070424
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.00020993604812247213
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.0037030622243037215
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.0012668976414715871
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.008003976006875746
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.0004503262971411459
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.00027543458963918965
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.0009936731253219477
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.0010362353168602567
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.017089437940740027
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.000940602483751718
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.0003893832617904991
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.010097679012687877
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.0061678781567025
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.004822565098038467
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.008940571102357353
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.00144118939715554
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.00023360687191598117
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.0002548666743678041
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.0008454894559690729
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.002485087141394615
+   }
+  ]
+ }
+}

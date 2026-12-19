@@ -1,0 +1,2773 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9,
+    "low": 0.84,
+    "high": 0.9533333333333334
+   },
+   "correct": {
+    "mean": 0.6666666666666666,
+    "low": 0.5,
+    "high": 0.8333333333333334
+   },
+   "format": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 0.8333333333333334,
+    "low": 0.7,
+    "high": 0.9666666666666667
+   },
+   "skills": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   }
+  },
+  "mean_answer_characters": 90.73333333333333,
+  "answers": [
+   "Role: Platform engineer (senior)\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: Junior copywriter\nLevel: junior\nSkills: Wordpress\nRed flags: none",
+   "Role: Motion designer\nLevel: none\nSkills: After Effects, Cinema 4D\nRed flags: none",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, English\nRed flags: none",
+   "Role: Intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: Network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: on call without extra pay",
+   "Role: Senior Ruby developer\nLevel: senior\nSkills: Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: fine for every mistake in a booking",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nSkills: Canva, TikTok, Instagram\nRed flags: must promote brand daily",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: none",
+   "Role: Student intern\nLevel: intern\nSkills: sample preparation, Excel\nRed flags: 15 euros an hour",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: commission only for the first year",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: no salary, potential for high earnings",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: Warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: holidays only when boss is away",
+   "Role: Sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: Mid-level legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: none\nSkills: Pix4D, Lightroom\nRed flags: none",
+   "Role: Junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: none\nSkills: Zendesk, fluent Spanish\nRed flags: breaks deducted from pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: none",
+   "Role: Interpreter for sign language\nLevel: none\nSkills: patience\nRed flags: none",
+   "Role: Intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid, full-time, 12 months",
+   "Role: Penetration tester, senior\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: travel 10 percent, 95k"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   0.6,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.6,
+   1.0,
+   0.6,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   0.6,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   0.6,
+   1.0,
+   0.8
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.94,
+    "low": 0.9,
+    "high": 0.9733333333333333
+   },
+   "correct": {
+    "mean": 0.7333333333333333,
+    "low": 0.5666666666666667,
+    "high": 0.8666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9,
+    "low": 0.7666666666666667,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 94.23333333333333,
+  "answers": [
+   "Role: Platform engineer\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: copywriter\nLevel: junior\nSkills: Wordpress, copywriting\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: fake application",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, English\nRed flags: none",
+   "Role: intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: expected to be on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Ruby, Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados, German, English\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: 50 euros for every mistake in a booking",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: must promote the brand every day",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: high number of reports",
+   "Role: Student intern\nLevel: intern\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: commission only for the first year",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: high earning potential",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: no holidays unless the boss is away",
+   "Role: sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: self-insurance",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, are deducted from your pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: two office days",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: sign language, patience\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.6,
+   0.8,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.188627451658249
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.67343545332551
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.7603410929441452
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.4577518701553345
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.8386761546134949
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.6152385249733925
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.4126991629600525
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.3832671493291855
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.44951577251777053
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.28375284746289253
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.21387341618537903
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.4828159138560295
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.1837295315344818
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.14065166376531124
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.27220456796931103
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.2220534705556929
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.2251445334404707
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.34371497109532356
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.26620762050151825
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.13885108986869454
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.17366859130561352
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.4715299941599369
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.24595486093312502
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.07323869480751455
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.23454750515520573
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.061924361158162355
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.060178887099027634
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.19181380700320005
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.2928344253450632
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.08342349575832486
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.1141685750335455
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.21061891526915133
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.1947281698230654
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.422580198966898
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.027115327946376055
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.16514147375710309
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.02182126819388941
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.07349596824496984
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.6104643561411649
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.06199661022401415
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.24454103538300842
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.07382961215625983
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.12336851441068575
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.17174719902686775
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.015808145748451352
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.141544281039387
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.06601837859489024
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.13437572435941547
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.17053388338536024
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.06841939524747431
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.06210381101118401
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.030468755052424967
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.11378309316933155
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.03176550893113017
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.12684303475543857
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.06257718394044787
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.20803972892463207
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.041408169781789184
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.08548561483621597
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.2052513468079269
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.17283141380175948
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.044264334021136165
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.1297284314641729
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.1386366100050509
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.012226450198795646
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.014235474052838981
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.026354303932748735
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.027926113456487656
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.009127352037467062
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.04262510105036199
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.14978512708330527
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.10138513235142455
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.007539316255133599
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.07190906279720366
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.18714691698551178
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.1736176860285923
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.016542295808903873
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.2823566417209804
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.12163884984329343
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.025185639649862424
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.309419943834655
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.09052210452500731
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.10930987913161516
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.02633921569213271
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.010570087761152536
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.028345564263872802
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.20507818181067705
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.05412853974848986
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.0924098645336926
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.11201500438619405
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.022899498493643478
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.03284414243535139
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.08915609840187244
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.034070048946887255
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.006041567568900064
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.11843378108460456
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.05222043176763691
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.05197865716763772
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.07402189972344786
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.018394670449197292
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.004418043317855336
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.008389830909436569
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.0025737981195561588
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.07065756627707742
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.01611870009219274
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.0129755400121212
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.1346027472463902
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.007846387277822942
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.060327623068587855
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.04219512580311857
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.006772983688279055
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.022191768322954886
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.02294041882851161
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.006289787386776879
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.024596298884716816
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.0467494993499713
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.03887949563795701
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.037236077165289316
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.11137859200243838
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.003965560172218829
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.09070236337720416
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.053313355521822814
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.013379509415244684
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.008921867818571627
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.02415494405431673
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.0989407023153035
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.032536428538151085
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.007400839502224699
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.054321712159435265
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.058216175355482846
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.05251997472078074
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.012026252021314576
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.012366843846393749
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.03185929075698368
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.0032365145307267085
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.0013661505799973384
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.12454417115077376
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.01747652185440529
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.13797654723748565
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.10495492038899101
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.04354991193395108
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.20023046698770486
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.07494736451189965
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.060986575903370976
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.02675079007167369
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.029528928105719388
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.07335612340830266
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.05259663850301877
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.01007705886149779
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.09861975628882647
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.0840082123177126
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.048740734840976074
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.03831053274916485
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.10452449845615774
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.01950156773091294
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.12572180254210252
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.023484257704694755
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.06724140828009695
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.08226802808349021
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.0886038769967854
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.5317423442029394
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.06398746810737066
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.054649415076710284
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.011925653874641284
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.044520783179905266
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.03163931332528591
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.018995843711309135
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 0.06029645635862835
+   },
+   {
+    "phase": "sft",
+    "step": 169,
+    "sft_loss": 0.039092557155527174
+   },
+   {
+    "phase": "sft",
+    "step": 170,
+    "sft_loss": 0.0029315442661754787
+   },
+   {
+    "phase": "sft",
+    "step": 171,
+    "sft_loss": 0.056059391936287284
+   },
+   {
+    "phase": "sft",
+    "step": 172,
+    "sft_loss": 0.02174793035374023
+   },
+   {
+    "phase": "sft",
+    "step": 173,
+    "sft_loss": 0.03764980909181759
+   },
+   {
+    "phase": "sft",
+    "step": 174,
+    "sft_loss": 0.04409578406193759
+   },
+   {
+    "phase": "sft",
+    "step": 175,
+    "sft_loss": 0.07851635069528129
+   },
+   {
+    "phase": "sft",
+    "step": 176,
+    "sft_loss": 0.016590993909630924
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.94,
+    "low": 0.8933333333333333,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 93.6,
+  "answers": [
+   "Role: Platform engineer\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: junior copywriter\nLevel: junior\nSkills: Wordpress, copywriting\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: fake application",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, English\nRed flags: none",
+   "Role: intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: expected to be on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados, German, English\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: 50 euros for every mistake in a booking",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: must promote the brand every day",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: high salary",
+   "Role: intern\nLevel: student\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: commission only for the first year",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: salary not mentioned",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: no holidays unless the boss is away",
+   "Role: sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: self-insurance",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, are deducted from your pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: two office days",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: patience, sign language\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.6,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.6,
+   0.8,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 40
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931483298540115,
+    "margin": -2.3186206817626953e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6929852515459061,
+    "margin": 0.0033035874366760254,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6857839673757553,
+    "margin": 0.15981924533843994,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6979893743991852,
+    "margin": -0.09510374069213867,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6616977155208588,
+    "margin": 0.6398729085922241,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6616881042718887,
+    "margin": 0.6425890028476715,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6550104916095734,
+    "margin": 0.7922420799732208,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6490545123815536,
+    "margin": 0.9058685898780823,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6480845361948013,
+    "margin": 0.9337964057922363,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.650018036365509,
+    "margin": 0.8998251557350159,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.010185137391090393
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.010185137391090393
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9333333333333333,
+    "low": 0.8866666666666667,
+    "high": 0.9733333333333333
+   },
+   "correct": {
+    "mean": 0.7333333333333333,
+    "low": 0.5666666666666667,
+    "high": 0.8666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9,
+    "low": 0.7666666666666667,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 94.0,
+  "answers": [
+   "Role: Platform engineer\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: copywriter\nLevel: junior\nSkills: Wordpress, copywriting\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: fake application",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, English\nRed flags: none",
+   "Role: intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: expected to be on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Ruby, Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados, German, English\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: 50 euros for every mistake in a booking",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: must promote the brand every day",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: high number of reports",
+   "Role: intern\nLevel: student\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: commission only for the first year",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: high earning potential",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: no holidays unless the boss is away",
+   "Role: sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: self-insurance",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, are deducted from your pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: two office days",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: patience, sign language\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.6,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.6,
+   0.8,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 40
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931506395339966,
+    "margin": -2.3186206817626953e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6930360496044159,
+    "margin": 0.0007532387971878052,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.687591165304184,
+    "margin": 0.03951895236968994,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6969762742519379,
+    "margin": -0.025162577629089355,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6680207401514053,
+    "margin": 0.16981232166290283,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6686192154884338,
+    "margin": 0.16620801389217377,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6622793972492218,
+    "margin": 0.21231907606124878,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6562561392784119,
+    "margin": 0.2514339089393616,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6552522331476212,
+    "margin": 0.26034682989120483,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6570986211299896,
+    "margin": 0.24873551726341248,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0007366230129264295
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0007366230129264295
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9533333333333334,
+    "low": 0.92,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 92.16666666666667,
+  "answers": [
+   "Role: Platform engineer (senior)\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: junior copywriter\nLevel: junior\nSkills: copywriting, Wordpress\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: none",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, good English\nRed flags: none",
+   "Role: Intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: high error penalty",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: expected to promote the brand on personal accounts",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: none",
+   "Role: Student intern\nLevel: intern\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: no real salary",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: no salary yet, potential for high earnings",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: holidays only when the boss is away",
+   "Role: sound designer for games\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: Mid-level legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: none",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, deducted from pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: none",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: sign language\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester, senior\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.2786586247384548
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.12315108673647046
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.345660682534799
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.1669399314559996
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.06766041833907366
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.5159212797880173
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.04799479793291539
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.20704146521165967
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.21577176183927804
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.07157476292923093
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.13041885918937624
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.04776043747551739
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.09952722676098347
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.03157100430689752
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.08797168405726552
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.02408402506262064
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.08276074647437781
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.054769881535321474
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.2200061734765768
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.01874030160252005
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.2034837700193748
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.08528039790689945
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.04609224578598514
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.015506796771660447
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.22112386894878
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.08180229002027772
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.01884179876651615
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.11465850984677672
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.12468865048140287
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.055981224053539336
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.09688615868799388
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.01127290481235832
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.044008054130245
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.06142289889976382
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.04722189478343353
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.04044040897861123
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.1239710901863873
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.03313505119876936
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.002986648614751175
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.17923250887542963
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.013894615753088146
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.055402716126991436
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.0419987034983933
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.007340355892665684
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.02735595741251018
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.10885036567924544
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.024039867043029517
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.10647710331249982
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.13805014872923493
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.051775282016023993
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.11053931471542455
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.007975576008902863
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.1299983023200184
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.03021721087861806
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.06200809346046299
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.10458864900283515
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.07161927910055965
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.03676399064715952
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.1209006947465241
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.094163041212596
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.045325752696953714
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.054738645965699106
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.023906789254397154
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.011784676287788898
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.004246967553626746
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.019136710034217685
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.02045150875346735
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.1371845829708036
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.01034541625995189
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.013605365063995123
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.07427545741666108
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.14297689124941826
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.10498791301506571
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.044333938421914354
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.010206020378973335
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.05227954276779201
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.043023673235438764
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.03344274777919054
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.01261334796436131
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.001874688226962462
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.151499877742026
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.09687524242326617
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.004017527506221086
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.010902011534199119
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.005044556804932654
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.06702527235029265
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.0025984158273786306
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.03156875667627901
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.013135451183188707
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.009619354386813939
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.06770574569236487
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.057793341926299036
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.08690439211204648
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.00751563863013871
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.003729857155121863
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.03945414649206214
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.06031832237204071
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.07893097316264175
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.0037338598631322384
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.05881267554650549
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.026445344206877053
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.02457515028072521
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.0015124782075872645
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.00473798748862464
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.0013741121656494215
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.09601543698227033
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.006272040176554583
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.09883042325964198
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.00838586367899552
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.0023280980676645413
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.04682210661121644
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.05223181826295331
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.004808871424756944
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.03890260560729075
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.05105821322649717
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.0461641002621036
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.007748037882265635
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.09081777313258499
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.015319727172027342
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.03319517770432867
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.01873324203188531
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.0650439972669119
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.004080004640854895
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.00500268439645879
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.11482276059541618
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.08342033391818404
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.029447373002767563
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.011335338611388579
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.014894283842295408
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.02808596461545676
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.01735498066409491
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.12480687568313442
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.017344430758384988
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.16580365551635623
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.004507918572926428
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.049609695648541674
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.029457298893248662
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.011025119747500867
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.04949771423707716
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.0012856949761044234
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.35449698992306367
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.03234764658554923
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.0024163935449905694
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.0034529230470070615
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.008635640435386449
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.024516406294424087
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.08579589508008212
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.07321180126746185
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.04136162338545546
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.06464490388316335
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.0049441157025285065
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.026316313349525444
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.06747952314617578
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.07293722112081014
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.0066998528491239995
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.06726522353710607
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.002875897436751984
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.00526620919117704
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.04602499707834795
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.07182240557449404
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.02416161350265611
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.00247393392783124
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.06634354928974062
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.0012778015734511428
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.008841117618430872
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.02996179297042545
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.0017607021145522594
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 0.013046036387095228
+   },
+   {
+    "phase": "sft",
+    "step": 169,
+    "sft_loss": 0.0020013865287182853
+   },
+   {
+    "phase": "sft",
+    "step": 170,
+    "sft_loss": 0.021767980622826144
+   },
+   {
+    "phase": "sft",
+    "step": 171,
+    "sft_loss": 0.033016191533533856
+   },
+   {
+    "phase": "sft",
+    "step": 172,
+    "sft_loss": 0.0025699946636450477
+   },
+   {
+    "phase": "sft",
+    "step": 173,
+    "sft_loss": 0.05878027098515304
+   },
+   {
+    "phase": "sft",
+    "step": 174,
+    "sft_loss": 0.012096059508621693
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9533333333333334,
+    "low": 0.92,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 92.33333333333333,
+  "answers": [
+   "Role: Platform engineer (senior)\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: junior copywriter\nLevel: junior\nSkills: copywriting, Wordpress\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: none",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, good English\nRed flags: none",
+   "Role: Intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados, medical texts\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: high error penalty",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: expected to promote the brand on personal accounts",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: none",
+   "Role: Student intern\nLevel: intern\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: no real salary",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: no salary yet, potential for high earnings",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: holidays only when the boss is away",
+   "Role: sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: Mid-level legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: none",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, deducted from pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: none",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: sign language\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester, senior\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 28
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931487619876862,
+    "margin": -3.17692756652832e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6869379729032516,
+    "margin": 0.1256585717201233,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6802704185247421,
+    "margin": 0.2607789933681488,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.680674284696579,
+    "margin": 0.25450313091278076,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.670278862118721,
+    "margin": 0.4710032045841217,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6942164599895477,
+    "margin": -0.020777031779289246,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.673353374004364,
+    "margin": 0.404265359044075,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.003376050852239132
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9533333333333334,
+    "low": 0.92,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 91.83333333333333,
+  "answers": [
+   "Role: Platform engineer (senior)\nLevel: senior\nSkills: Go, Kafka, Kubernetes\nRed flags: none",
+   "Role: junior copywriter\nLevel: junior\nSkills: copywriting, Wordpress\nRed flags: none",
+   "Role: Motion designer\nLevel: not stated\nSkills: After Effects, Cinema 4D\nRed flags: none",
+   "Role: Salesforce developer\nLevel: mid\nSkills: Apex, Lightning, good English\nRed flags: none",
+   "Role: Intern in marketing analytics\nLevel: intern\nSkills: Google Analytics, spreadsheets\nRed flags: none",
+   "Role: network administrator\nLevel: not stated\nSkills: Cisco, firewalls, VPNs\nRed flags: on call without extra pay",
+   "Role: senior Ruby developer\nLevel: senior\nSkills: Rails, PostgreSQL, Redis\nRed flags: none",
+   "Role: Translator\nLevel: not stated\nSkills: Trados\nRed flags: none",
+   "Role: Junior accountant\nLevel: junior\nSkills: DATEV, Excel\nRed flags: high error penalty",
+   "Role: Embedded C++ developer\nLevel: mid\nSkills: Yocto, unit testing\nRed flags: none",
+   "Role: Social media manager\nLevel: not stated\nSkills: Canva, TikTok, Instagram\nRed flags: expected to promote the brand on personal accounts",
+   "Role: Lead data engineer\nLevel: senior\nSkills: dbt, Snowflake, Python\nRed flags: none",
+   "Role: Student intern\nLevel: intern\nSkills: sample preparation, Excel\nRed flags: none",
+   "Role: Customer success manager\nLevel: not stated\nSkills: HubSpot, French\nRed flags: no real salary",
+   "Role: Blockchain visionary\nLevel: not stated\nSkills: Solidity\nRed flags: no salary yet, potential for high earnings",
+   "Role: Test automation engineer\nLevel: mid\nSkills: Playwright, TypeScript, Jenkins\nRed flags: none",
+   "Role: Junior GIS analyst\nLevel: junior\nSkills: QGIS, Python\nRed flags: none",
+   "Role: warehouse software specialist\nLevel: not stated\nSkills: SAP EWM, SQL\nRed flags: none",
+   "Role: Senior UX researcher\nLevel: senior\nSkills: interviews, surveys, Dovetail\nRed flags: none",
+   "Role: IT all-rounder\nLevel: junior\nSkills: Windows Server, Azure, printers\nRed flags: holidays only when the boss is away",
+   "Role: sound designer\nLevel: intern\nSkills: Reaper, Wwise\nRed flags: none",
+   "Role: Mid-level legal editor\nLevel: mid\nSkills: Word, citations, Latin\nRed flags: none",
+   "Role: Drone pilot\nLevel: not stated\nSkills: Pix4D, Lightroom\nRed flags: none",
+   "Role: junior actuary\nLevel: junior\nSkills: R, statistics\nRed flags: none",
+   "Role: Senior compiler engineer\nLevel: senior\nSkills: LLVM, C++\nRed flags: none",
+   "Role: Call centre agent\nLevel: not stated\nSkills: Zendesk, fluent Spanish\nRed flags: breaks, including the toilet, deducted from pay",
+   "Role: E-commerce manager\nLevel: mid\nSkills: Shopify, Klaviyo\nRed flags: none",
+   "Role: Interpreter for sign language\nLevel: not stated\nSkills: sign language\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Shopify, Photoshop\nRed flags: unpaid",
+   "Role: Penetration tester, senior\nLevel: senior\nSkills: Burp Suite, Python, report writing\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 28
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931519359350204,
+    "margin": -3.17692756652832e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6884873956441879,
+    "margin": 0.031341493129730225,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6833753734827042,
+    "margin": 0.06576287746429443,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6836050897836685,
+    "margin": 0.06461483240127563,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6758317053318024,
+    "margin": 0.11800839006900787,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6936190873384476,
+    "margin": -0.0030385255813598633,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6775359064340591,
+    "margin": 0.10585302114486694,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.00017983358702622354
+   }
+  ]
+ }
+}

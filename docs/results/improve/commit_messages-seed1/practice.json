@@ -1,0 +1,2288 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9166666666666666,
+    "low": 0.8833333333333334,
+    "high": 0.95
+   },
+   "correct": {
+    "mean": 0.5,
+    "low": 0.3,
+    "high": 0.7
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.5,
+    "low": 0.3,
+    "high": 0.7
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.8,
+  "answers": [
+   "refactor: add onStop callback for timer",
+   "fix: lock account after 5 failed login attempts",
+   "docs: update contributing instructions",
+   "fix: add error check for empty file",
+   "refactor: rename function to area",
+   "fix: add MAX_UPLOAD_BYTES constant",
+   "docs: update dark mode theme styling",
+   "docs: update node version requirement",
+   "refactor: convert fahrenheit to celsius",
+   "fix: add verbose flag for debug",
+   "fix: cover sending mail twice",
+   "refactor: use context manager for database connection",
+   "refactor: use string interpolation for search term",
+   "refactor: use arrow function for togglePause method",
+   "docs: update readme with fastest way to start",
+   "test: cover leap day calculation",
+   "fix: add null terminator to buffer",
+   "refactor: rename Rect to Square",
+   "fix: cache weather data if available",
+   "fix: update backup script to use double quotes"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.8916666666666666,
+    "low": 0.8166666666666667,
+    "high": 0.95
+   },
+   "correct": {
+    "mean": 0.55,
+    "low": 0.35,
+    "high": 0.75
+   },
+   "format": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.65,
+    "low": 0.45,
+    "high": 0.85
+   },
+   "imperative": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 37.35,
+  "answers": [
+   "feat: add handle for timeout and cleanup",
+   "fix: lock account after 5 failed attempts",
+   "docs: update contributing instructions",
+   "test: handle empty file parsing",
+   "area: update function name and parameters",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "update: add dark theme color scheme",
+   "docs: update node version requirement",
+   "fix: use correct conversion for temperature",
+   "feat: add verbose flag to print requests",
+   "test: verify mailer does not send twice",
+   "fix: use context manager for database connection",
+   "fix: use correct placeholder for LIKE query",
+   "feat: add pause toggle key binding",
+   "docs: update start instructions",
+   "test: handle leap day correctly",
+   "fix: add null terminator to buf",
+   "feat: add square class to shapes",
+   "fix: handle cached weather data",
+   "fix: correct file path in backup script"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 3.509146809577942
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 2.6674357652664185
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.6759565770626068
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 2.1679278910160065
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.8244034200906754
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.7786872386932373
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.38105408847332
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 2.2821696996688843
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.2878188639879227
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.4246324002742767
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.9912209212779999
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.49142724275589
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.9636651873588562
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.4786973595619202
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.4350487142801285
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.9050916731357574
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.6969486996531487
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.9639310538768768
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.9520735368132591
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.9111686497926712
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 1.128336638212204
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.5507709383964539
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 1.6640070080757141
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.7601946219801903
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 1.0445539504289627
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.9334581047296524
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.7923248745501041
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.0457106083631516
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.8938954621553421
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.7001017704606056
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.7605801541358232
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.7099393457174301
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.7895689457654953
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.7345112152397633
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 1.0025380179286003
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.547377236187458
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.5682424977421761
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.6078814007341862
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.755593977868557
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.6701360009610653
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.8045969307422638
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.6842624098062515
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.6664606481790543
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.8322821706533432
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.6785060279071331
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.33007464930415154
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.3881319388747215
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.5936560556292534
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.3491409346461296
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.6490721702575684
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.47831120155751705
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.6316384365782142
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.7841858714818954
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.511998487636447
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.8325370252132416
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 1.0460676327347755
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.3827027380466461
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.7972926571965218
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.9339185487478971
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.3671969026327133
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.4854303300380707
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.8280184231698513
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.4845935022458434
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.10311253275722265
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.4378361254930496
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.3213056270033121
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.24063865654170513
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.40694715455174446
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.7891779541969299
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.21507458109408617
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.8626293800771236
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.5319636804051697
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.09219583682715893
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.3912828294560313
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.2994759106077254
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.4522712230682373
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.6251539997756481
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.45677634328603745
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.618224716745317
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.47511327266693115
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.3715915661305189
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.17747577046975493
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.5377705991268158
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.6488328501582146
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.3964739141520113
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.22596342954784632
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.49514078069478273
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.2516320161521435
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.23947574105113745
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.17729943990707397
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.18332930142059922
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.715614465996623
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.3548160679638386
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.15191038325428963
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.39753637835383415
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.23904233425855637
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.10911716613918543
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.4674665033817291
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.6110863629728556
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.05260882247239351
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.3545581940561533
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.4156232327222824
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.5231406558305025
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.5988572146743536
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.41335576213896275
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.6573089342564344
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.0567753822542727
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.5208632759749889
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.4482807833701372
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.22497009113430977
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.20762457931414247
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.2153939395211637
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.1612491700798273
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.3760366354836151
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.39347338303923607
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.5151325922925025
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.34136902273166925
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.35304976627230644
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.6509405402466655
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.1502402436453849
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.25147813162766397
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.6647018454968929
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.3737844116985798
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.33535044314339757
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.12182235438376665
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.1601826222613454
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.6003622701391578
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.17541519924998283
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.7606038469821215
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.3301347494125366
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.33323351852595806
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.4614795781672001
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.47945030499249697
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.6283768862485886
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.6876368056982756
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.2759296461008489
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.08380611706525087
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.10480541200377047
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.5715684089809656
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.38072213530540466
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.42850685864686966
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.38898812234401703
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.8736332394182682
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.6424536034464836
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.6876519192010164
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.19198206067085266
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9166666666666666,
+    "low": 0.8583333333333334,
+    "high": 0.9666666666666666
+   },
+   "correct": {
+    "mean": 0.6,
+    "low": 0.4,
+    "high": 0.8
+   },
+   "format": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.7,
+    "low": 0.5,
+    "high": 0.9
+   },
+   "imperative": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 37.85,
+  "answers": [
+   "fix: handle timeout correctly",
+   "fix: lock account after 5 failed attempts",
+   "docs: add missing setup command for contributing",
+   "test: add empty file parser test",
+   "refactor: rename area calculation function",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "update: use dark theme color scheme",
+   "docs: update node version requirement",
+   "fix: use correct conversion for temperature",
+   "feat: add verbose flag to print every request",
+   "test: verify mailer does not send twice",
+   "fix: use context manager for database connection",
+   "fix: use correct placeholder for LIKE query",
+   "fix: add pause toggle action",
+   "docs: update start instructions",
+   "test: handle leap day correctly",
+   "fix: add null terminator to buf",
+   "feat: add square class to shapes",
+   "fix: handle cached weather data correctly",
+   "fix: correct file path in backup script"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 25
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931479573249817,
+    "margin": -1.582503318786621e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6879702061414719,
+    "margin": 0.10439327359199524,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6827609539031982,
+    "margin": 0.2123769223690033,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6651256233453751,
+    "margin": 0.5712095201015472,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6241089403629303,
+    "margin": 1.450190782546997,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.650670126080513,
+    "margin": 0.8893680572509766,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6668877601623535,
+    "margin": 0.5322699546813965,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.05512651056051254
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.925,
+    "low": 0.8666666666666666,
+    "high": 0.975
+   },
+   "correct": {
+    "mean": 0.65,
+    "low": 0.45,
+    "high": 0.85
+   },
+   "format": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.75,
+    "low": 0.55,
+    "high": 0.9
+   },
+   "imperative": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 37.6,
+  "answers": [
+   "fix: handle timeout correctly",
+   "fix: lock account after 5 failed attempts",
+   "docs: update contributing instructions",
+   "test: handle empty file parsing",
+   "refactor: rename area calculation function",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "update: add dark theme color scheme",
+   "docs: update node version requirement",
+   "fix: use correct conversion for temperature",
+   "feat: add verbose flag to print every request",
+   "test: verify mailer does not send twice",
+   "fix: use context manager for database connection",
+   "fix: use correct placeholder for LIKE query",
+   "feat: add pause toggle key binding",
+   "docs: update start instructions",
+   "test: handle leap day correctly",
+   "fix: add null terminator to buf",
+   "feat: add square class to shapes",
+   "fix: handle cached weather data correctly",
+   "fix: correct file path in backup script"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 25
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931495368480682,
+    "margin": -1.582503318786621e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6892457157373428,
+    "margin": 0.02617204189300537,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6853429079055786,
+    "margin": 0.05290868878364563,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6710313260555267,
+    "margin": 0.14956487715244293,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6379951685667038,
+    "margin": 0.3818436861038208,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6587737053632736,
+    "margin": 0.23757106065750122,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6712601184844971,
+    "margin": 0.14754652976989746,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.0025358833372592926
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.975,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.85,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.85,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 39.2,
+  "answers": [
+   "refactor: update timer handle and add stop function",
+   "fix: lock account after 5 failed login attempts",
+   "docs: update contributing instructions",
+   "test: add empty file parsing test",
+   "refactor: rename area function",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "docs: add dark mode theme customization",
+   "docs: update node version requirement",
+   "fix: correct temperature conversion",
+   "feat: add verbose flag for printing every request",
+   "test: verify mailer does not send twice",
+   "refactor: use context manager for db connection",
+   "fix: correct LIKE pattern in search query",
+   "feat: add keydown handler for toggle pause",
+   "docs: update readme title",
+   "test: add leap day functionality",
+   "fix: add null terminator to buffer",
+   "refactor: update rectangle and square definitions",
+   "feat: add cache retrieval for weather",
+   "fix: correct path to backup directory"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.4189008856192231
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.8285169862210751
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.8375464894343168
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.3190596513450146
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.7005985286086798
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.31449747271835804
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.5480687282979488
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.44494108483195305
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.6677933298051357
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.6483658328652382
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.5738542340695858
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.4860098287463188
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.8224289258942008
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.6801708713173866
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.5814036605879664
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.5856473241001368
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.5592087022960186
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.7050251662731171
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.49079693341627717
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.3899567034095526
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.8435761258006096
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.911394402384758
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.3434076984412968
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.12424307508626953
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.3463230077177286
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.33462811447679996
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.638778259512037
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.17049656435847282
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.5443717362359166
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.670179944485426
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.352085136808455
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.7761403787881136
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.49783094075974077
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.5819369433447719
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.47018551360815763
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.7309137582778931
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.4562252638861537
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.449280071654357
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 1.0014373222365975
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 1.0838629603385925
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.29883638210594654
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.680041842861101
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.44110180180723546
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.544709999114275
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.6831882074475288
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.35482507571578026
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.6440620981156826
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.8877847418189049
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.6668282300233841
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.5352752092294395
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.38479408621788025
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.48239484266377985
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.5445802919566631
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.18819309072569013
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.9592882916331291
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.46492851432412863
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.22601213213056326
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.6180356414988637
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.3845356289530173
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 1.0635157600045204
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.7887185597792268
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.3431717366911471
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.545314030488953
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.2474281822796911
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.31367167457938194
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.49241951858857647
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.3289158344268799
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.37386902020080015
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.45551879599224776
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.4669793420471251
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.6206236332654953
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.7017331123352051
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.08615143597126007
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.37116384459659457
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.021358350233640522
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.15326439181808382
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.6448070146143436
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.5045866361178923
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.5904149450361729
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.3146974291303195
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.3576378474244848
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.2740342635952402
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.8085271194577217
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.17891929671168327
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 1.3182520344853401
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.3598047662526369
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.2537582851946354
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.25203993880859343
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.665425879182294
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.5494910763809457
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.6012942790985107
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.46919719874858856
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.2872222678270191
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.09962390665896237
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.40656815469264984
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.589092799462378
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.2629925792571157
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.48459616489708424
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.3163902424275875
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.35569059383124113
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.2925938462722115
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.18258202075958252
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.5828788299113512
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.17604062613099813
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.4421529293176718
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.4083236893930007
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.24302586080739275
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.4308821354061365
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.016467486508190632
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.3955589681863785
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.1316700985771604
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.5567195303738117
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.2397248328779824
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.16186699041281827
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.4142432864755392
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.21399464563000947
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.3427073657512665
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.06928049483394716
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.3207157189026475
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.0023182682489277795
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.28864540439099073
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.19252050516661257
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.43073755790828727
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.22225491283461452
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.20301011061383178
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.2415215028449893
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.04787140432745218
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.30791427567601204
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.35564621127559803
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.250176027577254
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.21508841382456012
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.15948665264295414
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.24177266284823418
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.3258806722733425
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.187980848364532
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.5157214812934399
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.15345880202949047
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.11429640148708131
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.11260322975431336
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.31129520386457443
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.521191522362642
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.11871983273886144
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.08278330091707176
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.0422401949763298
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.95,
+    "low": 0.8916666666666666,
+    "high": 0.9916666666666666
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 0.95
+   },
+   "format": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 0.95
+   },
+   "imperative": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.65,
+  "answers": [
+   "refactor: update timer handle and add stop function",
+   "fix: lock account after 5 failed login attempts",
+   "docs: update contributing instructions",
+   "test: add empty file parsing test",
+   "refactor: rename area function",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "add: dark mode theme adjustment",
+   "docs: update node version requirement",
+   "fix: correct temperature conversion",
+   "feat: add verbose flag for printing every request",
+   "test: verify mailer does not send twice",
+   "refactor: use context manager for db connection",
+   "fix: correct LIKE pattern in search query",
+   "feat: add key event for pause toggle",
+   "docs: update readme title",
+   "test: add leap day functionality",
+   "fix: add null terminator to buffer",
+   "refactor: update rectangle and square definitions",
+   "fix: correct cache retrieval in weather api",
+   "fix: correct script backup command"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 20
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931454241275787,
+    "margin": 3.4749507904052734e-05,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6825056970119476,
+    "margin": 0.21495044231414795,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6880106180906296,
+    "margin": 0.10394260287284851,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6769782155752182,
+    "margin": 0.32644838094711304,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6851141601800919,
+    "margin": 0.16513118147850037,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "kl": 0.00927901640534401
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9583333333333334,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.85,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.85,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "imperative": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.65,
+  "answers": [
+   "refactor: update timer handle and add stop function",
+   "fix: lock account after 5 failed login attempts",
+   "docs: update contributing instructions",
+   "test: add empty file parsing test",
+   "refactor: rename area function",
+   "fix: limit upload size to MAX_UPLOAD_BYTES",
+   "add: dark mode theme adjustment",
+   "docs: update node version requirement",
+   "fix: correct temperature conversion",
+   "feat: add verbose flag for printing every request",
+   "test: verify mailer does not send twice",
+   "refactor: use context manager for db connection",
+   "fix: correct LIKE pattern in search query",
+   "feat: add keydown handler for toggle pause",
+   "docs: update readme title",
+   "test: add leap day functionality",
+   "fix: add null terminator to buffer",
+   "refactor: update rectangle and square definitions",
+   "feat: add cache lookup for weather",
+   "fix: correct path to backup directory"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 20
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931419521570206,
+    "margin": 3.4749507904052734e-05,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6851403415203094,
+    "margin": 0.05377769470214844,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6892787218093872,
+    "margin": 0.02601829171180725,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6812963932752609,
+    "margin": 0.07956844568252563,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6851682215929031,
+    "margin": 0.05423429608345032,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "kl": 0.0005615513073280454
+   }
+  ]
+ }
+}

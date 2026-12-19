@@ -1,0 +1,2610 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9333333333333333,
+    "low": 0.9055555555555556,
+    "high": 0.961111111111111
+   },
+   "correct": {
+    "mean": 0.6,
+    "low": 0.43333333333333335,
+    "high": 0.7666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.6,
+    "low": 0.43333333333333335,
+    "high": 0.7666666666666667
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 40.6,
+  "answers": [
+   "refactor: calculate total with quantity",
+   "fix: handle escape key to close menu",
+   "docs: update limit value in api docs",
+   "test: cover slug dropping accents",
+   "refactor: rename function to read_field",
+   "refactor: add condition to check token expiration",
+   "refactor: add deactivate! method",
+   "docs: update uninstall instructions",
+   "test: cover empty queue pop",
+   "refactor: extract money function",
+   "fix: handle ConnectionError in retrying logic",
+   "docs: update language select option in Settings.vue",
+   "docs: update support response time",
+   "test: add item and reload in cart spec",
+   "refactor: simplify condition in parser",
+   "refactor: add limit and offset parameters to user API",
+   "refactor: adjust month index in date constructor",
+   "docs: update changelog with dark mode and faster search",
+   "test: add test for rounding half a cent up",
+   "refactor: rename class to Cache",
+   "refactor: add accept attribute to file input",
+   "refactor: increase client_max_body_size to 20m",
+   "docs: update setup instructions",
+   "test: cover wrong password rejection in login",
+   "refactor: rename send_welcome and send_bye to send_user",
+   "refactor: handle negative lives in Game.kt",
+   "refactor: export report to Pdf class",
+   "docs: update security contact email",
+   "test: cover tax calculation with different rates",
+   "refactor: handle no connection error better"
+  ],
+  "scores": [
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.95,
+    "low": 0.9166666666666666,
+    "high": 0.9777777777777777
+   },
+   "correct": {
+    "mean": 0.7333333333333333,
+    "low": 0.5666666666666667,
+    "high": 0.8666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 36.3,
+  "answers": [
+   "fix: adjust cart total calculation",
+   "fix: add escape key to close menu",
+   "docs: update limit value constraint",
+   "test: cover accent removal in slug",
+   "feat: add read_field function",
+   "fix: adjust token expiration check",
+   "feat: add deactivate! method for users",
+   "docs: add uninstall instructions",
+   "test: cover empty queue pop functionality",
+   "feat: convert numbers to formatted strings",
+   "fix: log retry for connection errors",
+   "feat: add language select component",
+   "docs: update support answer duration",
+   "test: ensure cart persists after reload",
+   "fix: add && to conditionals",
+   "feat: add limit and offset to user db query",
+   "fix: adjust date month index",
+   "feat: add dark mode and faster search",
+   "test: round half a cent up",
+   "feat: add cache class for storing and retrieving values",
+   "feat: add image accept to upload input",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: wrong password rejected",
+   "feat: accept user and template in send function",
+   "fix: adjust life check in game",
+   "feat: add pdf export functionality",
+   "docs: update security contact info",
+   "test: add tax rate parameter to test",
+   "fix: handle no connection error when getting db connection"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.6666666666666666,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 3.9092825055122375
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 2.8206925988197327
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 2.0387176275253296
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.982585221529007
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.5280647575855255
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.842945858836174
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.5379486083984375
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.3357456475496292
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.9296584650874138
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.5371299982070923
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.4665387868881226
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.249404415488243
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.4484081119298935
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.0489511266350746
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.0708242803812027
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.8251119367778301
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 1.281473457813263
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.8510673642158508
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 1.106880784034729
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.8174538984894753
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 1.301497146487236
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.8979557454586029
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 1.5986626371741295
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 1.259277105331421
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.6991859078407288
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.8575105890631676
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.7253418564796448
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.7793223559856415
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.6151947975158691
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 1.0611677020788193
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.8188350722193718
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 1.0325477048754692
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.6597784757614136
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 1.1191595867276192
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.7251323163509369
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.5750245898962021
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 1.1346864849328995
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.5764618590474129
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.6856730878353119
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.6818305775523186
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.5712841525673866
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.32725414633750916
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.5519780069589615
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.4174445178359747
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.7152833268046379
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.7335016094148159
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.8124724254012108
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.23461593315005302
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.28365548700094223
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 1.0164244323968887
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.3970286026597023
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.46068012341856956
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.631965097039938
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.7863479629158974
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.21755102090537548
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.401894461363554
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 1.0931991562247276
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.8114656107500196
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 1.4129278883337975
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.7597018405795097
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.814260721206665
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.6726014947053045
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.5385858304798603
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.56852151080966
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.6127001233398914
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.6670764982700348
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.3416825085878372
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.5742422882467508
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.6927469819784164
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.6424648948013783
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.5610239058732986
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.7853382062166929
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.28899208828806877
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.2683867681771517
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.33446745201945305
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.4894091933965683
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.23806677386164665
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.4031275101006031
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.4098432920873165
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.9661634415388107
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.4195859469473362
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.37090382911264896
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.4136116411536932
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.318086015060544
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.6169577911496162
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.3285585939884186
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.37318067625164986
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.3151386808604002
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.3663322478532791
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.510944414883852
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.2568768607452512
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.5951998550444841
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.6483227740973234
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.33362818509340286
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.25510258227586746
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.3363767620176077
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.29049940034747124
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.2934897504746914
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.7189471730962396
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.7872179988771677
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.21282707899808884
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.0946306949481368
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.4103343249298632
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.3645053170621395
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.3456637393683195
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.13673771172761917
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.31749497912824154
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.15755080804228783
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.5551531370729208
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.3326202556490898
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.6107774116098881
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.22635262249968946
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.3366682380437851
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.5020526573061943
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.3148652398958802
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.04840606637299061
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.222576885484159
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.4168182462453842
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.6462560333311558
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.6052117422223091
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.5487173870205879
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.2509819255210459
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.31985772028565407
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.1437153685837984
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.4134700964204967
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.4559913417324424
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.3394215703010559
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.6110231727361679
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.2823138516396284
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.19843240268528461
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.3102959580719471
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.6459978520870209
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.7324454262852669
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.4393128901720047
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.4509565830230713
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.355486162006855
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.5935370959341526
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.19996053539216518
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.4404376223683357
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.29493656009435654
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.41498246043920517
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.38026314228773117
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.12614053674042225
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.3932344503700733
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.11769657302647829
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.2584876511245966
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.14614851120859385
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.24022804386913776
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.11615530913695693
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.5171493422240019
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.5587819889187813
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.6202292051166296
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.18308706680545583
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.9718040898442268
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.7500154105946422
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.27273212908767164
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.27517260517925024
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.4810125045478344
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.505884874612093
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.06136400252580643
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9277777777777777,
+    "low": 0.8833333333333333,
+    "high": 0.9666666666666667
+   },
+   "correct": {
+    "mean": 0.6666666666666666,
+    "low": 0.5,
+    "high": 0.8333333333333334
+   },
+   "format": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.7,
+    "low": 0.5333333333333333,
+    "high": 0.8666666666666667
+   },
+   "imperative": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 36.53333333333333,
+  "answers": [
+   "fix: adjust cart total calculation",
+   "fix: add escape key to close menu",
+   "docs: update limit value constraint",
+   "test: cover slug dropping accents",
+   "feat: add read_field function",
+   "fix: adjust token expiration check",
+   "fix: add deactivate! method for user model",
+   "docs: add uninstall instructions",
+   "test: cover empty queue pop functionality",
+   "feat: convert numbers to formatted strings",
+   "fix: log retry for connection errors",
+   "update: add language select component",
+   "docs: update support answer duration",
+   "test: ensure cart persists after reload",
+   "fix: handle all conditions in parser",
+   "feat: add limit and offset to user list",
+   "fix: adjust date month index",
+   "feat: add dark mode and faster search",
+   "test: round half a cent up",
+   "feat: add cache class with get and set methods",
+   "feat: add accept attribute to file input",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: wrong password rejected",
+   "feat: accept user and template in send function",
+   "fix: adjust lives check in Game.kt",
+   "feat: add pdf export functionality",
+   "docs: update security contact info",
+   "test: add tax rate parameter to test",
+   "fix: handle no connection error when getting db connection"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.6666666666666666,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 26
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931462585926056,
+    "margin": 1.8537044525146484e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.689473956823349,
+    "margin": 0.07367855310440063,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6897758692502975,
+    "margin": 0.06791144609451294,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6784384846687317,
+    "margin": 0.29994717240333557,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6765047460794449,
+    "margin": 0.34572964906692505,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6927825659513474,
+    "margin": 0.015567362308502197,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6622441112995148,
+    "margin": 0.6312460899353027,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.013318745419383049
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.95,
+    "low": 0.9166666666666666,
+    "high": 0.9777777777777777
+   },
+   "correct": {
+    "mean": 0.7333333333333333,
+    "low": 0.5666666666666667,
+    "high": 0.8666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9333333333333333,
+    "low": 0.8333333333333334,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 36.6,
+  "answers": [
+   "fix: adjust cart total calculation",
+   "fix: add escape key to close menu",
+   "docs: update limit value constraint",
+   "test: cover accent removal in slug",
+   "feat: add read_field function",
+   "fix: adjust token expiration check",
+   "feat: add deactivate! method for users",
+   "docs: add uninstall instructions",
+   "test: cover empty queue pop functionality",
+   "feat: convert numbers to formatted strings",
+   "fix: log retry for connection errors",
+   "feat: add language select component",
+   "docs: update support answer duration",
+   "test: ensure cart persists after reload",
+   "fix: handle all conditions in parser",
+   "feat: add limit and offset to user db query",
+   "fix: adjust date month index",
+   "feat: add dark mode and faster search",
+   "test: round half a cent up",
+   "feat: add cache class for storing and retrieving values",
+   "feat: add image accept to upload input",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: wrong password rejected",
+   "feat: accept user and template in send function",
+   "fix: adjust life check in game",
+   "feat: add pdf export functionality",
+   "docs: update security contact info",
+   "test: add tax rate parameter to test",
+   "fix: handle no connection error when getting db connection"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.6666666666666666,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 26
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931443959474564,
+    "margin": 1.8537044525146484e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6904170364141464,
+    "margin": 0.018240243196487427,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6906631141901016,
+    "margin": 0.01665419340133667,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6822336912155151,
+    "margin": 0.07383885979652405,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6801661103963852,
+    "margin": 0.08909371495246887,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6928767710924149,
+    "margin": 0.0035601258277893066,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.667729914188385,
+    "margin": 0.1723790168762207,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "kl": 0.0008776878239586949
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9722222222222222,
+    "low": 0.95,
+    "high": 0.9944444444444444
+   },
+   "correct": {
+    "mean": 0.8333333333333334,
+    "low": 0.7,
+    "high": 0.9666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.13333333333333,
+  "answers": [
+   "fix: correct total calculation for items with quantity",
+   "fix: handle escape key to close menu",
+   "docs: update limit value range",
+   "test: add test for slug dropping accents",
+   "feat: add field reader function",
+   "fix: correct token expiration check",
+   "feat: add deactivate method for users",
+   "docs: clarify how to uninstall tool",
+   "test: add test for empty queue pop",
+   "refactor: use money formatter for numbers",
+   "fix: log retry for connection errors",
+   "feat: add language selection to settings",
+   "docs: update support response time",
+   "test: add reload functionality test",
+   "fix: fix run() condition in parser",
+   "feat: add pagination to user api",
+   "fix: adjust date parsing for month indexing",
+   "docs: update changelog with dark mode and faster search",
+   "test: add rounding test for price",
+   "refactor: rename cache class to cache",
+   "feat: add multiple file input for upload",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: add test for rejected login with wrong password",
+   "feat: add send function for sending emails",
+   "fix: adjust life count check in game",
+   "feat: add pdf export functionality",
+   "docs: clarify how to report security issues",
+   "test: add test for tax calculation",
+   "fix: handle no connection error correctly"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.6083077696966939
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.9912161454558372
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.6473932564258575
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.8984326915815473
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.7430543787777424
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.8886429916601628
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.383758120238781
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.5511839836835861
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.4163889531046152
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.5736965518444777
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.470174677670002
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.0082359053194523
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.04644213616848
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.85143181681633
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.5391452647745609
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.5029973108321428
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.7831097394227982
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.6168512008152902
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.7110672369599342
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.9298048280179501
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.6823782613500953
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.9485777094960213
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.7773585580289364
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.7780254920944571
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.2863645926117897
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.6268562972545624
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.654954619705677
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.093922208994627
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.342454943805933
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.24254212342202663
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 1.1214563362300396
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.5382902398705482
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.7980099702253938
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.6762597039341927
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.2601453303359449
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.8138850890100002
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.4016426559537649
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.3724358007311821
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.7344683613628149
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.37591195246204734
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.610870473086834
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.6024689674377441
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.439422357827425
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.7541058212518692
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.49018509685993195
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.3874269351363182
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 1.0202416852116585
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.2440113965421915
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.3610619604587555
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.5635994786862284
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.9673590175807476
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.3899441063404083
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.23618944827467203
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.4707913137972355
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.520105954259634
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.8598846234381199
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.8264595506479964
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.7304736748337746
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.9947767853736877
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.4530527403112501
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.43997442722320557
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.43648334784666076
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.5628300488460809
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.46949492988642305
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.7612066715955734
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.3686000593006611
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.4360806494951248
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.5838691629469395
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.5755493827164173
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.4741617739200592
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.5154695063829422
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.4341406524181366
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.18970831856131554
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.7817009910941124
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.5309743229299784
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.38804782927036285
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.44002585113048553
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.39176905155181885
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.7049286365509033
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.39620380848646164
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.25263800472021103
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.22326411306858063
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.44018114591017365
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.23479348281398416
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.48225404880940914
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 1.0048161782324314
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.3909709881991148
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.5429695397615433
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.25935989059507847
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.12251514475792646
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.17007560096681118
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.39475330896675587
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.4115939461044036
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.6565867532044649
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.4184012748301029
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.38956354558467865
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.26637533702887595
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.6411613114178181
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.6683387458324432
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.5001043565571308
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.3866816982626915
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.2453559571877122
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.1443046983331442
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.36646800115704536
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.5638118293136358
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.18811555349384435
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.39426252245903015
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.3920036591589451
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.22921304032206535
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.459872841835022
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.222813684027642
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.21555538475513458
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.15167199820280075
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.28447881527245045
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.2006282436195761
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.21781651058699936
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.3426382476463914
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.07684328686445951
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.2612566244788468
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.26036813110113144
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.33358484134078026
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.18264594860374928
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.14343920722603798
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.41813028790056705
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.07815101277083158
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.3502133786678314
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.3887011455371976
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.3301841411739588
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.16800057818181813
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.2775358408689499
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.5012602135539055
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.6912893354892731
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.30744722858071327
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.9546272680163383
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.6222369223833084
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.4349842593073845
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.05164821256767027
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.18508704379200935
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.3969841120779165
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.6779870432801545
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.26058881645440124
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.18685196014121175
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.4093602239154279
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.477784629445523
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.17045787465758622
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.24728946015238762
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.3612011596560478
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.12783718976425007
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.26318569434806705
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.25666301138699055
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.246022526640445
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.3679946606862359
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.22283431608229876
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.6964745819568634
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.19466506876051426
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.3075736495666206
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.26071337796747684
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.013067172840237617
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9666666666666667,
+    "low": 0.9444444444444444,
+    "high": 0.9888888888888889
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9333333333333333
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.8333333333333334,
+    "low": 0.7,
+    "high": 0.9333333333333333
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.0,
+  "answers": [
+   "fix: correct total calculation for cart",
+   "fix: handle escape key to close menu",
+   "docs: update limit value range",
+   "test: add test for slug dropping accents",
+   "feat: add field reader function",
+   "fix: correct token expiration check",
+   "feat: add deactivate method for users",
+   "docs: clarify how to uninstall tool",
+   "test: add test for empty queue pop",
+   "refactor: use money formatter for numbers",
+   "fix: log retry for connection errors",
+   "feat: add language selection to settings",
+   "docs: update support response time",
+   "test: add reload functionality to cart",
+   "fix: fix run() condition in parser",
+   "feat: add pagination to user list",
+   "fix: adjust date constructor month indexing",
+   "docs: update changelog with dark mode and faster search",
+   "test: add rounding test for price",
+   "feat: add cache class for storing and retrieving data",
+   "feat: add multiple file input for upload",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: add test for rejected login with wrong password",
+   "feat: add send function for sending emails",
+   "fix: adjust life count check in Game",
+   "feat: add pdf export functionality",
+   "docs: update security contact info",
+   "test: add test for tax calculation",
+   "fix: handle no connection error correctly"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 31
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931464225053787,
+    "margin": 1.4603137969970703e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6903204619884491,
+    "margin": 0.05667686462402344,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6871690899133682,
+    "margin": 0.12048780918121338,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6771002113819122,
+    "margin": 0.3277114927768707,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6731659471988678,
+    "margin": 0.40747785568237305,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6673789769411087,
+    "margin": 0.5419976711273193,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6598457396030426,
+    "margin": 0.6819047331809998,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6642188827196758,
+    "margin": 0.5877556403477986,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "kl": 0.01776447333395481
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9722222222222222,
+    "low": 0.95,
+    "high": 0.9944444444444444
+   },
+   "correct": {
+    "mean": 0.8333333333333334,
+    "low": 0.7,
+    "high": 0.9666666666666667
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "type": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "imperative": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_full_stop": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 38.13333333333333,
+  "answers": [
+   "fix: correct total calculation for items with quantity",
+   "fix: handle escape key to close menu",
+   "docs: update limit value range",
+   "test: add test for slug dropping accents",
+   "feat: add field reader function",
+   "fix: correct token expiration check",
+   "feat: add deactivate method for users",
+   "docs: clarify how to uninstall tool",
+   "test: add test for empty queue pop",
+   "refactor: use money formatter for numbers",
+   "fix: log retry for connection errors",
+   "feat: add language selection to settings",
+   "docs: update support response time",
+   "test: add reload functionality test",
+   "fix: fix run() condition in parser",
+   "feat: add pagination to user api",
+   "fix: adjust date parsing for month indexing",
+   "docs: update changelog with dark mode and faster search",
+   "test: add rounding test for price",
+   "refactor: rename cache class to cache",
+   "feat: add multiple file input for upload",
+   "fix: increase client max body size",
+   "docs: update npm start instructions",
+   "test: add test for rejected login with wrong password",
+   "feat: add send function for sending emails",
+   "fix: adjust life count check in game",
+   "feat: add pdf export functionality",
+   "docs: clarify how to report security issues",
+   "test: add test for tax calculation",
+   "fix: handle no connection error correctly"
+  ],
+  "scores": [
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   0.8333333333333334,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 31
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931449919939041,
+    "margin": 1.4603137969970703e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.691035196185112,
+    "margin": 0.014106124639511108,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6888424903154373,
+    "margin": 0.028868496417999268,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6811103522777557,
+    "margin": 0.08150839805603027,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6775618642568588,
+    "margin": 0.10547488927841187,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6728093475103378,
+    "margin": 0.1409546136856079,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6680610030889511,
+    "margin": 0.17013609409332275,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6727395455042522,
+    "margin": 0.13750563065210977,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "kl": 0.0012259645154699683
+   }
+  ]
+ }
+}

@@ -1,13 +1,82 @@
 # Results
 
-Six comparison runs, a cause experiment and one full round on 2026-12-18 and 19, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
-corrections are simulated. Each trained model gets only the short prompt.
+All runs on 2026-12-18 and 19, on Kaggle T4 GPUs. Student: Qwen2.5-1.5B-Instruct. All
+corrections are simulated.
+
+## Final result: the recipe the app uses
+
+50 corrections, about 125 to 300 examples from the teacher, then SFT. The model and the
+baseline get the same prompt, with the rules and five corrections. Average of two seeds on
+30 new examples per task, which were opened once, after the recipe was chosen.
+
+| Task | Prompt only | Trained | Gain in points (95% interval) | Fully correct | Verdict |
+|---|---|---|---|---|---|
+| Commit messages | 92.5% | 98.3% | **+5.8** (+2.5 to +8.9) | 55% to 90% | better |
+| Job posts | 91.0% | 95.7% | **+4.7** (+2.0 to +7.7) | 65% to 78% | better |
+| Email to JSON | 92.3% | 95.0% | +2.7 (-1.0 to +6.3) | 67% to 75% | unclear |
+| Support replies | 93.3% | 94.5% | +1.2 (-2.1 to +4.8) | 57% to 62% | unclear |
+| Explanations | 94.7% | 95.3% | +0.7 (-1.7 to +3.0) | 75% to 77% | unclear |
+| **All 150 examples** | 92.8% | 95.8% | **+3.0** (+1.6 to +4.4) | | better |
+
+**Training is better overall, and clearly better on two tasks of five.** On the other three
+the gain is too small to prove with 30 examples.
+
+### How the recipe was chosen
+
+Seven versions were compared on the practice sets. The rule was fixed first: the best
+average wins, and only then are the final sets opened. The choice was
+[committed](improve/) before the final results.
+
+| Version | Practice | Final |
+|---|---|---|
+| Prompt only | 93.9% | 92.8% |
+| Short prompt, SFT | 95.3% | 95.8% |
+| Short prompt, SFT + DPO, original settings | 95.0% | 94.7% |
+| Short prompt, SFT + gentle DPO | 95.9% | 95.5% |
+| **Long prompt, SFT (chosen)** | **96.4%** | **95.8%** |
+| Long prompt, SFT + DPO, original settings | 96.3% | 95.8% |
+| Long prompt, SFT + gentle DPO | 96.4% | 95.9% |
+
+- **The long prompt's lead did not hold.** On the final sets a short prompt does equally
+  well. The long one stays because the rule said so. It also keeps the app simple: every
+  version gets the same prompt, so a new correction works at once for all of them.
+- **DPO adds nothing on average.** Here it ran only on mistakes that the trained model still
+  made, with gentler settings too. It no longer does harm, but it is not worth its time.
+- The winner led by less than 0.1 points on practice, so it is one of several equal recipes.
+- The rule was changed once, after 4 of 10 runs and before any final result was read: when
+  there are too few mistakes for DPO, the run counts with its SFT score.
+
+Repeat it with `python -m evaluation.choose docs/results/improve --final`.
+
+### The same recipe in the app's own job
+
+The app's training job ran once more on the 24 corrections and 226 teacher examples of the
+[earlier round](#a-full-round-in-the-real-app). Unlike the experiment, which kept 40% of the
+teacher's examples for DPO, it trains on all of them. Tested on the same 40 emails, with the
+compressed model the laptop uses:
+
+| Version | Score | Fully correct |
+|---|---|---|
+| Prompt only | 93.0% | 27 of 40 |
+| First recipe that went live | 96.5% | 34 of 40 |
+| Current recipe | 97.0% | 34 of 40 |
+
+The gain over the prompt is 4.0 points (+0.5 to +8.0), and the gate passed it. It cannot be
+told apart from the earlier recipe. These 40 emails are a practice set. The job took 18
+minutes on Kaggle, plus the time it waited for a free GPU.
+[Raw data](app_recipe_round.json)
+
+# Earlier experiments
+
+Six comparison runs, a cause experiment and one full round led to the recipe above. In these,
+each trained model gets only the short prompt, and no teacher examples unless stated. The
+tests are the older, smaller sets.
 
 ![Email to JSON, seed 1](email_json_seed1.svg)
 
 ![Support replies, seed 0](support_replies_seed0.svg)
 
-## Summary
+## Earlier summary
 
 Best score of the prompt with rules and five examples, against SFT on 100 corrections:
 
@@ -19,8 +88,8 @@ Best score of the prompt with rules and five examples, against SFT on 100 correc
 | Job posts | 92% | 86% | no clear difference, prompt ahead |
 | Explanations | 99% | 97% | no clear difference |
 
-**A good prompt with five examples is hard to beat.** Training clearly wins on one task of
-five. It reaches the same level on most others with a much shorter prompt.
+**A good prompt with five examples is hard to beat.** Here training clearly wins on one task
+of five.
 
 ## What they show
 
@@ -67,8 +136,8 @@ rejected answer has an invented name, such as "Customer", and the right one has 
 seems to learn "avoid names" instead of "avoid invented names". The KL limit did not catch
 this: KL stayed below 0.1. Only the test on held-out examples did.
 
-DPO was tried with one setting (beta 0.1, learning rate 2e-5, one pass). A gentler setting
-might work, and it was not tested.
+This was one setting (beta 0.1, learning rate 2e-5, one pass), on mistakes from before SFT.
+The later experiment above tried a gentler one on newer mistakes: no harm, and no gain.
 
 ## A full round in the real app
 
@@ -98,8 +167,8 @@ are harder than average. More feedback makes it more reliable.
 ## Limits
 
 - Simulated corrections come from templates. One author wrote them and the test examples.
-- The email runs use two seeds, the support run one. With 30 to 40 test examples, small
-  differences mean little.
+- The final result uses two seeds per task. With 30 test examples, small differences mean
+  little. The interval covers the choice of examples, not the luck of a training run.
 - Many comparisons were made, so one or two "clear" results can be luck.
 - Support replies are scored by style rules, not by how helpful or true they are.
 - **The support scorer was corrected after seeing the results.** It had ignored replies

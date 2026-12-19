@@ -46,7 +46,8 @@ of answers, which is what DPO uses.
 
 **What happened in this project?** DPO made versions 15 to 20 points worse, while KL stayed
 low. Many rejected answers had an invented name where the right answer had none, and the
-model learned to leave names out. See the [results](../results/README.md).
+model learned to leave names out. A gentler DPO, run only on mistakes that remained after SFT,
+did no harm but did not raise the average. See the [results](../results/README.md).
 
 **What else goes wrong with DPO?** It can favour longer answers, because people often
 do, and it can lower the probability of both answers while still widening the

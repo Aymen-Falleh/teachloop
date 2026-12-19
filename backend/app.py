@@ -122,7 +122,7 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
             answer = ""
             live = store.live_version(task_id)
             # Every message stands alone: a task turns one input into one answer.
-            prompt = task_messages(rounds.prompt_task(task_id, live), body.text, with_rules=True)
+            prompt = task_messages(rounds.prompt_task(task_id), body.text, with_rules=True)
             try:
                 async with router.use(as_version(live)) as server:
                     async for token in stream_tokens(server.url, prompt):

@@ -11,26 +11,26 @@ from evaluation.prompts import task_messages
 from kaggle_jobs.laptop_model import LLAMA_CPP, answer_all, laptop_command
 from kaggle_jobs.models import JUDGE, STUDENT, free_memory, load, require_gpu
 from trainer.data import Pair
-from trainer.train import DriftLimitExceeded, RoundConfig, run_round
+from trainer.train import RoundConfig, run_round
 
-# SFT only. On real app data DPO made the new version 15 to 20 points worse, see
-# docs/results/README.md. Set dpo_epochs to 1 to turn it on again.
-ROUND = RoundConfig(dpo_epochs=0)
+# The recipe chosen in docs/results: plain SFT, with the prompt the chat also uses.
+ROUND = RoundConfig(max_length=2048, dpo_epochs=0)
 
 
 def train(model, tokenizer, data: dict, config: RoundConfig, adapter: Path, log) -> None:
-    """Train on the approved pairs and save the adapter.
-
-    Prompts are short: the chat leaves out the rules and examples a version has learned.
-    """
+    """Train on the approved pairs and save the adapter."""
+    task = data["task"]
+    # A correction shown in the prompt would give its own answer away.
+    shown = {example["input"] for example in task["examples"]}
     pairs = [
         Pair(
-            task_messages(data["task"], p["input"], with_rules=False),
-            p["chosen"],
-            p["rejected"],
-            p["source"],
+            task_messages(task, row["input"], with_rules=True),
+            row["chosen"],
+            row["rejected"],
+            row["source"],
         )
-        for p in data["train"]
+        for row in data["train"]
+        if row["input"] not in shown
     ]
     run_round(model, tokenizer, pairs, config, log).save_pretrained(adapter)
 
@@ -62,10 +62,15 @@ def main(project: Path, output: Path) -> None:
             encoding="utf-8",
         )
 
+    heldout = data["heldout"]
     model, tokenizer = load(STUDENT)
+    judge = judge_tokenizer = None
+    if needs_judge(heldout):
+        judge, judge_tokenizer = load(JUDGE, device=1)
+
     try:
         train(model, tokenizer, data, ROUND, Path("/tmp/adapter"), training_log.append)
-    except (DriftLimitExceeded, ValueError) as error:
+    except ValueError as error:
         save({"stopped": str(error)})
         return
     del model
@@ -73,11 +78,9 @@ def main(project: Path, output: Path) -> None:
 
     target = output / "adapter.gguf"
     convert(Path("/tmp/adapter"), target)
-    heldout = data["heldout"]
-    prompts = [task_messages(data["task"], e["input"], with_rules=False) for e in heldout]
+    prompts = [task_messages(data["task"], e["input"], with_rules=True) for e in heldout]
     answers = answer_all(laptop_command(Path("/tmp/laptop")), target, prompts)
 
-    judge, judge_tokenizer = load(JUDGE) if needs_judge(heldout) else (None, None)
     scores = {
         name: score_answers(judge, judge_tokenizer, data["task"], heldout, version_answers)
         for name, version_answers in (

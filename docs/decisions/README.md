@@ -53,17 +53,22 @@ would add work without solving a problem we have.
 It listens on this computer only and refuses requests from other websites. It
 must not be exposed to a network without adding one.
 
-## 9. Corrections are shown as examples until a version has learned them
+## 9. Every version sees the rules and the latest corrections
 
 Experiments showed that rules with five worked examples get 92% on emails, against 80%
-for rules alone. So corrections help from the next message on. A trained version leaves
-out what it has learned, and its prompt is short again.
+for rules alone. So corrections help from the next message on.
+
+Trained versions once left out what they had learned. Now they are trained and used with the
+same long prompt. It won on the practice sets and tied with the short one on the final sets.
+It is also simpler: the app no longer tracks what each version has learned. The cost is a
+slower first answer after a change, 18.5 against 4.7 seconds on the laptop.
 
 ## 10. App rounds use SFT only
 
-DPO was the original plan. Measured on real app data, it made new versions 15 to 20 points
-worse, while SFT on the same data beat the prompt. The DPO code stays, tested and off by
-default (`ROUND` in `kaggle_jobs/teach_round.py`).
+DPO was the original plan. On real app data it first made new versions 15 to 20 points worse.
+Run only on mistakes that remain after SFT, with gentler settings, it changed the average by
+0.1 points. That does not pay for a second training step. The DPO code stays, tested and
+off by default (`ROUND` in `kaggle_jobs/teach_round.py`).
 
 The KL limit only runs during DPO, so it plays no part in SFT rounds. The held-out test is
 what keeps a bad version out.
@@ -73,7 +78,7 @@ what keeps a bad version out.
 The first test sets were read while looking for mistakes, so results on them could flatter
 any later change. They now serve as practice sets. A new final set per task was written and
 committed before the next experiments, and the rule for choosing a recipe was committed
-before any final result was read.
+before any final result was read. They have now been read, so the next change needs new ones.
 
 ## 12. An editor's desk, without a component library
 
