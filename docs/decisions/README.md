@@ -67,3 +67,16 @@ default (`ROUND` in `kaggle_jobs/teach_round.py`).
 
 The KL limit only runs during DPO, so it plays no part in SFT rounds. The held-out test is
 what keeps a bad version out.
+
+## 11. Final test sets that are read once
+
+The first test sets were read while looking for mistakes, so results on them could flatter
+any later change. They now serve as practice sets. A new final set per task was written and
+committed before the next experiments, and the rule for choosing a recipe was committed
+before any final result was read.
+
+## 12. An editor's desk, without a component library
+
+The redesign follows from what the app does: red strikes words out, blue writes new ones in.
+The app has few controls, and CSS covers its one animation, so a component kit or a motion
+library would only add weight.
