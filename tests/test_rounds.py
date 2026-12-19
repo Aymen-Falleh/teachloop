@@ -173,21 +173,19 @@ def test_round_must_beat_what_the_user_gets_today(tmp_path):
             assert all(e["current"].startswith(expected) for e in data["heldout"])
 
 
-def test_corrections_are_shown_until_a_version_has_learned_them(tmp_path):
+def test_every_version_sees_the_rules_and_latest_corrections(tmp_path):
     jobs = FakeJobs()
     jobs.state = "complete"
     with open_app(tmp_path, jobs) as client:
         task_id = teach(client)
         url = f"/api/tasks/{task_id}"
-
-        def correct(text, rule=None):
-            body = {"answer": f"right {text}", "rule": rule}
-            client.post(f"/api/messages/{ask(client, task_id, text)['id']}/correction", json=body)
+        body = {"answer": "right email 25", "rule": "Be brief."}
+        message = ask(client, task_id, "email 25")  # pair 26, so it is for training
+        client.post(f"/api/messages/{message['id']}/correction", json=body)
 
         def prompt():
             return json.loads(ask(client, task_id, "question")["prompt"])
 
-        correct("email 25", "Be brief.")  # pair 26, so it is for training
         heldout = {p["input"] for p in split_pairs(client.get(f"{url}/pairs").json())[1]}
         before = prompt()
         shown = [m["content"] for m in before if m["role"] == "user"][:-1]
@@ -197,19 +195,12 @@ def test_corrections_are_shown_until_a_version_has_learned_them(tmp_path):
         assert "Be brief." in before[0]["content"]
 
         client.post(f"{url}/rounds")
-        version = wait_for(client, task_id, "live")
-        assert [m["content"] for m in prompt()] == ["Extract the details.", "question"]
-        assert client.get(url).json()["learned_rules"] == ["Be brief."]
-
-        correct("email 26", "Use JSON.")
-        after = prompt()
-        assert [m["content"] for m in after[1:]] == ["email 26", "right email 26", "question"]
-        assert "Use JSON." in after[0]["content"] and "Be brief." not in after[0]["content"]
-
-        client.post(f"{url}/rollback", json={"version_id": None})
-        assert "Be brief." in prompt()[0]["content"], "the original model has learned nothing"
-        client.post(f"{url}/rollback", json={"version_id": version["id"]})
-        assert "Be brief." not in prompt()[0]["content"]
+        wait_for(client, task_id, "live")
+        assert prompt() == before
+        # Training and the test use exactly the prompt that the chat uses.
+        sent = jobs.submitted[0][1]["task"]
+        assert [e["input"] for e in sent["examples"]] == shown
+        assert sent["rules"] == ["Be brief."]
 
 
 def test_very_long_corrections_are_not_shown(tmp_path):
