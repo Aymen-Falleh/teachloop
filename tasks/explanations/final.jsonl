@@ -1,0 +1,30 @@
+{"input": "What is a proxy server?", "expected": {"topic": ["request", "between", "behalf"]}}
+{"input": "How does Wi-Fi work?", "expected": {"topic": ["radio", "wave", "signal"]}}
+{"input": "What is a regular expression?", "expected": {"topic": ["pattern"]}}
+{"input": "What does it mean to hash a password?", "expected": {"topic": ["password"]}}
+{"input": "What is an event loop?", "expected": {"topic": ["event", "task"]}}
+{"input": "What is a foreign key in a database?", "expected": {"topic": ["table"]}}
+{"input": "Why do we use HTTPS instead of HTTP?", "expected": {"topic": ["secure", "encrypt", "private", "safe"]}}
+{"input": "What is a semaphore?", "expected": {"topic": ["limit", "access", "wait"]}}
+{"input": "How does a search engine rank pages?", "expected": {"topic": ["page", "search"]}}
+{"input": "What is transfer learning?", "expected": {"topic": ["learn", "task"]}}
+{"input": "What is an embedding in machine learning?", "expected": {"topic": ["number", "mean", "similar"]}}
+{"input": "What is dependency injection?", "expected": {"topic": ["need", "depend", "give"]}}
+{"input": "What does idempotent mean?", "expected": {"topic": ["same", "once", "again"]}}
+{"input": "What is a content delivery network?", "expected": {"topic": ["server", "close", "near"]}}
+{"input": "What is a kernel in an operating system?", "expected": {"topic": ["hardware", "program", "system"]}}
+{"input": "How does a QR code store information?", "expected": {"topic": ["square", "pattern", "black"]}}
+{"input": "What is pagination?", "expected": {"topic": ["page"]}}
+{"input": "What is a mutex?", "expected": {"topic": ["one", "lock"]}}
+{"input": "What is gradient descent?", "expected": {"topic": ["step", "down", "error", "mistake"]}}
+{"input": "What is a token in a language model?", "expected": {"topic": ["word", "text", "piece"]}}
+{"input": "What is rate limiting?", "expected": {"topic": ["request", "many", "limit"]}}
+{"input": "What is a design pattern in software?", "expected": {"topic": ["problem", "solution"]}}
+{"input": "Why does floating point arithmetic give odd results?", "expected": {"topic": ["number", "round", "exact", "precis"]}}
+{"input": "What is a monolith in software architecture?", "expected": {"topic": ["one", "single"]}}
+{"input": "What is a data warehouse?", "expected": {"topic": ["data"]}}
+{"input": "What does SSH do?", "expected": {"topic": ["computer", "secure", "remote"]}}
+{"input": "What is a heat map?", "expected": {"topic": ["color", "colour"]}}
+{"input": "What is cross-validation?", "expected": {"topic": ["test", "data"]}}
+{"input": "What is an environment variable?", "expected": {"topic": ["setting", "value", "program"]}}
+{"input": "What is a bloom filter?", "expected": {"topic": ["maybe", "might", "definitely", "possibly", "probab"]}}

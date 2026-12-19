@@ -1,0 +1,30 @@
+{"input": "My bookshelf came without the back panel. Order 10482. Agnes", "expected": {"name": "Agnes", "ask_order": false}}
+{"input": "Hello, is the oak stool waterproof? Tariq Aziz", "expected": {"name": "Tariq", "ask_order": false}}
+{"input": "I've called three times about my missing mattress. This is ridiculous. Lotte", "expected": {"name": "Lotte", "ask_order": true}}
+{"input": "Can I return a chair that I have already built? Ravi", "expected": {"name": "Ravi", "ask_order": false}}
+{"input": "Order 55917: please send it to my neighbour if I'm out. Thanks, Beatriz", "expected": {"name": "Beatriz", "ask_order": false}}
+{"input": "The mirror was packed beautifully, but it's the round one and I ordered the oval. Curtis", "expected": {"name": "Curtis", "ask_order": true}}
+{"input": "Your website took my money but shows no order. Simone", "expected": {"name": "Simone", "ask_order": true}}
+{"input": "What wood is the Linden table made of?", "expected": {"name": null, "ask_order": false}}
+{"input": "The sofa bed will not fold back. I have guests sleeping on the floor! Order 73350. Pavel", "expected": {"name": "Pavel", "ask_order": false}}
+{"input": "Hi, do you have a shop I can visit to try the armchairs? Elin", "expected": {"name": "Elin", "ask_order": false}}
+{"input": "I'm missing the Allen key for my desk. Giulia Conti", "expected": {"name": "Giulia", "ask_order": true}}
+{"input": "26941 still says 'processing' after two weeks. Why? Wanjiru", "expected": {"name": "Wanjiru", "ask_order": false}}
+{"input": "Please cancel my order for the hallway bench. I chose the wrong size. Owen", "expected": {"name": "Owen", "ask_order": true}}
+{"input": "Are the bed slats sold on their own? Regards, Hye-jin", "expected": {"name": "Hye-jin", "ask_order": false}}
+{"input": "A delivery man scratched my front door while carrying your cupboard. Who pays for this? Order 88206. Matteo", "expected": {"name": "Matteo", "ask_order": false}}
+{"input": "I want a refund. The colour is nothing like the picture. Ngozi", "expected": {"name": "Ngozi", "ask_order": true}}
+{"input": "Does the kids' table have rounded corners? We have a toddler. Dominik", "expected": {"name": "Dominik", "ask_order": false}}
+{"input": "You delivered to number 12. I live at number 21. Order 34778, Anneke", "expected": {"name": "Anneke", "ask_order": false}}
+{"input": "Would it be possible to pay in three parts? Idris", "expected": {"name": "Idris", "ask_order": false}}
+{"input": "The cushion covers shrank in the wash even though the label says 40 degrees. Marisol", "expected": {"name": "Marisol", "ask_order": true}}
+{"input": "Order 61093. One hinge is bent and the door hangs crooked. Petra", "expected": {"name": "Petra", "ask_order": false}}
+{"input": "Can you tell me how tall the Birk lamp is? Samir", "expected": {"name": "Samir", "ask_order": false}}
+{"input": "My refund was smaller than what I paid. Order 47215. Ilse", "expected": {"name": "Ilse", "ask_order": false}}
+{"input": "I ordered a bench last week and would like it a bit earlier, if you can. Declan", "expected": {"name": "Declan", "ask_order": true}}
+{"input": "Is the glue in your furniture safe for people with asthma? Freya", "expected": {"name": "Freya", "ask_order": false}}
+{"input": "The box was open when it got here and half the screws are gone. Helena", "expected": {"name": "Helena", "ask_order": true}}
+{"input": "90364. Wrong legs in the box. They're for a lower table.", "expected": {"name": null, "ask_order": false}}
+{"input": "What's the best way to get a wine stain out of the linen sofa? Kenji", "expected": {"name": "Kenji", "ask_order": false}}
+{"input": "Nobody came on the agreed day, and nobody called. Order 12875. Abena", "expected": {"name": "Abena", "ask_order": false}}
+{"input": "Can I change the address on my order? We move next month. Viktoria", "expected": {"name": "Viktoria", "ask_order": true}}

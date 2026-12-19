@@ -1,5 +1,6 @@
 import importlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -16,8 +17,9 @@ from tasks.job_posts.simulate import simulate as simulate_posts
 TASKS = Path(__file__).parent.parent / "tasks"
 
 
-def heldout(task):
-    return [json.loads(line) for line in (TASKS / task / "heldout.jsonl").read_text().splitlines()]
+def heldout(task, name="heldout"):
+    lines = (TASKS / task / f"{name}.jsonl").read_text().splitlines()
+    return [json.loads(line) for line in lines]
 
 
 def failed(result):
@@ -129,3 +131,22 @@ def test_teacher_answers_that_break_a_rule_are_dropped(monkeypatch):
     task = {"instruction": "Explain.", "rules": []}
     kept = simulated_user.write_answers(None, None, task, explanations.score, examples)
     assert [(e["input"], e["answer"]) for e in kept] == [("a", EXPLANATION)]
+
+
+@pytest.mark.parametrize("task", sorted(p.parent.name for p in TASKS.glob("*/task.json")))
+def test_final_examples_are_new_and_consistent(task):
+    final = heldout(task, "final")
+    inputs = {example["input"] for example in final}
+    assert len(inputs) == len(final) == 30
+    practice = {example["input"] for example in heldout(task)}
+    simulated = importlib.import_module(f"tasks.{task}.simulate").simulate(1000)
+    assert not inputs & (practice | {example["input"] for example in simulated})
+    for example in final:
+        text, expected = example["input"], example["expected"]
+        for key in ("name", "order_id"):
+            assert expected.get(key) is None or expected[key].lower() in text.lower()
+        if task == "job_posts":
+            named = sum(skill.lower() in text.lower() for skill in expected["skills"])
+            assert named >= len(expected["skills"]) - 1, text
+        if task == "support_replies" and re.search(r"\b\d{5}\b", text):
+            assert not expected["ask_order"]
