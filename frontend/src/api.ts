@@ -13,6 +13,7 @@ export type Message = {
   answer: string;
   version_id: number | null;
   correction?: string | null;
+  rule?: string | null;
 };
 
 export type Pair = {
@@ -35,6 +36,7 @@ export type Version = {
     high: number;
     current: number[];
     candidate: number[];
+    examples?: { input: string; wanted: string; before: string; after: string }[];
   } | null;
 };
 
@@ -96,8 +98,8 @@ export const api = {
   correct: (message: number, answer: string, rule: string | null) =>
     json<Pair>(`/messages/${message}/correction`, { answer, rule }),
   pairs: (task: number) => json<Pair[]>(`/tasks/${task}/pairs`),
-  review: (pair: number, status: "approved" | "rejected") =>
-    json<Pair>(`/pairs/${pair}`, { status }, "PATCH"),
+  review: (pair: number, status: "approved" | "rejected", chosen?: string) =>
+    json<Pair>(`/pairs/${pair}`, { status, chosen }, "PATCH"),
   approveRest: (task: number) =>
     json<{ approved: number }>(`/tasks/${task}/pairs/approve-rest`, {}),
   expansions: (task: number) => json<Expansion[]>(`/tasks/${task}/expansions`),
