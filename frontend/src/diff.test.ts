@@ -41,3 +41,13 @@ test("a changed phrase is marked once", () => {
     { kind: "same", text: " you" },
   ]);
 });
+
+test("a rewritten sentence is marked in one piece, even when one word stayed", () => {
+  expect(diff("feat: add refund function", "docs: explain refund amount in cents")).toEqual([
+    { kind: "removed", text: "feat" },
+    { kind: "added", text: "docs" },
+    { kind: "same", text: ": " },
+    { kind: "removed", text: "add refund function" },
+    { kind: "added", text: "explain refund amount in cents" },
+  ]);
+});

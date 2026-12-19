@@ -80,6 +80,10 @@
     background-size: 100% 2px;
     background-position: 0 100%;
   }
+  /* A thin gap, so the old word and the new one do not read as one. */
+  .struck:has(+ .written) {
+    margin-right: 0.25em;
+  }
   /* For headlines: the pencil goes over the letters. Only for words that stay on one line. */
   .struck-over {
     position: relative;

@@ -66,6 +66,28 @@ told apart from the earlier recipe. These 40 emails are a practice set. The job 
 minutes on Kaggle, plus the time it waited for a free GPU.
 [Raw data](app_recipe_round.json)
 
+### A full round for commit messages
+
+The app ran this round itself, from the first correction to the switch. It is the one in the
+demo. 155 scripted diffs gave 50 corrections: 40 to learn from and 10 to test with. The teacher
+added 344 examples, and a script checked a sample of 10.
+
+| Version | Score on the 10 test examples |
+|---|---|
+| Before: rules and five corrections in the prompt | 35% |
+| Version 1 | 78% |
+
+The gain is 42.5 points (+26.4 to +56.9), so the app switched to it. Version 1 chose the right
+change type in all 10, against 2 before.
+
+- **This score cannot be compared with the 98.3% above.** Here a judge model says how well the
+  answer matches the wanted one. Above, fixed rules check the format, type and topic.
+- The test examples are answers that once needed a correction, so the model starts low on them.
+- 3 of the 10 come from the same templates as some training examples.
+- 9 of the 344 teacher examples had the fault described under [limits](#limits).
+
+[Raw data](commit_round.json)
+
 # Earlier experiments
 
 Six comparison runs, a cause experiment and one full round led to the recipe above. In these,
