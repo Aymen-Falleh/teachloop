@@ -45,7 +45,11 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 - `tasks/` demo tasks with held-out examples
 - `kaggle_jobs/` scripts that run on Kaggle, and the bundler
 - `backend/` API, storage, rounds, version switching. Also serves `frontend/dist`
-- `frontend/` the web app: Teach, Review and Versions pages. `PRODUCT.md` has its principles
+- `frontend/` the web app: Teach, Review and Versions pages. `PRODUCT.md` has its principles,
+  `DESIGN.md` the visual rules. Read both before changing the interface
+- `frontend/src/showcase/` a static page for people who cannot run the app. Build it with
+  `npm run build:showcase`. Its numbers live in `data.ts` and must match `docs/results/`.
+  It is not published: ask the owner first
 - `docs/decisions/` why things are the way they are
 
 Job code lives in `kaggle_jobs/`, not `kaggle/`, because a folder with that name

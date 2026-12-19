@@ -18,6 +18,7 @@ htmlcov/
 # node
 node_modules/
 dist/
+dist-showcase/
 
 # local runtime: binaries, models, adapters, databases, job outputs
 .local/
