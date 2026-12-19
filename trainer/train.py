@@ -177,6 +177,30 @@ def run_dpo(
     check_drift(step)
 
 
+def encode_pairs(tokenizer, pairs: list[Pair], config: RoundConfig) -> list[tuple[dict, dict]]:
+    return [
+        (
+            encode(tokenizer, pair.messages, pair.chosen, config.max_length),
+            encode(tokenizer, pair.messages, pair.rejected, config.max_length),
+        )
+        for pair in pairs
+    ]
+
+
+def continue_with_dpo(
+    model, tokenizer, pairs: list[Pair], config: RoundConfig, log: Callable = print
+) -> None:
+    """Run DPO on an adapter that is already trained, with new pairs."""
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
+    model.gradient_checkpointing_enable({"use_reentrant": False})
+    model.train()
+    try:
+        run_dpo(model, encode_pairs(tokenizer, pairs, config), pad_id, config, log)
+    finally:
+        model.gradient_checkpointing_disable()
+        model.eval()
+
+
 def run_round(model, tokenizer, pairs: list[Pair], config: RoundConfig, log: Callable = print):
     """Train a new adapter on `pairs` and return the model with the adapter attached."""
     if not pairs:
@@ -184,13 +208,7 @@ def run_round(model, tokenizer, pairs: list[Pair], config: RoundConfig, log: Cal
     random.seed(config.seed)
     torch.manual_seed(config.seed)
     pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
-    encoded = [
-        (
-            encode(tokenizer, pair.messages, pair.chosen, config.max_length),
-            encode(tokenizer, pair.messages, pair.rejected, config.max_length),
-        )
-        for pair in pairs
-    ]
+    encoded = encode_pairs(tokenizer, pairs, config)
     model = add_lora(model, config)
     # Recompute inner values during the backward pass instead of storing them all. This
     # only happens in training mode, which changes nothing else: there is no dropout.
