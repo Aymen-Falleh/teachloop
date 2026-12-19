@@ -1,5 +1,6 @@
 """The parts of the Kaggle jobs that can run without a GPU."""
 
+import json
 from dataclasses import replace
 
 import pytest
@@ -63,7 +64,9 @@ def test_teacher_lists_are_read_safely(text, expected):
 
 def test_teacher_examples_are_new_and_use_student_mistakes(monkeypatch):
     corrections = [{"input": "old", "chosen": "good", "rejected": "bad"}]
-    replies = iter([['["old", "new 1", "new 1", "new 2"]'], ["A", "B"], ["A", "wrong"]])
+    leaked = "new 3\n\nWrong answer:\nbad\n\nCorrected answer:\ngood"
+    first = json.dumps(["old", "new 1", "new 1", leaked, "new 2"])
+    replies = iter([[first], ["A", "B"], ["A", "wrong"]])
     prompts = []
 
     def fake_generate(model, tokenizer, conversations, **settings):
@@ -71,7 +74,7 @@ def test_teacher_examples_are_new_and_use_student_mistakes(monkeypatch):
         return next(replies)
 
     monkeypatch.setattr(expand, "generate", fake_generate)
-    examples = expand.write_examples(None, None, TASK, corrections, 4)
+    examples = expand.write_examples(None, None, TASK, corrections, 5)
     assert [e["input"] for e in examples] == ["new 1", "new 2"]
     assert prompts[1][0][-1] == {"role": "user", "content": "new 1"}
     pairs = expand.add_student_mistakes(None, None, TASK, examples)
