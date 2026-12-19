@@ -197,11 +197,13 @@ export function Showcase() {
                 ))}
               </tbody>
             </table>
-            <p className="max-w-[68ch] border-t border-line py-5 text-soft">
-              Average of two training runs on 30 new examples per task. They were opened only after
-              the training method had been chosen. “No clear difference” means the gain is too small
-              to prove with so few examples.
-            </p>
+            <div className="border-t border-line py-5 text-soft">
+              <p className="max-w-[68ch]">
+                Average of two training runs on 30 new examples per task. They were opened only after
+                the training method had been chosen. “No clear difference” means the gain is too small
+                to prove with so few examples.
+              </p>
+            </div>
           </Sheet>
         </section>
 
