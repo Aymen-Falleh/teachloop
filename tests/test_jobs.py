@@ -1,15 +1,17 @@
 """The parts of the Kaggle jobs that can run without a GPU."""
 
-import json
+import math
+from dataclasses import replace
 
 import pytest
 import torch
+from peft import get_peft_model_state_dict
 
 from evaluation.judge import judge_answer, score_answers
 from evaluation.prompts import task_messages
 from kaggle_jobs.ablation import run_ablation
 from kaggle_jobs.laptop_model import answer_all
-from kaggle_jobs.teach_round import train
+from kaggle_jobs.teach_round import ROUND, train
 from tasks.email_json.scoring import score as email_score
 from tests.test_serving import fake_command
 from tests.tiny import ByteTokenizer, tiny_model
@@ -78,14 +80,59 @@ def test_teacher_examples_are_new_and_use_student_mistakes(monkeypatch):
     assert pairs == [{"input": "new 2", "chosen": "B", "rejected": "wrong"}]
 
 
-def test_round_trains_and_saves_the_adapter(tmp_path):
-    pair = {"input": "a", "chosen": "yes", "rejected": "no", "source": "human"}
+def round_data(teacher: int) -> dict:
+    own = [
+        {"input": f"c{i}", "chosen": "yes", "rejected": "no", "source": "human"} for i in range(6)
+    ]
+    extra = [
+        {"input": f"t{i}", "chosen": "yes", "rejected": "no", "source": "teacher"}
+        for i in range(teacher)
+    ]
+    shown = [{"input": "c5", "chosen": "yes"}]
+    return {"task": TASK | {"examples": shown}, "train": own + extra}
+
+
+@pytest.mark.parametrize(
+    ("teacher", "wrong", "phases"),
+    [
+        (0, 0, ["sft"]),
+        (30, 12, ["sft", "mistakes", "dpo"]),
+        (30, 3, ["sft", "mistakes"]),  # too few mistakes to learn from
+    ],
+)
+def test_round_runs_dpo_only_on_mistakes_it_still_makes(teacher, wrong, phases):
+    log, asked = [], []
+
+    def find_mistakes(rows, answers):
+        asked.extend(row["input"] for row in rows)
+        return [i < wrong for i in range(len(rows))]
+
+    config = replace(ROUND, lora_rank=2, batch_size=2, sft_epochs=1, kl_limit=100)
+    train(tiny_model(), ByteTokenizer(), round_data(teacher), find_mistakes, config, log.append)
+    assert list(dict.fromkeys(entry["phase"] for entry in log)) == phases
+    assert len(asked) == round(0.4 * teacher)
+    # Five corrections and 60% of the teacher's examples. The sixth is in the prompt.
+    steps = sum(entry["phase"] == "sft" for entry in log)
+    assert steps == math.ceil((5 + teacher - len(asked)) / 2)
+
+
+def test_dpo_that_drifts_too_far_is_undone():
     log = []
-    config = RoundConfig(lora_rank=2, batch_size=2, kl_limit=100)
-    data = {"task": TASK, "train": [pair] * 4}
-    train(tiny_model(), ByteTokenizer(), data, config, tmp_path / "adapter", log.append)
-    assert {entry["phase"] for entry in log} == {"sft", "dpo"}
-    assert json.loads((tmp_path / "adapter" / "adapter_config.json").read_text())["r"] == 2
+    config = replace(ROUND, lora_rank=2, batch_size=2, sft_epochs=1, dpo_lr=1e-2, kl_limit=0)
+    model = train(
+        tiny_model(),
+        ByteTokenizer(),
+        round_data(30),
+        lambda r, a: [True] * len(r),
+        config,
+        log.append,
+    )
+    only_sft = train(
+        tiny_model(), ByteTokenizer(), round_data(30), lambda r, a: [False] * len(r), config, print
+    )
+    assert "above the limit" in log[-1]["undone"]
+    for name, weights in get_peft_model_state_dict(model).items():
+        assert torch.equal(weights, get_peft_model_state_dict(only_sft)[name])
 
 
 async def test_heldout_answers_come_from_the_served_model(tmp_path):
