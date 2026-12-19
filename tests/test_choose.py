@@ -1,4 +1,4 @@
-from evaluation.choose import average_scores, choose, compare
+from evaluation.choose import average_scores, choose, compare, with_skipped_dpo
 
 
 def version(scores):
@@ -23,3 +23,11 @@ def test_seeds_are_averaged_before_comparing():
     assert (first["task"], first["seeds"], first["examples"]) == ("a", 2, 8)
     assert abs(first["trained"] - 0.9) < 1e-9 and first["low"] > 0
     assert second["gain"] == 0
+
+
+def test_skipped_dpo_counts_as_the_sft_model():
+    sft, dpo = version([0.9]), version([0.5])
+    filled = with_skipped_dpo({"prompt": sft, "long_sft": sft, "long_dpo_gentle": dpo})
+    assert filled["long_dpo_original"] is sft
+    assert filled["long_dpo_gentle"] is dpo
+    assert "short_dpo_gentle" not in filled
