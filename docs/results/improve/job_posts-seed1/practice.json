@@ -1,0 +1,2565 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.975,
+    "low": 0.9375,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 94.6875,
+  "answers": [
+   "Role: Junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: Rockstar developer\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: Embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on call, paid extra",
+   "Role: QA tester\nLevel: not stated\nSkills: writing test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: high training cost, sole technical role",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: no interview, no background check",
+   "Role: Computer vision intern\nLevel: intern\nSkills: Python, OpenCV\nRed flags: none",
+   "Role: Mid-level frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: late nights, calls during holidays",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.95,
+    "low": 0.9125,
+    "high": 0.9875
+   },
+   "correct": {
+    "mean": 0.75,
+    "low": 0.5625,
+    "high": 0.9375
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.9375,
+    "low": 0.8125,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.8125,
+    "low": 0.625,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 90.375,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: ROCKSTAR DEVELOPER\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: none",
+   "Role: QA tester\nLevel: not stated\nSkills: write test plans, automate checks with Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: none",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Python, OpenCV\nRed flags: none",
+   "Role: Mid-level frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: high work pressure, expected to work late",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.0704137235879898
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 1.1689443737268448
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.074395328760147
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.705568753182888
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.8698191791772842
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.5208430364727974
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.3650437965989113
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.4288805313408375
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.41422049701213837
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.38006869331002235
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.28647080063819885
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.1422194882761687
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.3730686102062464
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.5239948220551014
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.1276846956461668
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.32852822935092263
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.1576941516250372
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.26165182644035667
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.2203233048785478
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.2299704384058714
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.26787946186959743
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.07988959923386574
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.27013376221293584
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.22557089384645224
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.0851941779255867
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.05206989776343107
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.1712580118328333
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.08797406288795173
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.051515649509383366
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.30419923504814506
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.08157093124464154
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.042110471542400774
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.24903691373765469
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.13003415038110688
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.17361861804965883
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.25380262546241283
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.07181462092557922
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.11443127307575196
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.1589896103105275
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.08021037140861154
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.05716644553467631
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.23529294709442183
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.3289954699575901
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.3359994478523731
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.027466561128676403
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.08208725805161521
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.05723666405538097
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.33289053477346897
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.09666268000000855
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.20990252611227334
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.15898359997663647
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.11090674011211377
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.271374078001827
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.01895676483400166
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.07058434654027224
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.019565664464607835
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.023729195600026287
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.16378120798617601
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.009877722535748035
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.17944512475514784
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.007479056905140169
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.05733693583169952
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.09046254865825176
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.14898814703337848
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.18031618953682482
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.09435478923842311
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.022018603238393553
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.11263858200982213
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.2374234706221614
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.013391427841270342
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.04988585562387016
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.09002176315698307
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.09156820317002712
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.25598779635038227
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.07014762877952307
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.10251959005836397
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.32400074758334085
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.06674200406996533
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.023185061378171667
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.11449124873615801
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.23294535701279528
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.048808210296556354
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.027968240166956093
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.26256631198339164
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.09002582488756161
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.051114140573190525
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.037008932849857956
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.019210055063012987
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.030566946290491614
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.11894422071054578
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.11491726757958531
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.02771258143184241
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.052056666812859476
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.05371469189412892
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.05377119331387803
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.019286508671939373
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.016930880985455588
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.2094407707627397
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.059501810115762055
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.20536819701374043
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.04301011725328863
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.040889225056162104
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.015202037684503011
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.04525730712339282
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.005195557576371357
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.047660134063335136
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.03212798362073954
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.14937960231327452
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.15024212063872255
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.018216392025351524
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.052426149835810065
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.013015942153288051
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.024214829929405823
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.005936990157351829
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.04091657607932575
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.015136724905460142
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.018652936436410528
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.03563066271453863
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.024207287351600826
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.012419005266565364
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.08578531641251175
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.12016812554793432
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.05432731115433853
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.035579899995354936
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.02768738074519206
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.0022082035575294867
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.057733379740966484
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.017198960718815215
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.1977955688344082
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.07574584247049643
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.10340960929170251
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.001153792029072065
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.1364843848568853
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.08166558714583516
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.023119791294448078
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.10696147666021716
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.08587559559964575
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.049843617889564484
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.0780132217623759
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.017501599453680683
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.027634657453745604
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.05401144811185077
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.027532638014236
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.0019661877886392176
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.11132752554840408
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.020708229392766953
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.027885683346539736
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.003200049395672977
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.0211492666931008
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.19123502576258034
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.19224389956798404
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.1734251930465689
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.11786883954482619
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.05757902847835794
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.11838706617709249
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.04646472484455444
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.041372987907379866
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.040154324407922104
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.08402493270114064
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.03626247635111213
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.029713058611378074
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.24525153439026326
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.15618779489886947
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.09166833812196273
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.012560143077280372
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.05752279795706272
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.008446236344752833
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 0.03486875875387341
+   },
+   {
+    "phase": "sft",
+    "step": 169,
+    "sft_loss": 0.013664000405697152
+   },
+   {
+    "phase": "sft",
+    "step": 170,
+    "sft_loss": 0.014149874390568584
+   },
+   {
+    "phase": "sft",
+    "step": 171,
+    "sft_loss": 0.153570665162988
+   },
+   {
+    "phase": "sft",
+    "step": 172,
+    "sft_loss": 0.01153633085777983
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9625,
+    "low": 0.925,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.8125,
+    "low": 0.625,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.9375,
+    "low": 0.8125,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 94.5,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: ROCKSTAR DEVELOPER\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on-call duty",
+   "Role: QA tester\nLevel: not stated\nSkills: test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: unpaid training required",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: requires sending personal documents",
+   "Role: intern\nLevel: intern\nSkills: segmentation models, Python, OpenCV\nRed flags: none",
+   "Role: Mid-level frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: high work pressure, late nights, calls during holidays",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 40
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931467950344086,
+    "margin": 7.331371307373047e-06,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6900441646575928,
+    "margin": 0.06263142824172974,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6828683912754059,
+    "margin": 0.21060651540756226,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6594264209270477,
+    "margin": 0.6910898387432098,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.654840812087059,
+    "margin": 0.8246166706085205,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.5660215318202972,
+    "margin": 2.833832263946533,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6897401809692383,
+    "margin": 0.07466605305671692,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6217812150716782,
+    "margin": 1.5221610963344574,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6246978044509888,
+    "margin": 1.4578289091587067,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6474329456686974,
+    "margin": 1.1387396156787872,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.035034678876399994
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.035034678876399994
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9375,
+    "low": 0.8875000000000001,
+    "high": 0.975
+   },
+   "correct": {
+    "mean": 0.6875,
+    "low": 0.4375,
+    "high": 0.875
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 0.9375,
+    "low": 0.8125,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.75,
+    "low": 0.5625,
+    "high": 0.9375
+   }
+  },
+  "mean_answer_characters": 90.0,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: ROCKSTAR DEVELOPER\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on call one week in eight",
+   "Role: QA tester\nLevel: not stated\nSkills: test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: none",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: none",
+   "Role: intern\nLevel: intern\nSkills: Python, OpenCV\nRed flags: none",
+   "Role: Mid-level frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: high work pressure, expected to work late",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 40
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931460797786713,
+    "margin": 7.331371307373047e-06,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6908019483089447,
+    "margin": 0.01574575901031494,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6855901479721069,
+    "margin": 0.05132710933685303,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6677748411893845,
+    "margin": 0.1723008155822754,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6625098586082458,
+    "margin": 0.21652460098266602,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.5836607366800308,
+    "margin": 0.8016310334205627,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6904662102460861,
+    "margin": 0.019382312893867493,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6342854201793671,
+    "margin": 0.4126262962818146,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6375441253185272,
+    "margin": 0.3895605057477951,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6736596077680588,
+    "margin": 0.17771503329277039,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0028705259319394827
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0028705259319394827
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.975,
+    "low": 0.9375,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 95.9375,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: Rockstar developer\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on call one week in eight, paid extra",
+   "Role: QA tester\nLevel: not stated\nSkills: test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: candidates have to pay for training",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: no interview, requires passport and bank details",
+   "Role: computer vision intern\nLevel: intern\nSkills: segmentation models, Python, OpenCV\nRed flags: none",
+   "Role: frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: late nights, calls during holidays",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.5221963375806808
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.11902596848085523
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.021455090958625078
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.05259570002090186
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.015963756304699928
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.019469660706818104
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.3732371073565446
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.041244121035560966
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.11089220037683845
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.0034543973742984235
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.0745475604198873
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.12108734296634793
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.26745895063504577
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.305172823369503
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.0588465123437345
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.10067004576558247
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.1315096914768219
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.16936018643900752
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.21415135214920156
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.22209719516104087
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.04246310266898945
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.036492571322014555
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.04755641837255098
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.18645351204031613
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.16562946097110398
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.029956571088405326
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.1537350071594119
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.13988434584462084
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.09709936287254095
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.14708427619189024
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.21333834202960134
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.15468895575031638
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.03282040651538409
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.007566319225588813
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.006188229075632989
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.11183935377630405
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.19564290903508663
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.014305380551377311
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.006240515183890238
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.11835972359403968
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.12289928970858455
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.019701218872796744
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.029191180365160108
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.08064022124744952
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.03212647952022962
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.03441530198324472
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.08526833425275981
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.1581762273563072
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.05261279531987384
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.003046829719096422
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.1448481625848217
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.17831318854587153
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.04383030900498852
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.021873054531170055
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.11986403213813901
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.026039945078082383
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.2834439962171018
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.14913352055009454
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.1416239240206778
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.14157622930360958
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.20092167286202312
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.06111442460678518
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.10490675223991275
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.40588242281228304
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.006445290811825544
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.03921615821309388
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.10482426616363227
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.042230469014612027
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.22587464812386315
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.005836375436047092
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.09535213047638535
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.02147337986389175
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.01657309665461071
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.024026425031479448
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.18111009724088944
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.1459005551514565
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.11621575717435917
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.16504153423011303
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.039480163031839766
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.011000586615409702
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.07153521514555905
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.05340675910701975
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.003607493592426181
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.02387860740418546
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.07299643475562334
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.05982636200496927
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.03555938042700291
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.035216178628616035
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.0818445808836259
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.27754547697259113
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.029189471795689315
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.0044411493799998425
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.03982695477316156
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.02493813811452128
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.016624212061287835
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.005264010818791576
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.12108980817720294
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.011683333839755505
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.04503416913212277
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.024901285709347576
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.006073043397918809
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.09827168219635496
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.008452270994894207
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.06404452762217261
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.004493659536819905
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.006791829189751297
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.03988010319881141
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.0012381294945953414
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.059720285433286335
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.0022649919847026467
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.08215081725211348
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.026258386962581426
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.024788820068351924
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.01590003230376169
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.003027621394721791
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.007368652477452997
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.0023754912544973195
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.027006285628885962
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.014314867759821936
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.0006362413114402443
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.0005409889272414148
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.06237927528854925
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.05004755262780236
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.06710625435516704
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.03371969399449881
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.11008670931914821
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.033693799770844635
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.12550903301598737
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.022333790315315127
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.030584767926484346
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.06731132275308482
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.01028618541022297
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.08535275130998343
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.08047876129421638
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.009837368881562725
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.0842938085552305
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.01418218488106504
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.06780610280111432
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.007178384883445688
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.15524938196176663
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.06782372506859247
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.0326667539702612
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.1729195683146827
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.0022621708776568994
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.05531027197139338
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.006091086295782588
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.014025656142621301
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.03799619809433352
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.06864120537647977
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.02105482402839698
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.09873043530387804
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.005726473522372544
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.11643962842936162
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.09749608978745528
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.016431900789029896
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.08772116096224636
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.03559806867269799
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.10460319281264674
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.05963160586543381
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.0408573866734514
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.051075026363832876
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.0391500128316693
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.0931445925089065
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.060650728904874995
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.05912126170005649
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.035408668452873826
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.02362100372556597
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 0.12252220627851784
+   },
+   {
+    "phase": "sft",
+    "step": 169,
+    "sft_loss": 0.09999174810945988
+   },
+   {
+    "phase": "sft",
+    "step": 170,
+    "sft_loss": 0.004565435112453997
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.975,
+    "low": 0.9375,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 95.0,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: Rockstar developer\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on call one week in eight, paid extra",
+   "Role: QA tester\nLevel: not stated\nSkills: test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: own training payment required",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: no interview, requires passport and bank details",
+   "Role: computer vision intern\nLevel: intern\nSkills: Python, OpenCV\nRed flags: none",
+   "Role: frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: late nights, calls during holidays",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 34
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931469887495041,
+    "margin": 3.4570693969726562e-06,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6874837726354599,
+    "margin": 0.11408859491348267,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6953295171260834,
+    "margin": -0.041012078523635864,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6864091008901596,
+    "margin": 0.13685503602027893,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6746296137571335,
+    "margin": 0.3760595917701721,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6741626560688019,
+    "margin": 0.3891942501068115,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6740503013134003,
+    "margin": 0.3877067267894745,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6682997643947601,
+    "margin": 0.5063984543085098,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6832993626594543,
+    "margin": 0.19887873530387878,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "kl": 0.005988978780806065
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.975,
+    "low": 0.9375,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   },
+   "format": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "role": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "level": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "skills": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "red_flags": {
+    "mean": 0.875,
+    "low": 0.6875,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 95.0,
+  "answers": [
+   "Role: junior data analyst\nLevel: junior\nSkills: Power BI, SQL, Python\nRed flags: none",
+   "Role: Rockstar developer\nLevel: not stated\nSkills: React, TypeScript\nRed flags: unpaid trial week",
+   "Role: Senior machine learning engineer\nLevel: senior\nSkills: PyTorch, Kubernetes, AWS\nRed flags: none",
+   "Role: embedded software intern\nLevel: intern\nSkills: C, FreeRTOS\nRed flags: none",
+   "Role: Entry-level backend developer\nLevel: junior\nSkills: Java, Spring Boot, Oracle\nRed flags: none",
+   "Role: DevOps engineer\nLevel: mid\nSkills: Terraform, GitLab CI, Linux\nRed flags: on call one week in eight, paid extra",
+   "Role: QA tester\nLevel: not stated\nSkills: test plans, Appium\nRed flags: none",
+   "Role: Junior web developer\nLevel: junior\nSkills: PHP, MySQL\nRed flags: own training payment required",
+   "Role: Senior Android engineer\nLevel: senior\nSkills: Kotlin, Jetpack Compose, Bluetooth\nRed flags: none",
+   "Role: Database administrator\nLevel: mid\nSkills: PostgreSQL tuning, backups, Bash\nRed flags: none",
+   "Role: AI prompt writer\nLevel: not stated\nSkills: ChatGPT experience\nRed flags: no interview, requires passport and bank details",
+   "Role: computer vision intern\nLevel: intern\nSkills: Python, OpenCV\nRed flags: none",
+   "Role: frontend developer\nLevel: mid\nSkills: Vue, accessibility, plain CSS\nRed flags: none",
+   "Role: Security engineer\nLevel: senior\nSkills: Burp Suite, Go\nRed flags: none",
+   "Role: Data engineer\nLevel: not stated\nSkills: Airflow, Spark, Scala\nRed flags: late nights, calls during holidays",
+   "Role: Junior technical writer\nLevel: junior\nSkills: Markdown, Git\nRed flags: none"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 34
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931466460227966,
+    "margin": 3.4570693969726562e-06,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6888597458600998,
+    "margin": 0.028738975524902344,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6948564946651459,
+    "margin": -0.010885074734687805,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6879004240036011,
+    "margin": 0.03539186716079712,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6786036789417267,
+    "margin": 0.0981069803237915,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6776641458272934,
+    "margin": 0.1053573489189148,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6783549338579178,
+    "margin": 0.09981077909469604,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6733279526233673,
+    "margin": 0.13414859771728516,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6857233345508575,
+    "margin": 0.049842119216918945,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "kl": 0.000322581036016345
+   }
+  ]
+ }
+}

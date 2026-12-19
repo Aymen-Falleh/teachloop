@@ -1,0 +1,3449 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.95,
+    "low": 0.9,
+    "high": 0.99
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6,
+    "high": 0.95
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 0.85,
+    "low": 0.7,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 224.6,
+  "answers": [
+   "Think of a firewall as a security guard at a school. It's there to keep unwanted visitors (like viruses or hackers) out of the network (like the school's computer system). In short, it helps protect your computer and the information on it from potential threats.",
+   "Think of a hash table as a fast search engine for your digital files. In short, it uses a special code (hash) to quickly find what you're looking for, just like how a search engine uses keywords to find relevant information.",
+   "Think of recursion like a game where you play the same game over and over, getting better each time. In short, it's a way of solving problems by breaking them down into smaller, simpler problems.",
+   "Think of a compiler as a translator that converts code written in a high-level language into machine code that a computer can understand and execute. In short, it's necessary for translating human-readable code into the language computers can run.",
+   "Think of a load balancer as a traffic cop for the internet. It evenly distributes traffic across multiple servers, ensuring that no single server gets too much work, just like how a traffic light ensures cars don't pile up at a busy intersection. In short, it improves the performance and reliability of web applications.",
+   "An API is like a set of instructions for a computer program to talk to other programs. In short, it's a way for different software to share data and work together.",
+   "A race condition is like a game of tag where the winner changes depending on who tags who first. In short, it's a situation in computer programs where the outcome can vary unpredictably due to timing issues.",
+   "Think of caching like a memory bank for a website. When you visit a page, the browser stores a copy of the page in this memory bank. Next time you visit, it quickly pulls from the cache instead of waiting for the full page to load from the internet. This speeds up your browsing experience. In short, caching helps websites load faster by storing frequently used pages.",
+   "Think of version control like a digital vault where you can keep track of different versions of your work. In short, it helps you manage changes to your projects and collaborate with others.",
+   "Think of overfitting in machine learning as trying to fit a square peg into a round hole. In short, it happens when a model learns the training data too well, including its noise and outliers, and performs poorly on new, unseen data.",
+   "Think of a container as a portable home for your computer programs. In short, it's a way to package and run software applications in a way that's isolated from the host system.",
+   "Think of public key encryption like a secret handshake between two friends. In short, it uses a pair of keys—one public and one private—to securely send messages.",
+   "Think of latency as the delay when you're trying to send a text message. In short, it's the time it takes for a response or action to occur after you send something.",
+   "Think of a database index as a shortcut in a library. It helps you quickly find the books you want by organizing them in a specific order. In short, it speeds up data retrieval in a database.",
+   "Think of binary as a secret code used by computers to understand and process information. In short, it's a simple way to represent data using just two symbols, 0 and 1.",
+   "Think of a neural network as a brain-inspired computer system that can learn and make decisions by processing information. In short, it's a powerful tool for recognizing patterns and making predictions.",
+   "Think of technical debt as a backlog of unfinished work in software development. In short, it's when you delay fixing bugs or improving code quality to meet deadlines, leading to a backlog of issues that can slow down future development.",
+   "Think of DNS as a phonebook for the internet. It helps you find the right address (IP address) for a website by translating the website's name (like \"google.com\") into its numerical address (like 216.58.220.138). In short, DNS makes it easy for people to type in a website name instead of remembering its long address.",
+   "A memory leak is like a hole in a balloon that keeps getting bigger, slowly losing air. In short, it's when a program keeps using more and more memory without releasing it, eventually causing the computer to slow down or crash.",
+   "Think of an operating system like the operating manual for your computer. It tells you how to use the computer and manages all the hardware and software. In short, it's the software that runs on your computer and controls how it works."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   0.6,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.99,
+    "low": 0.97,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 218.05,
+  "answers": [
+   "Think of a firewall like a gatekeeper at a school. It lets in only the people (or devices) you want to let in, blocking the rest. In short, it controls who can access your network.",
+   "Think of a hash table as a well-organized library where each book is labeled with a unique number. When you want to find a book, you just look up the number, and it's right there. In short, it uses a quick lookup method to find things fast.",
+   "Think of recursion like a recipe where you follow the same steps to make a dish, just like you do to make a cake. In short, it's a process where a function calls itself to solve a problem.",
+   "Think of a program like a recipe. A compiler is like a chef who reads the recipe and then cooks it up into a meal. In short, a compiler translates code into a language the computer can understand.",
+   "Think of a load balancer as a traffic cop for your website, directing visitors to the right server to handle their requests efficiently. In short, it distributes traffic evenly across servers to ensure fast and reliable service.",
+   "Think of an API as a set of rules and guidelines that allows different software programs to talk to each other, just like how you can use a recipe to bake a cake. In short, APIs help different apps and services communicate and share data.",
+   "Think of a race condition like a game where you and your friends try to reach the finish line first. If you both start at the same time and run at the same speed, you might end up running into each other. In short, a race condition occurs when multiple processes or threads access shared resources without proper synchronization, leading to unpredictable results.",
+   "Think of caching like a fast, local copy of your favorite TV show. When you watch, it's quick and doesn't slow down the rest of your day. In short, caching speeds up websites by storing frequently used content locally.",
+   "Think of version control like keeping track of different versions of a story you're writing. In short, it helps you manage changes to your work.",
+   "Think of overfitting in machine learning like trying to fit a perfectly shaped box to a single piece of wood. The box is too specific and doesn't work well with other pieces of wood. In short, overfitting means a model is too complex and fits the training data too closely, including its noise and outliers, making it perform poorly on new, unseen data.",
+   "Think of a container in Docker as a pre-made box that contains everything you need to run a program, just like how you might bring a lunchbox to school. In short, it's a way to package and run software on a computer.",
+   "Think of public key encryption like a secret handshake. You have a special key that you share with others, but only they have the key to unlock your messages. In short, it's a way to securely send messages without needing to share your password.",
+   "Think of latency like waiting for a response on a phone call. In short, it's the time it takes for a response or action to occur.",
+   "Think of a database index like a road map for your house. It helps you quickly find the room you want to visit, just like a map helps you find your way around. In short, it speeds up data retrieval.",
+   "Think of computers using binary like using base-10 (decimal) for counting, but base-2 (binary) for computers. Binary is easier for computers to process because it's simpler and faster. In short, binary makes computers work efficiently.",
+   "Think of a neural network as a group of interconnected nodes that process information much like the human brain does. In short, it's a complex system that learns from data to make predictions or decisions.",
+   "Think of technical debt as unfinished work in your code, like a pile of undone tasks that need to be addressed. In short, it's when you delay fixing code issues to save time, but it can lead to bigger problems in the long run.",
+   "Think of DNS like a phone book for the internet. It translates website names into IP addresses so you can visit websites easily. In short, DNS helps you find websites by remembering their names.",
+   "Think of a memory leak like a sponge that keeps absorbing water but never lets it out. In short, it wastes memory by not releasing it when it's no longer needed.",
+   "Think of an operating system like the software that runs on top of your computer, managing all the tasks and ensuring everything works smoothly. In short, it's the interface between you and your computer."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.6686671078205109
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 1.5611723959445953
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.6334611177444458
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.3898416459560394
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.696563959121704
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.4458335638046265
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.32323157787323
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.421563133597374
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.419968456029892
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.4143192768096924
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.2266928404569626
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.1723363399505615
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.3360007107257843
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.136987641453743
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.1631845235824585
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 1.3325788378715515
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 1.24085134267807
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 1.0904926359653473
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 1.3275259882211685
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 1.0988079458475113
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.8914548456668854
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.119319036602974
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 1.1985866278409958
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 1.3805164098739624
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 1.0270524621009827
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 1.3630167841911316
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 1.0779386162757874
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.126440167427063
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 1.1969899386167526
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 1.013115018606186
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 1.1361853331327438
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 1.161484181880951
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 1.015592098236084
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.8389668464660645
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 1.0372978299856186
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 1.0089111030101776
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 1.120867244899273
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.7935860455036163
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 1.0558392852544785
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 1.0441934466362
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.9665146023035049
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.8712037652730942
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.8879309147596359
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 1.0400221794843674
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 1.035200908780098
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.9196225702762604
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.9748130440711975
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.9196087494492531
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.9277326464653015
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 1.064777985215187
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.9366332739591599
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.9622177928686142
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 1.0013827234506607
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.7725936844944954
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 1.0468693524599075
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 1.008660688996315
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 1.1406871527433395
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 1.0754486173391342
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 1.2103321105241776
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.9872540384531021
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.9237301796674728
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 1.1352997869253159
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 1.0010949671268463
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.7909570634365082
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.8302397578954697
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.824421264231205
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 1.096984401345253
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 1.049728438258171
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 1.269058719277382
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 1.3003961592912674
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.9433830231428146
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 1.0074742138385773
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 1.0904651880264282
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.8779985308647156
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.8575353622436523
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 1.0100445598363876
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.9616928547620773
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.7441083788871765
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.7904734313488007
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.8492128103971481
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 1.0206765681505203
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.9257141351699829
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.9092426747083664
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 1.0802673399448395
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.9717108905315399
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.8937950730323792
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.7906660661101341
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.9205212742090225
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.9280012547969818
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.9235595613718033
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.761904776096344
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 1.0964055806398392
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.7661757990717888
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.8357959985733032
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.8444555103778839
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.8843020498752594
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.7366944551467896
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.8139063268899918
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.7085081711411476
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.8492023944854736
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.9678057134151459
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.9391631633043289
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.9449529498815536
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.8436454981565475
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.7157474309206009
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.9873693287372589
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.8723902702331543
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.891149029135704
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.8437842279672623
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.6488639265298843
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.6880874186754227
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.7535865008831024
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 1.0809782892465591
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.9448682516813278
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.7974264025688171
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.8792336285114288
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.9391570687294006
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.7770626246929169
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.7591145187616348
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.7573276534676552
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.8190416544675827
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.9954507946968079
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.8496336862444878
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.8094311207532883
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.6485934183001518
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.5843958184123039
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.7877758741378784
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.8384001553058624
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 1.0368602275848389
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 1.0553184896707535
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.9522372335195541
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.8879629969596863
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.8182607442140579
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.9539621770381927
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.7653771862387657
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.9814248532056808
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.9530409872531891
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.7721158564090729
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.7907570451498032
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 1.0162334591150284
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.6802402138710022
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.8384860157966614
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.7705775275826454
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.928617000579834
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.8559557348489761
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.9486727118492126
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.9758351296186447
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.7523026019334793
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.5468494296073914
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.9917815625667572
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.9207950830459595
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.8251937031745911
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.706164076924324
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.835526242852211
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.9597304314374924
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.8394155353307724
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.8869578242301941
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.6471923217177391
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.8158823549747467
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.908269390463829
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.8468164503574371
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.9763292074203491
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 1.018814891576767
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.7423110157251358
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.8187686949968338
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 1.0188123434782028
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.8729426264762878
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 0.84030881524086
+   },
+   {
+    "phase": "sft",
+    "step": 169,
+    "sft_loss": 0.7788396626710892
+   },
+   {
+    "phase": "sft",
+    "step": 170,
+    "sft_loss": 0.8944730758666992
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9800000000000001,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 251.95,
+  "answers": [
+   "Think of a firewall as a security guard at a school entrance, checking IDs and ensuring only authorized visitors can enter. In short, it filters and controls incoming and outgoing network traffic to protect your computer and network from unauthorized access.",
+   "Think of a hash table as a well-organized library where each book is assigned a unique number (like a barcode) based on its title. This number quickly directs you to the correct shelf. In short, it uses a hash function to map keys to indices, allowing for quick lookups.",
+   "Think of recursion as a recipe that calls for the same recipe to be followed again and again, until the dish is ready. In short, it's a process where a function calls itself to solve a problem.",
+   "Think of a program as a recipe. A compiler is like a chef who reads the recipe and then prepares the dish by converting the recipe into instructions that the computer can understand and execute. In short, a compiler is necessary to translate human-readable code into machine-readable code.",
+   "Think of a load balancer as a traffic cop for your website, directing traffic to the right servers to ensure everyone gets a fair share of the load. In short, it distributes traffic evenly across multiple servers to improve performance and reliability.",
+   "Think of an API as a set of rules and guidelines that allows different software programs to communicate with each other, just like how you can use a shared kitchen to prepare meals with your friends. In short, APIs enable seamless interaction between different applications.",
+   "Think of a race condition as a situation where multiple processes or threads access a shared resource at the same time, leading to unpredictable results. In short, it's a problem that can occur when processes don't coordinate their access to shared data correctly.",
+   "Think of caching as a smart, temporary storage system for frequently used files on your computer. When you visit a website, the browser first checks this temporary storage. If the file is there, it's loaded quickly, and the browser can use it instead of waiting for the full file to download. This way, websites load faster, especially for repeat visitors. In short, caching speeds up website loading by storing frequently accessed files locally.",
+   "Think of version control as a digital vault where you can store and manage different versions of your work, much like how you might keep multiple drafts of a document. In short, it helps you track changes and collaborate effectively.",
+   "Think of overfitting in machine learning as a model that learns the noise in the training data instead of the underlying pattern. In short, it makes the model perform well on training data but poorly on new, unseen data.",
+   "Think of a container as a pre-made, ready-to-use box that contains everything you need to run a program, like a pre-assembled computer. In short, it's a lightweight, portable environment for running applications.",
+   "Think of public key encryption as a lock and key system. The key is shared with others, but the lock is kept secret. When you want to send a secure message, you use the recipient's public key to encrypt the message, which only they can decrypt with their private key. In short, it ensures that only the intended recipient can read the message.",
+   "Think of latency as the time it takes for a message to travel from your computer to a website. In short, it's the delay in receiving a response.",
+   "Think of a database index as a map in a city, helping you quickly find your way to a specific location. In short, it speeds up data retrieval by organizing data in a way that makes searching easier.",
+   "Think of computers using binary like a language that uses only two sounds, like \"on\" and \"off,\" to communicate. In short, binary is efficient and straightforward for computers to process and store information.",
+   "Think of a neural network as a complex system of interconnected nodes that process information, much like how neurons in your brain process sensory data. In short, it's a computational model inspired by the human brain's structure and function.",
+   "Think of technical debt as a backlog of unfinished tasks in a project, where each task represents a piece of code that needs to be fixed or improved. In short, it's the cost of not investing enough time and effort in maintaining and improving the codebase.",
+   "Think of DNS as a phone book for the internet. It translates domain names like www.example.com into IP addresses so your computer can find and connect to the right website. In short, DNS helps your computer navigate the internet by converting human-readable domain names into machine-readable IP addresses.",
+   "Think of a memory leak as a leaky faucet that slowly empties your bathtub, leaving you with less water. In short, it's when a program uses more memory than it should, causing the system to run out of space.",
+   "Think of an operating system as the central control panel for your computer, managing all the hardware and software to make your computer run smoothly. In short, it's the interface between you and your computer's hardware."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 150
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931474953889847,
+    "margin": -6.67572021484375e-06,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6804912686347961,
+    "margin": 0.2550625801086426,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6680754870176315,
+    "margin": 0.5119762420654297,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6513866931200027,
+    "margin": 0.857757568359375,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6060113310813904,
+    "margin": 1.8440475463867188,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6091093420982361,
+    "margin": 1.7621102333068848,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.599723607301712,
+    "margin": 1.9708333015441895,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6341938823461533,
+    "margin": 1.2467553615570068,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6006501466035843,
+    "margin": 2.000675678253174,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5753029435873032,
+    "margin": 2.5166540145874023,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.009633351117372513
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5533651560544968,
+    "margin": 3.0316176414489746,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5587803274393082,
+    "margin": 2.9251136779785156,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5199452042579651,
+    "margin": 3.8606624603271484,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5419105589389801,
+    "margin": 3.335695266723633,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5951955914497375,
+    "margin": 2.169382095336914,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.4699164107441902,
+    "margin": 5.289140939712524,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5409795939922333,
+    "margin": 3.354654312133789,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.4975452795624733,
+    "margin": 4.650087356567383,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.49475888162851334,
+    "margin": 4.712921142578125,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.4812132269144058,
+    "margin": 4.88610577583313,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.03285718709230423
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.4281262531876564,
+    "margin": 6.412727355957031,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.47328023612499237,
+    "margin": 5.281233072280884,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.4953329265117645,
+    "margin": 4.52103328704834,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.4479004442691803,
+    "margin": 5.921852350234985,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.4440019801259041,
+    "margin": 6.421522617340088,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.3970775902271271,
+    "margin": 7.453638076782227,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.45074690133333206,
+    "margin": 5.783926963806152,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.46539996564388275,
+    "margin": 5.468544006347656,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.3603479638695717,
+    "margin": 8.505783081054688,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.488344244658947,
+    "margin": 4.719438552856445,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.07008372992277145
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.48261144012212753,
+    "margin": 4.885246753692627,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.3242862746119499,
+    "margin": 9.956007957458496,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.4293559417128563,
+    "margin": 6.245737075805664,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.4565419554710388,
+    "margin": 5.7127838134765625,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.3956434354186058,
+    "margin": 7.512362480163574,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.3599877282977104,
+    "margin": 9.595571994781494,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.42407289147377014,
+    "margin": 6.927761077880859,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.3032541275024414,
+    "margin": 10.477503776550293,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "kl": 0.10588879138231277
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 215.65,
+  "answers": [
+   "Think of a firewall like a gatekeeper at a school entrance. It checks visitors (data packets) and lets in only those who are authorized (allowed). In short, it protects your network by filtering and controlling who can access it.",
+   "Think of a hash table as a well-organized library where each book is assigned a unique number (like a barcode). When you want to find a book, you just look up the number, and it's right there. In short, it uses a quick lookup method to find things fast.",
+   "Think of recursion like a recipe where you follow the same steps to make a dish, just like you do to make a cake. In short, it's a process where a function calls itself to solve a problem.",
+   "Think of a program as a recipe. A compiler is like a chef who reads the recipe and then cooks it up into a dish you can eat. In short, a compiler translates the program's code into a format that computers can understand and execute.",
+   "Think of a load balancer as a traffic cop for your website, directing visitors to the right server to handle their requests efficiently. In short, it distributes traffic evenly across servers to ensure fast and reliable service.",
+   "Think of an API as a set of rules and guidelines that allows different software programs to talk to each other, just like how you can use a recipe to bake a cake. In short, APIs help different apps and services communicate and share data.",
+   "Think of a race condition as a situation where multiple people try to use a resource at the same time, causing confusion and errors. In short, it's when different processes or threads access a shared resource in an unpredictable way.",
+   "Think of caching like a fast, local copy of your favorite TV show. When you watch, it's quick and doesn't slow down the rest of your day. In short, caching speeds up websites by storing frequently used content locally.",
+   "Think of version control like keeping track of different versions of a story you're writing. You can save drafts, make changes, and revert to previous versions if needed. In short, it helps manage and share your work efficiently.",
+   "Think of overfitting in machine learning as when a model learns the noise in the data instead of the important patterns. In short, it makes the model perform well on training data but poorly on new, unseen data.",
+   "Think of a container in Docker as a pre-made, portable box that holds all the necessary tools and software to run a specific program. In short, it's a way to package and run applications efficiently.",
+   "Think of public key encryption like a secret handshake. You have a special key that you share with others, but only they have the key to unlock your messages. In short, it's a way to securely send messages without needing to share your password.",
+   "Think of latency as the time it takes for your computer to respond to a command, like waiting for a response from a friend who's far away. In short, it's the delay in communication or processing.",
+   "Think of a database index like a road map for your house. It helps you quickly find the room you want to visit, just like a map helps you find your way around a city. In short, it speeds up data retrieval.",
+   "Think of computers using binary like a language where all information is expressed using just two symbols: 0 and 1. In short, binary simplifies the complex task of processing data.",
+   "Think of a neural network as a group of interconnected nodes that process information much like the human brain does. In short, it's a complex system that learns from data to make predictions or decisions.",
+   "Think of technical debt as unfinished work in your code, like a pile of undone tasks that need to be addressed. In short, it's the cost of shortcuts in software development that can lead to bugs and inefficiencies.",
+   "Think of DNS as a phone book for the internet. It translates website names into IP addresses, making it easy for you to type a website name into your browser. In short, DNS helps you find and access websites by converting names into addresses.",
+   "Think of a memory leak like a sponge that keeps absorbing water but never lets it out. In short, it wastes memory by not releasing it when it's no longer needed.",
+   "Think of an operating system like the software that runs on top of your computer, managing all the hardware and providing a user-friendly interface. In short, it's the software that makes your computer work."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 150
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931481659412384,
+    "margin": -6.67572021484375e-06,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.683692142367363,
+    "margin": 0.06339454650878906,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.673806369304657,
+    "margin": 0.13100051879882812,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6612179726362228,
+    "margin": 0.2172079086303711,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6247814744710922,
+    "margin": 0.4759101867675781,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6276080310344696,
+    "margin": 0.453157901763916,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6181215196847916,
+    "margin": 0.5215892791748047,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6457751989364624,
+    "margin": 0.3303401470184326,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6198842078447342,
+    "margin": 0.5186624526977539,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5986024886369705,
+    "margin": 0.6634125709533691,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.000614390941336751
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5770031362771988,
+    "margin": 0.8268947601318359,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.587848499417305,
+    "margin": 0.7504572868347168,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5489174723625183,
+    "margin": 1.0498995780944824,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.569500058889389,
+    "margin": 0.8912110328674316,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.6063691973686218,
+    "margin": 0.6330146789550781,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5052970573306084,
+    "margin": 1.435833215713501,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.563377857208252,
+    "margin": 0.9396824836730957,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5268698409199715,
+    "margin": 1.2799673080444336,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.5177151337265968,
+    "margin": 1.3482394218444824,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5130737721920013,
+    "margin": 1.3510191440582275,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.002035305369645357
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.4577270820736885,
+    "margin": 1.8463993072509766,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5006182342767715,
+    "margin": 1.5042884349822998,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.5195241421461105,
+    "margin": 1.2957186698913574,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.4798003360629082,
+    "margin": 1.679762601852417,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.46644873544573784,
+    "margin": 1.9018833637237549,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.43692829459905624,
+    "margin": 2.0767736434936523,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.4691072627902031,
+    "margin": 1.743058204650879,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.4840323254466057,
+    "margin": 1.6503081321716309,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.38764457404613495,
+    "margin": 2.5283069610595703,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.5063604265451431,
+    "margin": 1.410501480102539,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.004311724100261927
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.49729350954294205,
+    "margin": 1.50581693649292,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.3444110080599785,
+    "margin": 3.088833808898926,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.4468142241239548,
+    "margin": 1.9162473678588867,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.4697130098938942,
+    "margin": 1.7784385681152344,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.4193752259016037,
+    "margin": 2.263153076171875,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.3788604103028774,
+    "margin": 2.9791016578674316,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.4423714652657509,
+    "margin": 2.0813374519348145,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.3407101482152939,
+    "margin": 3.0386581420898438,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "kl": 0.006574899423867464
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9800000000000001,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 241.5,
+  "answers": [
+   "Think of a firewall as a gatekeeper at a school, checking IDs and allowing only authorized visitors (data) to enter. In short, it controls access to your network.",
+   "Think of a hash table as a well-organized library where each book is labeled with a unique number. When you want to find a book, you just look up the number, and it's right there. In short, it finds things quickly by using a hash function to map keys to specific locations.",
+   "Think of recursion like a recipe where you follow a set of instructions to make a bigger batch of the same dish. In short, it's a process where a function calls itself repeatedly to solve a problem.",
+   "Think of a compiler as a translator that converts code written in a programming language into a format that a computer can understand and execute. In short, it ensures the code is correctly interpreted and can run smoothly.",
+   "Think of a load balancer as a traffic director for your website. It distributes traffic evenly across multiple servers, ensuring no single server gets too much work and keeping your website fast and reliable. In short, it manages and distributes web traffic to multiple servers.",
+   "Think of an API as a set of rules and protocols that allows different software applications to communicate and share data. In short, it's a way for different programs to talk to each other.",
+   "Think of a race condition as a game where players try to reach a finish line first, but they can't agree on who should go first. In short, it's when multiple processes or threads access shared resources without proper synchronization, leading to unpredictable results.",
+   "Think of caching like a virtual postbox for your website. When you visit a page, your browser first checks the postbox to see if the page is already there. If it is, it's delivered quickly, just like a pre-arranged delivery. In short, caching speeds up website loading by storing frequently used pages.",
+   "Think of version control like keeping a record of different versions of a story you're writing. Each version is like a chapter, and you can easily switch back to a previous chapter if needed. In short, it helps manage and track changes in your work.",
+   "Think of overfitting in machine learning like trying to fit a perfectly shaped box to a single piece of paper. The box is too specific and doesn't fit the paper well, making it hard to use. In short, overfitting occurs when a model is too complex and fits the training data too closely, including its noise and outliers, making it poor at predicting new, unseen data.",
+   "Think of a container like a sealed box that holds all the necessary parts to run a program, just like how a container in Docker holds all the files and settings needed to run a specific application. In short, it's a way to package and run applications independently.",
+   "Think of public key encryption like a secret code that you share with others. You have a special key (public key) that anyone can use to encrypt messages, but only you can use the other key (private key) to decrypt them. In short, it's a way to securely send messages to someone without them knowing the password.",
+   "Think of latency as the delay when you're trying to watch a movie on a slow internet connection. In short, it's the time it takes for data to travel from one place to another.",
+   "Think of a database index as a map that helps you quickly find the information you need in a large library. In short, it speeds up data retrieval.",
+   "Think of computers using binary like using base-10 (decimal) for humans. Binary is simpler and faster for computers to process and store information. In short, binary makes computers efficient and fast.",
+   "Think of a neural network as a brain that processes information by connecting many simple processors (neurons) to solve complex problems. In short, it's a system that learns from data to make decisions.",
+   "Think of technical debt as unpaid bills in your home, like unpaid rent or utilities. It's when you delay fixing problems in your code to save time, but it costs you in the long run. In short, technical debt is when you don't address code issues quickly, leading to more problems later.",
+   "Think of DNS as a phonebook for the internet. It translates domain names like www.example.com into IP addresses so your computer can find and connect to the right server. In short, DNS helps you find websites easily.",
+   "Think of a memory leak like leaving a door open in a house. Just as the house gets colder and colder, memory leaks cause your computer's memory to slowly run out, making it slow and less efficient. In short, memory leaks waste computer resources by not properly releasing memory.",
+   "Think of an operating system like the control panel in your house, where you can turn on lights, adjust the thermostat, and manage other household functions. In short, it's the software that manages your computer's hardware and software."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.001001313328743
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.7425167113542557
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.1888088881969452
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.9830686897039413
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.375456541776657
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.9494308680295944
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.7829747796058655
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.9859315603971481
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.0521335899829865
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.144087702035904
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.0745478421449661
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.9069642573595047
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.0080277025699615
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.0276580452919006
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.1562472432851791
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 1.0786373317241669
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.9605221748352051
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.7745893001556396
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 1.0495687276124954
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 1.013512298464775
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.9840943962335587
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.0914641469717026
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 1.0940535366535187
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 1.0746275633573532
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.9739722013473511
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.8283523768186569
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 1.1134915947914124
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.1868289858102798
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.7430182844400406
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 1.0336748510599136
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 1.2277952432632446
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 1.057926669716835
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.9252396821975708
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.7810693085193634
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.858243316411972
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 1.022490218281746
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.8746147304773331
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.9063253104686737
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 1.0172168016433716
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 1.1096742451190948
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.9840576946735382
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.9388036876916885
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.9070086032152176
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 1.0328742563724518
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.8924805670976639
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.8906019330024719
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.8585801720619202
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.9095975011587143
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 1.0372349470853806
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 1.0163937956094742
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 1.0267241597175598
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.9490842968225479
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.9416785091161728
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.6999348998069763
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 1.0651807487010956
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.9118249863386154
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 1.017503634095192
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 1.0415059477090836
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 1.0041816383600235
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.8427448868751526
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.8497603535652161
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 1.1002141535282135
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 1.0840778648853302
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 1.0099868178367615
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 1.0625470578670502
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 1.0296011865139008
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.7629439756274223
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.9609442502260208
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.9254197776317596
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.9233428388834
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.7781351208686829
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.8472977727651596
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.883417159318924
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.8603885173797607
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.9479301273822784
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.9678321331739426
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.85866679251194
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 1.004213035106659
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.7829938158392906
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.9153255820274353
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.9727700650691986
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.9656778275966644
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.948160320520401
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 1.0737504959106445
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.8023250997066498
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.6830860301852226
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.641055092215538
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.9862333387136459
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.7434998229146004
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.5628543421626091
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.6781224310398102
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.82917121052742
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.8198877722024918
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.9144679456949234
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.7367430776357651
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.7364211529493332
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 1.047463208436966
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.7811999917030334
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.8036397397518158
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.9517977684736252
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.8647579699754715
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.9188431650400162
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.6750055700540543
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.8395332396030426
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.7703596577048302
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.8763494938611984
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.838454008102417
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.787480928003788
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.7234590835869312
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.8549657985568047
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.957960233092308
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.798353374004364
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.8360420912504196
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.5290287137031555
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.7020386233925819
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.8630759567022324
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.8548894673585892
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.7394427210092545
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.7784777656197548
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.9097371101379395
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.6509872227907181
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.5653085485100746
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.9588527977466583
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.7930760681629181
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.7544299438595772
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.8519603461027145
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.7338042855262756
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.7260850965976715
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.9158739447593689
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.7281328439712524
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.8127154856920242
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.972719356417656
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.8182036727666855
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 1.0338098257780075
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 1.1133632957935333
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.8832867667078972
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.8732715472579002
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.7618716359138489
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.9927495867013931
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 0.6738021187484264
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.9391897022724152
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.7544411867856979
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.8988568633794785
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.6444599330425262
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.9069937914609909
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.8342810422182083
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.8914079368114471
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.8014204278588295
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.7289574444293976
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.828854963183403
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.641386866569519
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.8070925027132034
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.865294337272644
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.9999884516000748
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.7754976898431778
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.7087575644254684
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.8226780891418457
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.7223711311817169
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.8202601671218872
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.8853992968797684
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.7158289551734924
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.9130387008190155
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.8613979667425156
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.8193340450525284
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.8252661675214767
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.8231345266103745
+   },
+   {
+    "phase": "sft",
+    "step": 167,
+    "sft_loss": 0.8417423665523529
+   },
+   {
+    "phase": "sft",
+    "step": 168,
+    "sft_loss": 1.1383823156356812
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9800000000000001,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 261.75,
+  "answers": [
+   "Think of a firewall as a gatekeeper at a school, checking IDs and allowing only authorized visitors in. In short, it filters and controls incoming and outgoing internet traffic to protect your computer and network.",
+   "Think of a hash table as a well-organized library where each book is neatly labeled with its title and author. When you want to find a book, you just look up the title or author, and it's right there. In short, it finds things quickly by using a special code (hash function) to quickly locate the correct place in the table.",
+   "Think of recursion like a game of telephone. You whisper a message to a friend, who then whispers it to another friend, and so on. Each person adds a little more to the message, but the final message is the same as the original. In short, recursion is when a function calls itself repeatedly to solve a problem.",
+   "Think of a compiler as a translator that converts your written instructions into a language the computer can understand. In short, it ensures your code is clear and correct before the computer runs it.",
+   "Think of a load balancer as a traffic cop for your website, directing visitors to the right server to handle their requests efficiently. In short, it distributes traffic evenly to servers, ensuring no one server gets too much work.",
+   "Think of an API as a set of rules for a library. Just as a library has specific ways to borrow books, APIs have specific ways for other programs to access and use data. In short, APIs make it easy for different programs to share and use information.",
+   "Think of a race condition as a game where you and your friends try to reach the finish line first, but you're not sure if you're faster because everyone is moving at different speeds. In short, it's when multiple processes or threads access shared resources without proper synchronization, leading to unpredictable results.",
+   "Think of caching like a library where you keep copies of the most popular books. When you visit the library again, you can quickly find the book you want without having to ask for it every time. Similarly, caching stores frequently accessed web pages in your computer's memory, so you don't have to wait for the full page to load every time you visit a website. In short, caching speeds up your browsing experience by reducing the time it takes to load pages.",
+   "Think of version control like keeping a record of different versions of a story you're writing. Each time you make changes, you add a new page to the story, and you can always go back to a previous version if needed. In short, it helps you manage and track changes in your work.",
+   "Think of overfitting in machine learning like trying to fit a puzzle with too many pieces to a specific shape. The model becomes too complex and fits the training data perfectly but fails to generalize to new, unseen data. In short, it means the model is too specific to the training data and not general enough for real-world use.",
+   "Think of a container as a sealed box that holds all the necessary parts to run a program, just like how a toy box holds all the parts to build a toy. In short, it's a way to package and run software applications.",
+   "Think of public key encryption like a secret code that you share with your friend. You both use different keys to encrypt and decrypt messages, but only your friend can read the messages because they have the correct key. In short, it's a way to securely send messages to someone without them knowing the password.",
+   "Think of latency as the delay when you're waiting for a response, like waiting for a friend to answer your text. In short, it's the time it takes for a computer to process and send information.",
+   "Think of a database index as a map in a city. It helps you find your way to a specific place faster by showing the best routes. In short, it speeds up data retrieval.",
+   "Think of computers using binary like a language everyone understands. Just as we speak English, computers use binary (0s and 1s) to communicate and process information. In short, binary simplifies the complex tasks computers perform.",
+   "Think of a neural network as a brain that processes information, much like how your brain sorts and understands the world around you. In short, it's a system that learns and makes decisions by processing data.",
+   "Think of technical debt as a backlog of unfinished tasks in your to-do list. Just like how you might put off cleaning your room, leaving it messy, technical debt is when you delay fixing code or making it more efficient. In short, it's when you don't address issues in your code, making it harder to maintain and update.",
+   "Think of DNS as a phone book for the internet. It translates website names into IP addresses, making it easy for you to type a website name into your browser. In short, DNS helps you find websites quickly and easily.",
+   "Think of a memory leak like leaving a door open in a house. You keep forgetting to close it, and the house gets more and more empty. In short, a memory leak is when a program keeps using memory without releasing it, causing the system to run out of space.",
+   "Think of an operating system like the host you sit on at a restaurant, where all the food and services are provided. In short, it's the software that manages your computer's hardware and software."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 150
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931442469358444,
+    "margin": 5.8650970458984375e-05,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.684372678399086,
+    "margin": 0.17653846740722656,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6755454689264297,
+    "margin": 0.3561248779296875,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6581439822912216,
+    "margin": 0.7168741226196289,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6523900479078293,
+    "margin": 0.842557430267334,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6175611168146133,
+    "margin": 1.578857421875,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6328788250684738,
+    "margin": 1.26814603805542,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.628142923116684,
+    "margin": 1.3574647903442383,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6227417588233948,
+    "margin": 1.4805235862731934,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5549221485853195,
+    "margin": 3.012556552886963,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.005824349354952574
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5716340690851212,
+    "margin": 2.6812071800231934,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5776397585868835,
+    "margin": 2.4736785888671875,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5942448079586029,
+    "margin": 2.1379318237304688,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5697242245078087,
+    "margin": 2.8063974380493164,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5385338366031647,
+    "margin": 3.4083194732666016,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5536610260605812,
+    "margin": 3.0535073280334473,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5719763040542603,
+    "margin": 2.665926933288574,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5226076170802116,
+    "margin": 3.8332905769348145,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.51351198554039,
+    "margin": 4.1221582889556885,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.49053001403808594,
+    "margin": 4.75789213180542,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.02070760726928711
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.4196840301156044,
+    "margin": 6.823258399963379,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5586414262652397,
+    "margin": 3.059803009033203,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.439411886036396,
+    "margin": 6.0081634521484375,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.5130918398499489,
+    "margin": 4.527044296264648,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.41664715111255646,
+    "margin": 6.674308776855469,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.4849294647574425,
+    "margin": 4.954943656921387,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.5203198045492172,
+    "margin": 3.8589277267456055,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.48902134597301483,
+    "margin": 4.714148998260498,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.3884051591157913,
+    "margin": 7.466573715209961,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.5287891775369644,
+    "margin": 3.738581657409668,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.04319152981042862
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.4939987510442734,
+    "margin": 4.692153692245483,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.4253429248929024,
+    "margin": 6.4246110916137695,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.4093923419713974,
+    "margin": 7.187155723571777,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.4850795120000839,
+    "margin": 4.831422328948975,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.4711303561925888,
+    "margin": 5.169163227081299,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.4203239008784294,
+    "margin": 6.5461132526397705,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.36226190254092216,
+    "margin": 8.879966259002686,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.3307778388261795,
+    "margin": 9.3637113571167,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "kl": 0.06700367480516434
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9800000000000001,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.75,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 233.35,
+  "answers": [
+   "Think of a firewall as a gatekeeper at a school, checking IDs and allowing only authorized visitors (data) to enter. In short, it controls access to your network.",
+   "Think of a hash table as a well-organized library where each book is labeled with a unique number. When you want to find a book, you just look up the number, and it's right there. In short, it finds things quickly by using a hash function to map keys to specific locations.",
+   "Think of recursion like a recipe where you follow the same recipe to make a bigger batch. In short, it's a process where a function calls itself repeatedly to solve a problem.",
+   "Think of a compiler as a translator that converts code written in a programming language into a format that a computer can understand and execute. In short, it ensures the code is correctly interpreted and can run smoothly.",
+   "Think of a load balancer as a traffic director for your website. It distributes traffic evenly across multiple servers, ensuring no single server gets too much work and keeping your website fast and reliable. In short, it manages and distributes traffic to servers.",
+   "Think of an API as a set of rules and protocols that allows different software applications to communicate and share data. In short, it's a way for different programs to talk to each other.",
+   "Think of a race condition as a game where players try to reach a treasure chest first, but they can't agree on who should go first. In short, it's when multiple processes access a shared resource without proper synchronization, leading to unpredictable results.",
+   "Think of caching like a virtual postbox for your website. When you visit a page, your browser first checks the postbox to see if the page is already there. If it is, it's delivered quickly, just like a pre-arranged delivery. In short, caching speeds up website loading by storing frequently used pages.",
+   "Think of version control like keeping a record of different versions of a story you're writing. Each time you make changes, you save a new version, so you can go back and read old versions if needed. In short, it helps you manage and track changes to your work.",
+   "Think of overfitting in machine learning like trying to fit a puzzle that's too small for your hands. The model becomes too complex and fits the noise in the data instead of the actual pattern. In short, it means the model learns the training data too well, including its noise, and doesn't generalize well to new data.",
+   "Think of a container like a sealed box in a warehouse. It holds all the necessary parts to run a program, just like how a box holds all the items needed to build a toy. In short, containers help manage and run applications efficiently.",
+   "Think of public key encryption like a secret code that you share with others. You have a special key (public key) that anyone can use to encrypt messages, but only you can use the other key (private key) to decrypt them. In short, it's a way to securely send messages to someone without them knowing the password.",
+   "Think of latency as the delay when you're trying to watch a movie on Netflix. It's the time it takes for the video to start playing after you click play. In short, latency is the delay in data transmission.",
+   "Think of a database index as a map in a city. It helps you quickly find the nearest store by knowing the main street. In short, it speeds up data retrieval.",
+   "Think of computers using binary like a language everyone understands. Just as we use words to communicate, computers use binary (1s and 0s) to process information efficiently. In short, binary simplifies the complex task of processing data.",
+   "Think of a neural network as a brain that processes information by connecting many simple processors (neurons) to solve complex problems. In short, it's a system that learns from data to make decisions.",
+   "Think of technical debt as a backlog of unfinished tasks in your project, like a pile of undone chores. In short, it's when you delay fixing code issues to save time, but it can lead to bigger problems later.",
+   "Think of DNS as a phonebook for the internet. It translates domain names like www.example.com into IP addresses so your computer can find and connect to the right server. In short, DNS helps you find websites easily.",
+   "Think of a memory leak like leaving a door open in a house. The house keeps getting fuller and fuller, but you can't close the door. In short, a memory leak is when a program keeps using more and more memory without releasing it.",
+   "Think of an operating system like the control panel in your house, where you can turn on lights, adjust the thermostat, and control other household devices. In short, it manages and controls all the computer's hardware and software."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 150
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.693138375878334,
+    "margin": 5.8650970458984375e-05,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6866040974855423,
+    "margin": 0.043816566467285156,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6798108220100403,
+    "margin": 0.0896916389465332,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6666268557310104,
+    "margin": 0.1800079345703125,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6618510633707047,
+    "margin": 0.2139596939086914,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6339214593172073,
+    "margin": 0.4082174301147461,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6452576965093613,
+    "margin": 0.3319578170776367,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6417556554079056,
+    "margin": 0.35454511642456055,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6380035728216171,
+    "margin": 0.38173818588256836,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5800152122974396,
+    "margin": 0.8081393241882324,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.00035978970117866993
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5928429961204529,
+    "margin": 0.7249526977539062,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.6007363498210907,
+    "margin": 0.6500556468963623,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.6133501529693604,
+    "margin": 0.5647239685058594,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5906529501080513,
+    "margin": 0.757939338684082,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.564806804060936,
+    "margin": 0.9251708984375,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5775717496871948,
+    "margin": 0.8294632434844971,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5973528921604156,
+    "margin": 0.6893725395202637,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5506132990121841,
+    "margin": 1.0466091632843018,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.5369327217340469,
+    "margin": 1.1718368530273438,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5246268734335899,
+    "margin": 1.278860092163086,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.0012663330417126417
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.46384237706661224,
+    "margin": 1.8209128379821777,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5730622559785843,
+    "margin": 0.8903074264526367,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.4853436127305031,
+    "margin": 1.5831103324890137,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.533408984541893,
+    "margin": 1.2957329750061035,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.4631354585289955,
+    "margin": 1.779939889907837,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5093420669436455,
+    "margin": 1.4287500381469727,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.5463137030601501,
+    "margin": 1.0712714195251465,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.5171639919281006,
+    "margin": 1.3203864097595215,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.4300712123513222,
+    "margin": 2.0736942291259766,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.5531879439949989,
+    "margin": 1.0436944961547852,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.002571594202890992
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.5116197019815445,
+    "margin": 1.4003028869628906,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.45167751610279083,
+    "margin": 1.880014419555664,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.4447004199028015,
+    "margin": 2.0165045261383057,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.5092011615633965,
+    "margin": 1.4018731117248535,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.4957047328352928,
+    "margin": 1.5059919357299805,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.46200738102197647,
+    "margin": 1.7904183864593506,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.38896869122982025,
+    "margin": 2.586711883544922,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.37334398925304413,
+    "margin": 2.645608901977539,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "kl": 0.003894836874678731
+   }
+  ]
+ }
+}
