@@ -5,6 +5,10 @@ Usage: python -m evaluation.choose <folder of results> [--final]
 The folder holds one folder per task and seed, named `<task>-seed<n>`, with practice.json
 and final.json. The rule was fixed before any final result was read: the recipe with the
 best average practice score over all tasks and seeds is reported, whatever it scores.
+
+One change was made after four of ten runs, with all final results still unread. DPO is
+skipped when the trained model makes too few mistakes to learn from. Such a run now counts
+with its SFT result, because that is the model a user would get.
 """
 
 import json
@@ -14,6 +18,7 @@ from pathlib import Path
 from evaluation.score import gate, mean
 
 PROMPT = "prompt"
+DPO_SETTINGS = ("dpo_original", "dpo_gentle")
 
 
 def load(folder: Path, name: str) -> dict[str, dict[str, dict]]:
@@ -21,7 +26,17 @@ def load(folder: Path, name: str) -> dict[str, dict[str, dict]]:
     files = sorted(folder.glob(f"*/{name}.json"))
     if not files:
         raise ValueError(f"no {name}.json below {folder}")
-    return {file.parent.name: json.loads(file.read_text(encoding="utf-8")) for file in files}
+    runs = {file.parent.name: json.loads(file.read_text(encoding="utf-8")) for file in files}
+    return {run: with_skipped_dpo(versions) for run, versions in runs.items()}
+
+
+def with_skipped_dpo(versions: dict[str, dict]) -> dict[str, dict]:
+    filled = dict(versions)
+    for mode in ("short", "long"):
+        for dpo in DPO_SETTINGS:
+            if f"{mode}_sft" in versions:
+                filled.setdefault(f"{mode}_{dpo}", versions[f"{mode}_sft"])
+    return filled
 
 
 def average_scores(runs: dict[str, dict[str, dict]]) -> dict[str, float]:
