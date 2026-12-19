@@ -213,17 +213,17 @@ export function Showcase() {
             <Shot
               className="lg:col-span-8"
               src="./teach.webp"
-              alt="The Teach page: a corrected answer with false struck out and true written in, and a note in the margin"
+              alt="The Teach page: a corrected commit message with feat struck out and docs written in, and a rule in the margin"
             >
               Corrections are marked in the answer. The rule that came with one stays in its margin.
             </Shot>
             <Shot
               className="lg:col-span-8 lg:col-start-5"
               src="./versions.webp"
-              alt="The Versions page: version 2 in use with 97 percent, version 1 not used"
+              alt="The Versions page: version 1 in use, with 35 percent before training and 78 percent after"
             >
-              Every version with its test result. The app scores on its own 6 test examples here, so
-              its numbers differ from the 40 emails above.
+              Every version with its test result. This one learned to write commit messages. A judge
+              model compared its answers with the wanted ones on 10 examples kept for testing.
             </Shot>
           </div>
         </section>

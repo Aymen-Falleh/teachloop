@@ -17,15 +17,13 @@ corrections beats rules in the prompt.
 
 The better recipe is chosen and built in: SFT on corrections and teacher examples, with the
 same long prompt the chat uses. On the final tests it beats the prompt with five examples by
-3.0 points on average, clearly on two tasks of five. The app's own job passed the gate with it.
+3.0 points on average, clearly on two tasks of five. A full round for commit messages,
+run by the app from start to switch, passed the gate with it.
 The final sets (`final.jsonl`) have now been read. Write new ones before the next change.
 
 ## Next
 
 1. Publish the showcase page, if the owner agrees. The repo has to be public first.
-2. A round with the new recipe, started with the button in the app. So far the job was sent by
-   a script. The app then fetched the result from Kaggle, passed it through the gate and
-   switched to it on the laptop, as the demo shows.
 
 ## Needed from the owner
 
