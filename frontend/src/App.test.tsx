@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 import { since } from "./Versions";
@@ -117,6 +117,30 @@ test("a correction is saved with its rule and shown as markup", async () => {
     { answer: "due Monday", rule: "Use weekdays." },
   ]);
   expect(screen.getByText("Friday").closest("p")!.className).toContain("marking");
+});
+
+test("JSON is edited one field per line and saved as the model wrote it", async () => {
+  const answer = '{"name": "Ana", "urgent": false}';
+  routes["GET /tasks/1/messages"] = [{ ...MESSAGE, answer }];
+  routes["POST /messages/5/correction"] = {};
+  const user = open("#/tasks/1/teach");
+  await user.click(await screen.findByRole("button", { name: "Correct this answer" }));
+  const box = screen.getByLabelText<HTMLTextAreaElement>("The answer you wanted");
+  expect(box.value).toBe('{\n  "name": "Ana",\n  "urgent": false\n}');
+  fireEvent.change(box, { target: { value: box.value.replace("false", "true") } });
+  await user.click(screen.getByRole("button", { name: "Save correction" }));
+  expect(sent("POST /messages/5/correction")).toEqual([
+    { answer: '{"name": "Ana", "urgent": true}', rule: null },
+  ]);
+});
+
+test("a git diff is shown as code under its file name", async () => {
+  const input = "--- a/src/cart.py\n+++ b/src/cart.py\n-    return 0\n+    return 1";
+  routes["GET /tasks/1/messages"] = [{ ...MESSAGE, input }];
+  open("#/tasks/1/teach");
+  expect(await screen.findByText("src/cart.py")).toBeTruthy();
+  expect(screen.getByText("return 1").parentElement!.textContent).toBe("+    return 1");
+  expect(screen.queryByText(/--- a/)).toBeNull();
 });
 
 test("a refused correction keeps the form open with the reason", async () => {
