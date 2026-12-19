@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
-/* The pen color belongs to corrections and problems. Buttons stay neutral, because a
-   red button looks like it deletes something. */
+/* See DESIGN.md. Red removes and blue writes. Neither is used for decoration. */
 @theme {
-  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "DejaVu Sans Mono", monospace;
-  --color-page: light-dark(#ffffff, #16181b);
-  --color-side: light-dark(#f1f3f5, #1e2125);
-  --color-line: light-dark(#d5dade, #363b42);
-  --color-field: light-dark(#868e96, #747d88);
-  --color-ink: light-dark(#1b1f24, #e9ecef);
-  --color-soft: light-dark(#545d67, #a7b0ba);
-  --color-pen: light-dark(#b92f14, #ff8266);
-  --color-pen-wash: light-dark(#fdeae5, #43231c);
-  --color-good: light-dark(#17693a, #74d39a);
-  --color-good-wash: light-dark(#e2f4e8, #1b3526);
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-desk: light-dark(#2c584c, #101d19);
+  --color-desk-deep: light-dark(#214439, #1b2e28);
+  --color-on-desk: light-dark(#f3f8f6, #e6eeeb);
+  --color-on-desk-soft: light-dark(#c9dcd5, #a3b8b0);
+  --color-sheet: light-dark(#ffffff, #1b2321);
+  --color-tint: light-dark(#edf2f0, #26312e);
+  --color-line: light-dark(#d2dcd8, #394743);
+  --color-field: light-dark(#7b8b85, #71827b);
+  --color-ink: light-dark(#16211d, #e8eeeb);
+  --color-soft: light-dark(#51605a, #a7b5af);
+  --color-red: light-dark(#c2261c, #ff8f82);
+  --color-red-tint: light-dark(#fdebe9, #45211d);
+  --color-blue: light-dark(#1d4dc0, #94b5ff);
+  --color-blue-tint: light-dark(#e7eefd, #1f3059);
+  --color-on-blue: light-dark(#ffffff, #0c1a3a);
+  --shadow-sheet: 0 1px 2px rgb(8 24 18 / 0.18), 0 6px 18px -8px rgb(8 24 18 / 0.35);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -23,30 +28,84 @@
     scrollbar-color: var(--color-field) transparent;
   }
   body {
-    background: var(--color-page);
+    background: var(--color-desk);
     color: var(--color-ink);
-    font-variant-numeric: tabular-nums;
   }
   ::selection {
-    background: var(--color-pen-wash);
+    background: var(--color-blue);
+    color: var(--color-on-blue);
   }
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-blue);
     outline-offset: 2px;
+  }
+  .on-desk :focus-visible,
+  .on-desk:focus-visible {
+    outline-color: var(--color-on-desk);
   }
   textarea,
   input {
-    caret-color: var(--color-pen);
+    caret-color: var(--color-blue);
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
   }
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* The editor's marks. Gradients are used as lines so they follow the text onto new rows. */
+@layer components {
+  .struck,
+  .written {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    background-repeat: no-repeat;
+  }
+  .struck {
+    color: var(--color-soft);
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-red), var(--color-red));
+    background-size: 100% 2px;
+    background-position: 0 58%;
+  }
+  .written {
+    color: var(--color-blue);
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-blue), var(--color-blue));
+    background-size: 100% 2px;
+    background-position: 0 100%;
+  }
+  /* The one signature moment: strike first, then write. --i is the order of the mark. */
+  .marking .struck {
+    animation: draw 240ms var(--ease-out) calc(min(var(--i), 6) * 90ms) backwards;
+  }
+  .marking .written {
+    animation:
+      draw 320ms var(--ease-out) calc(220ms + min(var(--i), 6) * 90ms) backwards,
+      write 260ms var(--ease-out) calc(220ms + min(var(--i), 6) * 90ms) backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    background-size: 0% 2px;
+  }
+}
+@keyframes write {
+  from {
+    color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
