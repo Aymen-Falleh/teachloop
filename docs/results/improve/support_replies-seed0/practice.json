@@ -1,0 +1,3045 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9380952380952381,
+    "low": 0.9142857142857143,
+    "high": 0.9619047619047619
+   },
+   "correct": {
+    "mean": 0.5666666666666667,
+    "low": 0.4,
+    "high": 0.7333333333333333
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 0.9,
+    "low": 0.8,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.6666666666666666,
+    "low": 0.5,
+    "high": 0.8333333333333334
+   },
+   "sign_off": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 177.06666666666666,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. The team will check the issue and let you know what we can do next.\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nI'm sorry you're having issues with the chairs. The team will check which chairs are affected and see what we can do to sort it out.\n\nThe Alder & Pine team",
+   "Hi there,\n\nWe're sorry for the delay. The team will check your order and let you know when it's ready. Thank you for your patience.\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nI'm sorry to hear about the mistake with your shelf. The team will check the order and process a refund. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThe walnut coffee table will not lighten if it stands in the sun. The team will check the finish and let you know.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nI'm sorry for the mix-up. The mirror you ordered is not available. Could you please provide the correct order number? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nThank you for letting us know. The team will check and will not ship the cabinet. Please let us know if you need any assistance with your move.\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThe Harlow bed fits mattresses up to 16 inches thick. Please check the dimensions of your mattress to ensure it will fit.\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry your nightstand arrived soaked. The team will check the damage and see what we can do. Could you send us a photo of the damage?\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nI'm sorry for the delay. The team will check the status of your order. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThe pine dresser is unfinished. You can paint it to your liking. The Alder & Pine team will check which finishes are available.\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the drawer handle. The team will check which handle you need. Could you tell us the step you are on in the manual?\n\nThe Alder & Pine team",
+   "Hi there,\n\nWe're sorry for the inconvenience. The team will check your order and process a refund as soon as possible. Please provide your order number for verification.\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nI'm sorry to hear about the armchair. The team will check if we can change the fabric. Could you send us a photo of the armchair so we can see the damage?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your feedback on the bench. To prevent it from scratching your floor, we recommend using a protective mat or placing a soft pad under the bench. The team will check which protective measures are available.\n\nThe Alder & Pine team",
+   "Hi Elif Kaya,\n\nThank you for bringing this to our attention. The invoice has been corrected. If you need to make any changes to your order, please let us know.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the broken glass door. The team will check which door you need. Could you tell us the step you are on in the manual?\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nWe do not deliver to the fourth floor without a lift. The team will check which delivery options are available.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nWe're sorry to hear about the issue with your stool. The team will check the payment status and get back to you as soon as possible.\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nThank you for your interest in the bunk bed. The instructions are currently only available in English. We will check if we can provide a German version. Could you please provide your order number so we can assist you further?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nThank you for your message. The team will check the order and let you know what's next.\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know. Your order 20745 has been cancelled. We appreciate your feedback and will check for a better fit.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for your interest in the floating shelf. The team will check the weight capacity. Is there a particular model you are interested in?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nWe're sorry for the inconvenience. The team will check the delivery schedule and will inform you as soon as possible.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nWe're sorry to hear about the strong smell. The team will check the product and let you know if there's anything we can do to address the issue.\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nI apologize for the confusion. We have reviewed the transaction and it appears there was an error. The team will check the order and correct the issue. Thank you for bringing this to our attention.\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for your interest in adding a second chair to your order. The team will check if we can accommodate your request. Could you please provide the order number and any additional details?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nI'm sorry to hear about the crack on your sofa. The team will check if this is covered under our warranty. Could you send us a photo of the damage?\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The cushions are made with hypoallergenic materials and are suitable for feather allergy sufferers. Please let us know if you need any further assistance.\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nI'm sorry for the inconvenience. The team will check the order and get back to you as soon as possible.\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9285714285714286,
+    "low": 0.9047619047619048,
+    "high": 0.9523809523809523
+   },
+   "correct": {
+    "mean": 0.5,
+    "low": 0.3333333333333333,
+    "high": 0.6666666666666666
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.5333333333333333,
+    "low": 0.36666666666666664,
+    "high": 0.7
+   },
+   "sign_off": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 157.3,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. Could you provide the order number 48213? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nThank you for reaching out. We'll check on the colour of your chairs and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nI'm sorry to hear about the delay. Could you please provide your order number 77102 so we can check?\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nThank you for reaching out. We're sorry to hear about the drilling issue. Could you please provide the order number for your team to check?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThank you for your question. The weight of your walnut coffee table will not change based on its position. The finish may darken slightly in direct sunlight, but the core material remains the same.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nThank you for letting us know. We'll check on your lamp and mirror orders. Could you tell us what the issues are?\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nI'm sorry to hear about your move. Could you please provide your order number so we can check and explain further?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThank you for your query. The Harlow bed is designed to accommodate a standard mattress size. Could you provide your mattress size?\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry to hear about the wet nightstand. The team will check on your order and get back to you.\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nI'm sorry to hear about your delay. Could you please provide your order number? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThank you for your interest in painting the pine dresser. The team will check if it has a coating. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the snapped drawer handle. Could you provide the order number? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. We can look into your refund request. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nThank you for reaching out. The team will check if the fabric can be changed. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your purchase. Use a soft, non-slip mat under the bench. The team",
+   "Hi Elif,\n\nThank you for bringing this to our attention. We will check and correct the invoice address for you.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. Could you please send us a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nThank you for your query. The team will check if the fourth floor is accessible without a lift.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nThank you for letting us know about the return. We'll check on your payment status. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nI'm sorry to hear that the instructions are in German. Could you please provide your order number so we can check?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nI'm sorry to hear about the missing items. Could you please provide your order number so we can check?\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know. We'll check on your order and see how we can help. Could you please provide the order number?\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for asking about the floating shelf's weight capacity. The team will check the manual for you. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nThank you for reaching out. We will check on the status of your wardrobe and get back to you.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nI'm sorry to hear about the strong varnish smell. Strong odors can sometimes occur, but it's important to check the manual for any specific instructions. Could you please send us the receipt for a quick check?\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nI'm sorry to hear about the charge. Could you please provide your order number so we can check?\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. We can certainly add a second chair to order 37264. Could you please provide your order number and the size you need?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nI'm sorry to hear about the cracked leg. Could you send us a photo? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The team will check if the cushions are suitable for feather allergy sufferers. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nI'm sorry to hear you've had trouble with order 41886. Could you please provide the order number and a brief description of the issue? The team will check and get back to you.\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 2.099309265613556
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 1.872094064950943
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.839533120393753
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.9406220316886902
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.630730390548706
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.4190301299095154
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.3736713528633118
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.4568233489990234
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.3413284569978714
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.282262235879898
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.3228238224983215
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.1093603819608688
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.3968015164136887
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.6100727021694183
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.1608487218618393
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.9888201802968979
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.9548977613449097
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 1.1700943857431412
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.948518693447113
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.57778100669384
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.9358909875154495
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.9816987216472626
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.805547446012497
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.6151941418647766
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.6570920646190643
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.5347538888454437
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 1.0169130265712738
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.7749442085623741
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 1.015382394194603
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.7219975367188454
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.6782337874174118
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.7939192391932011
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.9363793656229973
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.6395431458950043
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 1.1399660557508469
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.7213563024997711
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 1.1255754232406616
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.556231401860714
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.5768289417028427
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.3486635275185108
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.5049877911806107
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.5809898152947426
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.706422783434391
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.6815548688173294
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.39926885813474655
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.5389004573225975
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 1.0044339075684547
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.7124486081302166
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.4673149511218071
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.7741304039955139
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.4324243888258934
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.7624855786561966
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.8180045634508133
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.598809003829956
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.43546072766184807
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.6195469722151756
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.8238635025918484
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.6481122374534607
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.3768572583794594
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.5073445588350296
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.848789356648922
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.5611312463879585
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.4743623808026314
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.5302998721599579
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.602014921605587
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.37316346541047096
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.4175528362393379
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.35221945494413376
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.43331534415483475
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.5579603798687458
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.3072575554251671
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.33434000611305237
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.38775255531072617
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.5552155300974846
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.5744789205491543
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.4286115691065788
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.6006934493780136
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.5015983022749424
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.623856071382761
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.32767388597130775
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.3010559603571892
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.44813261181116104
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.5308784395456314
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.2930675446987152
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.3063133619725704
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.278551883995533
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.48703818023204803
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.4249548427760601
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.47963032498955727
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.29670705273747444
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.4366578385233879
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.5230248607695103
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.3935735337436199
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.46046863682568073
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.4777964483946562
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.4169011041522026
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.3699153196066618
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.1698453351855278
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.18982714228332043
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.7110304832458496
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.26692504808306694
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.541797325015068
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.30017066933214664
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.5906348749995232
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.26563156582415104
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.321444746106863
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.517006166279316
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.35974910110235214
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.33697059005498886
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.26391392573714256
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.6007669344544411
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.47444865107536316
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.618534117937088
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.2701735869050026
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.2329921741038561
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.33998631313443184
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.45930553041398525
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.49488432332873344
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.3808218166232109
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.4811239503324032
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.5474808551371098
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.24230967089533806
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.4108089189976454
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.28877589851617813
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.594801627099514
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.32472415640950203
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.1984486859291792
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.32889964058995247
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.31366779282689095
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.32912064529955387
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.526129700243473
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.17418573051691055
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9333333333333333,
+    "low": 0.9047619047619048,
+    "high": 0.9619047619047619
+   },
+   "correct": {
+    "mean": 0.5666666666666667,
+    "low": 0.4,
+    "high": 0.7333333333333333
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.6333333333333333,
+    "low": 0.4666666666666667,
+    "high": 0.8
+   },
+   "sign_off": {
+    "mean": 0.9,
+    "low": 0.7666666666666667,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 167.66666666666666,
+  "answers": [
+   "Hi Sofia,\n\nThank you for reaching out. We’re sorry to hear about the wobbling desk. Could you provide more details on the floor and the desk’s position?\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nThank you for reaching out. We will check which chairs are a different colour and get back to you with the solution.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. The team will check on your order 77102 and get back to you with the status.\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nThank you for reaching out. We understand that a mistake was made. Could you provide the order number for your shelf? This will help us check your order and process a refund.\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThe walnut coffee table will not lighten up if it stands in the sun. The color of wood is determined by the tree's species and the wood's natural aging process, not by its exposure to sunlight.\n\nThe team",
+   "Hi Hannah,\n\nThank you for reaching out. The team will check on your mirror order and get back to you.\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nThank you for letting us know. The team will check if your cabinet can be shipped via a different method. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThe Harlow bed is designed to accommodate a standard mattress size, which is typically 180cm x 200cm. However, we recommend checking the manufacturer's guidelines for the exact size that fits your bed.\n\nThe team",
+   "Hi Priya,\n\nI'm sorry to hear about the wet nightstand. The team will check on your order and get back to you with the next steps.\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nThank you for reaching out. The team will check on your order status and get back to you with the next steps.\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThank you for reaching out. The pine dresser comes with a natural finish, but you can certainly paint it. Use a high-quality paint suitable for wood and follow the manufacturer's instructions.\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nThank you for reaching out. The team will check on your order and see if there was a problem with the handle. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. The team will look into your order and explain the refund options. Could you tell us what went wrong with your purchase?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nThank you for reaching out. The team will check if the fabric on your armchair can be changed. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for reaching out. The team will check which finish is best for protecting your floor. The team will also advise on the best way to use the bench.\n\nThe Alder & Pine team",
+   "Hi Elif,\n\nThank you for bringing this to our attention. We will check the invoice and correct the address. Could you provide the order number for further assistance?\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. The team will check your order and get back to you with the next steps.\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nThank you for reaching out. The team will check if the fourth floor is accessible without a lift.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nThank you for reaching out. The team will check on your payment status for order 83621. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nThank you for reaching out. The team will check if there is a version in English. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nThank you for reaching out. The team will check on your order status. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for reaching out. The team will check on your order 20745 and see if it can be canceled. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi there,\n\nThe floating shelf can handle up to 200kg. Please check the weight capacity before placing your order.\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nThank you for reaching out. We promise to deliver your wardrobe before your guests arrive on Saturday. The team will check the status and keep you updated.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nThank you for reaching out. Strong varnish smell can be normal, but it might indicate a problem with the finish. The team will check the varnish application and discuss the options with you.\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nThank you for bringing this to our attention. We will look into the issue and ensure this doesn’t happen again.\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. We can certainly add a second chair to order 37264. Could you provide the order number and your team's access to this?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nI'm sorry to hear about the cracked leg. The team will check your order and explain the options.\n\nThe team",
+   "Hi Colette,\n\nThank you for reaching out. The team will check the cushions for feather allergy suitability. Is there a particular cushion model you're interested in?\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nThank you for reaching out. The team will check on order 41886 and get back to you.\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.7142857142857143,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 122
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931479871273041,
+    "margin": -1.633167266845703e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6836420297622681,
+    "margin": 0.19218730926513672,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.666324108839035,
+    "margin": 0.5532650947570801,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6598432660102844,
+    "margin": 0.682327151298523,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6523205786943436,
+    "margin": 0.8366661071777344,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6093621850013733,
+    "margin": 1.8357609510421753,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6377307176589966,
+    "margin": 1.1800695657730103,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6328916698694229,
+    "margin": 1.2727497816085815,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.5140233635902405,
+    "margin": 4.086441278457642,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6178334876894951,
+    "margin": 1.836045265197754,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.031814999878406525
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.6401338130235672,
+    "margin": 1.1244404315948486,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5265463814139366,
+    "margin": 3.771040439605713,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.610099196434021,
+    "margin": 1.8505585193634033,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5588687285780907,
+    "margin": 3.135342001914978,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5936293751001358,
+    "margin": 2.1103638410568237,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5367425754666328,
+    "margin": 3.4652196168899536,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.49923311173915863,
+    "margin": 4.539697647094727,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.4641026183962822,
+    "margin": 5.481389284133911,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.5123733803629875,
+    "margin": 4.078705787658691,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.49499619007110596,
+    "margin": 4.639030694961548,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.07674073427915573
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.5808123052120209,
+    "margin": 3.045835852622986,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5156406909227371,
+    "margin": 4.127233266830444,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.5569496974349022,
+    "margin": 3.054286479949951,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.3799423277378082,
+    "margin": 8.158535242080688,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.5913871079683304,
+    "margin": 2.2144291400909424,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5609427243471146,
+    "margin": 3.6445159912109375,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.529508501291275,
+    "margin": 3.8612794876098633,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.48187097162008286,
+    "margin": 5.362889409065247,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.5495774522423744,
+    "margin": 3.4249866008758545,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.5571361929178238,
+    "margin": 3.277034282684326,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.1243540570139885
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.5282195657491684,
+    "margin": 4.174369931221008,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "kl": 0.12897665798664093
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9333333333333333,
+    "low": 0.9095238095238095,
+    "high": 0.9571428571428572
+   },
+   "correct": {
+    "mean": 0.5333333333333333,
+    "low": 0.36666666666666664,
+    "high": 0.7
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.5333333333333333,
+    "low": 0.36666666666666664,
+    "high": 0.7
+   },
+   "sign_off": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 158.03333333333333,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. Could you provide the order number 48213? The team will check this for you.\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nThank you for reaching out. We will check which chairs are a different colour and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nI'm sorry to hear about the delay. Could you please provide your order number 77102 for further assistance?\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nThank you for reaching out. We're here to help. Could you please provide the order number for your shelf?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThank you for your question. The weight of your walnut coffee table will not change based on its position. The finish may darken slightly in direct sunlight, but the core material remains the same.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nThank you for letting us know about the mirror. We'll check on your order and get back to you.\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nI'm sorry to hear about your move. The team will check if your cabinet can be shipped again. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThank you for your query. The Harlow bed is designed to accommodate a standard mattress size. The team will check the available options for you.\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry to hear about the wet nightstand. The team will check on your order and get back to you.\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nThank you for your patience. The team will check on your order and get back to you with the next steps.\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThank you for your interest in painting the pine dresser. The team will check if it has a coating. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the snapped drawer handle. Could you provide the order number for further assistance?\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. We can look into your refund request. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nThank you for reaching out. The team will check if the fabric can be changed. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your purchase. Use a soft, non-slip mat under the bench. This will protect your floor.\n\nThe Alder & Pine team",
+   "Hi Elif,\n\nThank you for bringing this to our attention. We will check and correct the invoice address for you.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. Could you send us a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nThank you for your query. The team will check if the fourth floor is accessible without a lift.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nThank you for reaching out. The team will check on your payment for order 83621. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nI'm sorry to hear that the instructions are in German. Could you please provide your order number so we can check?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nI'm sorry to hear about the missing items. Could you provide your order number? The team will check on your order status.\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know about order 20745. We'll check if this is possible and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for asking about the floating shelf's weight capacity. The team will check the manual for this information. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nThank you for reaching out. We will check on the status of your wardrobe and get back to you with the latest information.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nThank you for bringing this to our attention. Strong varnish smell could be normal for the first few days, but it might indicate a problem. Could you check the ventilation and let us know if the smell persists?\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nI'm sorry to hear about the charge issue. Could you please provide your order number so we can check and resolve this for you?\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. We can certainly add a second chair to order 37264. Could you please provide your order number and the size you need?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nI'm sorry to hear about the cracked leg. Could you send us a photo? The team will check and explain the options.\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The team will check the cushions for feather allergy suitability. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nI'm sorry to hear you've had trouble with order 41886. The team will check on this for you. Could you provide the order number and a bit more about what you need?\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571
+  ],
+  "training_log": [
+   {
+    "mistakes": 122
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931496262550354,
+    "margin": -1.633167266845703e-05,
+    "preference_accuracy": 0.25
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6859636902809143,
+    "margin": 0.0482865571975708,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6728796511888504,
+    "margin": 0.13828718662261963,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6671327203512192,
+    "margin": 0.17659354209899902,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6628438532352448,
+    "margin": 0.20580029487609863,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6278373301029205,
+    "margin": 0.46911895275115967,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6505301892757416,
+    "margin": 0.29866647720336914,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.645897164940834,
+    "margin": 0.3279568552970886,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.5500725582242012,
+    "margin": 1.0590813159942627,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6384904086589813,
+    "margin": 0.4263343811035156,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.002286816481500864
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.6592707633972168,
+    "margin": 0.23499774932861328,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5606420040130615,
+    "margin": 0.9744961261749268,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.617571696639061,
+    "margin": 0.5424102544784546,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5863648280501366,
+    "margin": 0.8205389976501465,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.6201634258031845,
+    "margin": 0.5079246759414673,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5639925450086594,
+    "margin": 0.9296114444732666,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.537630520761013,
+    "margin": 1.1822607517242432,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5265878140926361,
+    "margin": 1.2609816789627075,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.5415426641702652,
+    "margin": 1.1181700229644775,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5446326211094856,
+    "margin": 1.0989331007003784,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.006682245992124081
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.6013340577483177,
+    "margin": 0.7285592555999756,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5587568208575249,
+    "margin": 1.0019527673721313,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.5905366241931915,
+    "margin": 0.7523925304412842,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.43094347417354584,
+    "margin": 2.1681900024414062,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.559729240834713,
+    "margin": 1.019068717956543,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5872955843806267,
+    "margin": 0.8746286630630493,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.5517798662185669,
+    "margin": 1.0566307306289673,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.5077307522296906,
+    "margin": 1.4100407361984253,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.5782540366053581,
+    "margin": 0.8644537925720215,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.5761278048157692,
+    "margin": 0.9426594972610474,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.01206914708018303
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.5527117103338242,
+    "margin": 1.1336311101913452,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "kl": 0.012552833184599876
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9380952380952381,
+    "low": 0.9142857142857143,
+    "high": 0.9619047619047619
+   },
+   "correct": {
+    "mean": 0.5666666666666667,
+    "low": 0.4,
+    "high": 0.7333333333333333
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.5666666666666667,
+    "low": 0.4,
+    "high": 0.7333333333333333
+   },
+   "sign_off": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 152.7,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. Could you provide a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nThank you for reaching out. We'll check on the chairs and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. We're sorry to hear about the delay. Could you please provide your order number 77102 so we can check on your sofa?\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nThank you for reaching out. We're here to help. Could you please provide the order number for your shelf?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThank you for your question. The walnut coffee table will not lighten if it stands in the sun. It's best to keep it in a cool, dry place.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nThank you for letting us know. We'll check on order 30958. What is the status?\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nThank you for letting us know. We'll check if the cabinet can be shipped back. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThank you for your question. The Harlow bed fits mattresses up to 1.8m x 2m. Could you provide your mattress dimensions?\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry to hear about the soaked nightstand. Could you please provide the order number 61547? The team will check and assist you further.\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nThank you for your patience. The team will check when your table is coming. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThe pine dresser has a natural finish. It's best to avoid painting as it may alter the look. If you're unsure, check the product details.\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the snapped handle. Could you provide the order number? The team will check this for you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. The team will check your order and explain the options. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nThank you for reaching out. We can certainly discuss changing the fabric on your armchair. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your feedback. We recommend using a soft, non-slip mat under your bench. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Elif Kaya,\n\nThank you for bringing this to our attention. We will correct the invoice address for you.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. Could you please provide a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nThank you for reaching out. We can check if we offer delivery to the fourth floor without a lift.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nThank you for reaching out. We've noted your order 83621. Could you please provide your order number so we can assist you further?\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nThank you for reaching out. We can provide instructions in English. Could you please confirm your order number?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nThank you for reaching out. We'll check on your order. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know. We will cancel order 20745 and find something that fits better.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for asking. The team will check the weight capacity for the floating shelf. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nThank you for reaching out. We will check on the availability of your wardrobe. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nThank you for reaching out. While some varnish can remain slightly strong, it's normal to check the product's instructions. The team will review this for you.\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nThank you for bringing this to our attention. We will look into the charge and get back to you.\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. We can certainly add a second chair to your order 37264. Could you please provide your order number so we can proceed?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nThank you for reaching out. We'll check if the crack is covered under our warranty. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The team will check if our cushions are suitable for feather allergy sufferers.\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nThank you for reaching out. We do read all emails about your order 41886. The team will check on this.\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 0.5765643045306206
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.9426793828606606
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 0.6933264210820198
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 0.7235868871212006
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 0.5860139871947467
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 0.9249163419008255
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 0.6289348229765892
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 0.8836610615253448
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 0.31436363980174065
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 0.4999053254723549
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.8390015214681625
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 0.6552621275186539
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 0.6158700585365295
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 0.42018936574459076
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 0.3898167950101197
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.3659503422677517
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.6708758026361465
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.40424385480582714
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 0.639070812612772
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.6351198814809322
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.877857118844986
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 0.7904022112488747
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.3645487613976002
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 0.8080427870154381
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.4221769645810127
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.4294189512729645
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.24940184131264687
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 0.4896264337003231
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.4101925157010555
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 0.31659016758203506
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 0.30803223699331284
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.35749776288866997
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 0.7954680025577545
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 0.4406476728618145
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.6560762263834476
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.19747368805110455
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 0.5758898854255676
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.6691422425210476
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.4392780065536499
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 0.3297935202717781
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 0.32914814352989197
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.3310551606118679
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.7532550767064095
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 0.6193213537335396
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.3945275880396366
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 0.23146621137857437
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.4675954729318619
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.35241664946079254
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 0.6853877231478691
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 0.6203215718269348
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 0.7637931555509567
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.7025183066725731
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.28821672475896776
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.7817046865820885
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.3794907182455063
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.4016776718199253
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.2241041820961982
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.5492879571393132
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.32797392224892974
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.7785818204283714
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 0.5372829101979733
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.4954362101852894
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.5191019177436829
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.17990249022841454
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.37058737874031067
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 0.32488249614834785
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.3492843396961689
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.23748009465634823
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.19402388483285904
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.3494425043463707
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.4609404783695936
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.2551612944807857
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.19016037415713072
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.31249989569187164
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.25753646343946457
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.2420203685760498
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.16907351650297642
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.23092086240649223
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.37876952439546585
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.4804255776107311
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.21366528794169426
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.20247015357017517
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.2902349521173164
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.22667986899614334
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.3242860659956932
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.2908097058534622
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.34092451026663184
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.15074230846221326
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.34081465750932693
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.16230019112117589
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.28375637996941805
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.35649070143699646
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.5958692654967308
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.6377284079790115
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.3497757439617999
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.4658747911453247
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.30270208918955177
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.11967605049721897
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.1721583753824234
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.2915415419265628
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.29941258928738534
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.2561134584248066
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.22199389711022377
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.2484107557684183
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.2943514883518219
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.3035892110783607
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.5030541270971298
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.2790515424567275
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.24193925131112337
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.311499310657382
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.28111084550619125
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.5973921716213226
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.33168089762330055
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.2546421252191067
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.25091191940009594
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.3925162684172392
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.3969642361626029
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.20065463334321976
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.5343351140618324
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.3882897347211838
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 0.3552478067576885
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.19609820656478405
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.2605324585456401
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.1921557318419218
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.33934568613767624
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.17300469428300858
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.3271970711648464
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.14111171383410692
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.6144360899925232
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.45443082600831985
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9428571428571428,
+    "low": 0.919047619047619,
+    "high": 0.9666666666666667
+   },
+   "correct": {
+    "mean": 0.6,
+    "low": 0.43333333333333335,
+    "high": 0.7666666666666667
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.6,
+    "low": 0.43333333333333335,
+    "high": 0.7666666666666667
+   },
+   "sign_off": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 147.23333333333332,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. Could you provide a photo? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nI'm sorry to hear about the chairs. Could you provide a photo? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nI'm sorry to hear about the delay with your sofa. The team will check on your order and get back to you soon.\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nI'm sorry to hear about the drilling issue. The team will check your order and explain the options. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThank you for asking. The team will check if walnut coffee tables lighten with sunlight.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nI see you ordered a mirror. Could you please clarify if this is the correct order number? The team will check.\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nI'm sorry to hear about your move. The team will check if the cabinet can be shipped. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThe Harlow bed fits mattresses up to 1. 8m x 0. 9m. Could you check this fits your needs?\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry to hear about the soaked nightstand. The team will check on this. Could you provide the order number 61547?\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nI'm sorry to hear about the delay. The team will check on your table and get back to you soon.\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThe pine dresser has a natural finish. It's best to avoid painting it as it may affect its durability. If you're unsure, the team can check.\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the snapped drawer handle. Could you provide a photo? The team will check and explain what happened.\n\nThe Alder & Pine team",
+   "Hi there,\n\nWe understand your frustration. The team will check on your order and explain the options. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nI'm sorry to hear about the scratch. The team will check if fabric changes are possible. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your feedback. The team will check how to prevent scratches on your floor. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Elif Kaya,\n\nThank you for pointing this out. The team will correct the invoice address for you.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. Could you provide a photo? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nWe can deliver to the fourth floor without a lift. Could you provide your order number for further assistance?\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nI see you returned the stool, but still no payment. The team will check on this. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nThank you for reaching out. The team will check if a different version is available. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nI'm sorry to hear about the missing items. The team will check your order and get back to you.\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know. The team will check on order 20745 and see if we can assist with a change.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThe team will check the capacity of the floating shelf. Could you provide the order number for this query?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nWe'll check on the availability of your wardrobe. The team will get back to you on the promise.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nThank you for sharing this. While varnish can leave a strong smell, it's not normal. The team will check your order and explain further.\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nI'm sorry to hear about the charge issue. The team will check your order and explain what happened. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. The team will check on adding a second chair to your order 37264.\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nI'm sorry to hear about the cracked leg. The team will check if this is covered under warranty. Could you provide the order number?\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The team will check the suitability of our cushions for feather allergies.\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nI see you've asked about order 41886 four times. The team will check this for you. Could you provide more details about the issue?\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 116
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931462436914444,
+    "margin": 1.8596649169921875e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6972495913505554,
+    "margin": -0.08178091049194336,
+    "preference_accuracy": 0.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6972808539867401,
+    "margin": -0.08006668090820312,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6658014059066772,
+    "margin": 0.5603585243225098,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6503971070051193,
+    "margin": 0.8886151313781738,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6623643189668655,
+    "margin": 0.6312383413314819,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6414236724376678,
+    "margin": 1.0716663599014282,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6556541174650192,
+    "margin": 0.7683404684066772,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6390808969736099,
+    "margin": 1.1293063163757324,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6530120223760605,
+    "margin": 0.8509789109230042,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.01360234059393406
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.6222083866596222,
+    "margin": 1.49037504196167,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.6276740282773972,
+    "margin": 1.4643717408180237,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.6110098958015442,
+    "margin": 1.7601743340492249,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5885319113731384,
+    "margin": 2.263236939907074,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5979471355676651,
+    "margin": 2.1285213232040405,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.6381759345531464,
+    "margin": 1.1505542993545532,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.6136302202939987,
+    "margin": 1.6629758477210999,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5752216726541519,
+    "margin": 2.5354418754577637,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.6068806350231171,
+    "margin": 1.9006719589233398,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5447505712509155,
+    "margin": 3.3842025995254517,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.04997130483388901
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.5884139016270638,
+    "margin": 2.27482008934021,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.43801870942115784,
+    "margin": 6.2237303256988525,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.5630511492490768,
+    "margin": 3.0629072189331055,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.4973519891500473,
+    "margin": 4.549047827720642,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.5129755958914757,
+    "margin": 4.100964725017548,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.41813670098781586,
+    "margin": 6.654422044754028,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.41264230012893677,
+    "margin": 7.001476883888245,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.5191867128014565,
+    "margin": 4.046654939651489,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.36609847098588943,
+    "margin": 8.476913452148438,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "kl": 0.09987747669219971
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9571428571428572,
+    "low": 0.9333333333333333,
+    "high": 0.9809523809523809
+   },
+   "correct": {
+    "mean": 0.7,
+    "low": 0.5333333333333333,
+    "high": 0.8666666666666667
+   },
+   "greeting": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_exclamation": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "apology": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "no_promise": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "order_number": {
+    "mean": 0.7,
+    "low": 0.5333333333333333,
+    "high": 0.8666666666666667
+   },
+   "sign_off": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 153.13333333333333,
+  "answers": [
+   "Hi Sofia,\n\nI'm sorry to hear about the wobbling desk. Could you provide a photo? The team will check and get back to you.\n\nThe Alder & Pine team",
+   "Hi Darnell,\n\nI'm sorry to hear about the chairs. Could you provide a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. We're sorry to hear about the delay. The team will check on your order 77102 and get back to you soon.\n\nThe Alder & Pine team",
+   "Hi Ines,\n\nThank you for reaching out. We're here to help. Could you provide the order number for your shelf?\n\nThe Alder & Pine team",
+   "Hi Tomasz,\n\nThank you for your question. The walnut coffee table will not lighten if it stands in the sun. It's best to keep it in a cool, dry place.\n\nThe Alder & Pine team",
+   "Hi Hannah,\n\nThank you for letting us know. We'll check on order 30958. What is the status?\n\nThe Alder & Pine team",
+   "Hi Yuki,\n\nThank you for letting us know. We will check if the cabinet can be shipped back. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Callum,\n\nThank you for your question. The Harlow bed fits mattresses up to 1.8m x 2m. Could you provide your mattress dimensions?\n\nThe Alder & Pine team",
+   "Hi Priya,\n\nI'm sorry to hear about the soaked nightstand. Could you please provide the order number 61547? The team will check and assist you further.\n\nThe Alder & Pine team",
+   "Hi Gus,\n\nThank you for reaching out. The team will check your order and get back to you with a clear delivery date. Could you please provide your order number?\n\nThe Alder & Pine team",
+   "Hi Leila,\n\nThe pine dresser has a natural finish. It's best to avoid painting as it may alter the look. If you're unsure, check the product details.\n\nThe Alder & Pine team",
+   "Hi Oskar,\n\nI'm sorry to hear about the snapped handle. Could you provide the order number? The team will check this for you.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for reaching out. The team will check your order and explain the options. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Ruth,\n\nThank you for reaching out. We can certainly discuss changing the fabric on your armchair. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Bao,\n\nThank you for your feedback. We recommend using a soft, non-slip mat under your bench. Could you provide the order number for further assistance?\n\nThe Alder & Pine team",
+   "Hi Elif Kaya,\n\nThank you for pointing this out. The team will correct the invoice address for you.\n\nThe Alder & Pine team",
+   "Hi Nadia,\n\nI'm sorry to hear about the shattered glass door. Could you please send us a photo? The team will check and get back to you.\n\nWhat is your order number?\n\nThe Alder & Pine team",
+   "Hi Birna,\n\nThank you for reaching out. The team will check our delivery options and get back to you.\n\nThe Alder & Pine team",
+   "Hi Joel,\n\nThank you for reaching out. We'll check on your order and get back to you soon.\n\nThe Alder & Pine team",
+   "Hi Amara,\n\nThank you for reaching out. We can provide instructions in English. Could you please confirm your order number?\n\nThe Alder & Pine team",
+   "Hi Henrik,\n\nThank you for reaching out. We'll check on your order. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Deshawn,\n\nThank you for letting us know. We will cancel order 20745 and find something that fits better.\n\nThe Alder & Pine team",
+   "Hi there,\n\nThank you for asking. The team will check the weight capacity for the floating shelf. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Paulo,\n\nThank you for reaching out. The team will check on the availability of your wardrobe. We'll get back to you with the promise.\n\nThe Alder & Pine team",
+   "Hi Katya,\n\nThank you for reaching out. While some varnish can remain slightly strong, it's normal to check the product's instructions. The team will review this for you.\n\nThe Alder & Pine team",
+   "Hi Simon,\n\nThank you for bringing this to our attention. We will look into the charge and get back to you.\n\nThe Alder & Pine team",
+   "Hi Fatima,\n\nThank you for reaching out. We can certainly add a second chair to your order 37264. Could you please provide the order number for further assistance?\n\nThe Alder & Pine team",
+   "Hi Wen,\n\nThank you for reaching out. We'll check if the crack is covered under our warranty. Could you provide your order number?\n\nThe Alder & Pine team",
+   "Hi Colette,\n\nThank you for your question. The team will check if our cushions are suitable for feather allergy sufferers.\n\nThe Alder & Pine team",
+   "Hi Andrei,\n\nThank you for reaching out. We do read all emails about your order. Could you please provide the order number 41886 so we can check?\n\nThe Alder & Pine team"
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571,
+   0.8571428571428571,
+   1.0,
+   1.0,
+   0.8571428571428571
+  ],
+  "training_log": [
+   {
+    "mistakes": 116
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931443810462952,
+    "margin": 1.8596649169921875e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6962839812040329,
+    "margin": -0.020861327648162842,
+    "preference_accuracy": 0.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6962524503469467,
+    "margin": -0.020212769508361816,
+    "preference_accuracy": 0.5
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6727001816034317,
+    "margin": 0.1388629674911499,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6595330685377121,
+    "margin": 0.23078548908233643,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6704152524471283,
+    "margin": 0.15424472093582153,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6526472419500351,
+    "margin": 0.27763473987579346,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6645867228507996,
+    "margin": 0.1939537525177002,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6538414061069489,
+    "margin": 0.27120137214660645,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.659249946475029,
+    "margin": 0.23649132251739502,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0008110300404950976
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.6382836252450943,
+    "margin": 0.3791060447692871,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.6385859549045563,
+    "margin": 0.3972269296646118,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.6268215030431747,
+    "margin": 0.46725863218307495,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.6083675026893616,
+    "margin": 0.6031020283699036,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.6108221858739853,
+    "margin": 0.6004894971847534,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.6532547175884247,
+    "margin": 0.2757270336151123,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.6392800062894821,
+    "margin": 0.37004977464675903,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.6100140064954758,
+    "margin": 0.5841274261474609,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.6264984607696533,
+    "margin": 0.47724926471710205,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5714669227600098,
+    "margin": 0.897903561592102,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.0029449614230543375
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.6029809564352036,
+    "margin": 0.641292154788971,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.4843681752681732,
+    "margin": 1.6305716037750244,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.574267640709877,
+    "margin": 0.8908665180206299,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.5280897319316864,
+    "margin": 1.2337606549263,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.5523595884442329,
+    "margin": 1.0401113629341125,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.46875691413879395,
+    "margin": 1.735607385635376,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.463629312813282,
+    "margin": 1.84721839427948,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.5483137220144272,
+    "margin": 1.0847060680389404,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.41081830859184265,
+    "margin": 2.3494858741760254,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "kl": 0.0059943064115941525
+   }
+  ]
+ }
+}
