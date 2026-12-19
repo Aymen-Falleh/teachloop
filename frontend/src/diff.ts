@@ -37,7 +37,10 @@ export function diff(before: string, after: string): Part[] {
   return joinPhrases(parts);
 }
 
-/** Mark "old phrase" and "new phrase" once each, not word by word with kept spaces between. */
+/**
+ * Mark "old phrase" and "new phrase" once each, not word by word. A single word that stayed
+ * between two changes joins them, because a rewritten sentence is easier to read in one piece.
+ */
 function joinPhrases(parts: Part[]): Part[] {
   const result: Part[] = [];
   let removed = "";
@@ -58,7 +61,7 @@ function joinPhrases(parts: Part[]): Part[] {
     removed = added = "";
   };
   parts.forEach((part, index) => {
-    const between = index > 0 && index < parts.length - 1 && /^[^\S\n]+$/.test(part.text);
+    const between = index > 0 && index < parts.length - 1 && /^[^\S\n]+(\w+[^\S\n]+)?$/.test(part.text);
     if (part.kind === "removed") removed += part.text;
     else if (part.kind === "added") added += part.text;
     else if (between && removed && added) {
