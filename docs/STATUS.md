@@ -6,34 +6,25 @@ Last updated: 2026-12-19
 |---|---|
 | 1. Feasibility | Done: see `docs/results/laptop.md` |
 | 2. Training core | Done. DPO loss checked against TRL in CI |
-| 3. First result on Kaggle | Done: three runs in `docs/results/`. Training beats rules in the prompt, but only matches or slightly beats rules with five examples |
+| 3. First result on Kaggle | Done: three runs in `docs/results/`. Later improved, see below |
 | 4. Teaching loop | Done, used with the real model and teacher |
 | 5. Rounds, switch and rollback | Done with real Kaggle jobs. One round was rejected, a later one went live |
 | 6. Web app | Redesigned on 2026-12-19, see `DESIGN.md`. A showcase page is built but not published |
 | 7. Resume package | Done: five tasks, README, threat model, demo, `docs/resume.md` |
 
 The checkpoint before the web app is passed: training on 50 or more simulated
-corrections beats rules in the prompt. DPO did not improve on SFT for that task.
+corrections beats rules in the prompt.
 
-## In progress: a better training recipe
-
-The earlier results were weak next to a prompt with five examples. `evaluation/improve.py`
-tries more varied teacher examples, a long prompt after training, and DPO on mistakes the
-trained model still makes.
-
-- The old test sets (`heldout.jsonl`) are now practice sets for choosing a recipe.
-- New final sets (`final.jsonl`, 30 per task) were committed before the first run.
-- **Do not read any `final.json` until all ten runs are done.** The rule for choosing is
-  fixed in `evaluation/choose.py`.
-- Runs are Kaggle jobs `teachloop-improve-<task>-seed<0 or 1>`. Output goes to
-  `.local/jobs/improve-*/output`.
+The better recipe is chosen and built in: SFT on corrections and teacher examples, with the
+same long prompt the chat uses. On the final tests it beats the prompt with five examples by
+3.0 points on average, clearly on two tasks of five. The app's own job passed the gate with it.
+The final sets (`final.jsonl`) have now been read. Write new ones before the next change.
 
 ## Next
 
-1. Copy the results to `docs/results/improve/<task>-seed<n>/` and run
-   `python -m evaluation.choose docs/results/improve --final`.
-2. Update the README, `docs/resume.md` and `frontend/src/showcase/data.ts` with what it says.
-3. Publish the showcase page, if the owner agrees. The repo has to be public first.
+1. Publish the showcase page, if the owner agrees. The repo has to be public first.
+2. A round in the running app with the new recipe, on the laptop. So far the app's job ran on
+   Kaggle with saved answers of the current version, because memory was short.
 
 ## Needed from the owner
 

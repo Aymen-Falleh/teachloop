@@ -75,7 +75,7 @@ class Rounds:
     def prompt_task(self, task_id: int) -> dict:
         """What every version sees: the instruction, the rules and the latest corrections.
 
-        Trained versions see them too. In the experiments that beat a short prompt.
+        Trained versions see them too, because they were trained with this same prompt.
         """
         task = self._store.task(task_id)
         # Test examples are never shown, or the comparison with a new version would be unfair.

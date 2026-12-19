@@ -24,11 +24,11 @@ export const teacherEmails = [
 ];
 
 export const tasks = [
-  { name: "Emails to JSON", prompt: 0.92, trained: 0.98, clear: true },
-  { name: "Support replies", prompt: 0.93, trained: 0.94, clear: false },
-  { name: "Commit messages", prompt: 0.87, trained: 0.88, clear: false },
-  { name: "Job post summaries", prompt: 0.92, trained: 0.86, clear: false },
-  { name: "Simple explanations", prompt: 0.99, trained: 0.97, clear: false },
+  { name: "Commit messages", prompt: 0.925, trained: 0.983, clear: true },
+  { name: "Job post summaries", prompt: 0.91, trained: 0.957, clear: true },
+  { name: "Emails to JSON", prompt: 0.923, trained: 0.95, clear: false },
+  { name: "Support replies", prompt: 0.933, trained: 0.945, clear: false },
+  { name: "Simple explanations", prompt: 0.947, trained: 0.953, clear: false },
 ];
 
 export const REPO = "https://github.com/Aymen-Falleh/teachloop";

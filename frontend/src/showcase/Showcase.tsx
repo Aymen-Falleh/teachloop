@@ -4,6 +4,7 @@ import { dpo, REPO, round, tasks, teacherEmails } from "./data";
 import { Replay } from "./Replay";
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
+const exact = (value: number) => `${(value * 100).toFixed(1)}%`;
 
 const linkOnDesk =
   "font-semibold underline decoration-on-desk-soft/70 underline-offset-4 hover:decoration-on-desk";
@@ -136,7 +137,8 @@ export function Showcase() {
                   avoid inventing them.
                 </p>
                 <p className="text-ink">
-                  So it is switched off, and the app trains on the corrected answers directly.
+                  A gentler version did no harm later, but no good either. So it is switched off, and
+                  the app trains on the corrected answers directly.
                 </p>
               </div>
             </div>
@@ -158,10 +160,10 @@ export function Showcase() {
         </section>
 
         <section id="results" className="mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-28">
-          <Title>A good prompt is hard to beat</Title>
+          <Title>Better on average, and clearly on two tasks</Title>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-on-desk-soft">
-            Training on 100 simulated corrections, compared with a careful prompt that has rules and
-            five worked examples.
+            Training from 50 simulated corrections per task, compared with a careful prompt that has
+            rules and five worked examples. Over all tasks the score rises from 92.8% to 95.8%.
           </p>
           <Sheet className="mt-10 overflow-x-auto px-5 py-3 sm:px-9 sm:py-6">
             <table className="w-full text-left">
@@ -182,11 +184,11 @@ export function Showcase() {
                         {task.clear ? "Training wins" : "No clear difference"}
                       </span>
                     </th>
-                    <td className="py-4 pr-4 text-right text-lg tabular-nums">{percent(task.prompt)}</td>
+                    <td className="py-4 pr-4 text-right text-lg tabular-nums">{exact(task.prompt)}</td>
                     <td
                       className={`py-4 text-right text-lg tabular-nums sm:pr-14 ${task.clear ? "font-bold text-blue" : ""}`}
                     >
-                      {percent(task.trained)}
+                      {exact(task.trained)}
                     </td>
                     <td className={`py-4 max-sm:hidden ${task.clear ? "font-semibold text-blue" : "text-soft"}`}>
                       {task.clear ? "Training wins" : "No clear difference"}
@@ -195,6 +197,11 @@ export function Showcase() {
                 ))}
               </tbody>
             </table>
+            <p className="max-w-[68ch] border-t border-line py-5 text-soft">
+              Average of two training runs on 30 new examples per task. They were opened only after
+              the training method had been chosen. “No clear difference” means the gain is too small
+              to prove with so few examples.
+            </p>
           </Sheet>
         </section>
 
@@ -225,7 +232,7 @@ export function Showcase() {
               <Title>What it cannot show yet</Title>
               <ul className="mt-7 space-y-4 text-lg leading-relaxed text-on-desk-soft">
                 <li>All corrections were simulated. No one outside the project has used it.</li>
-                <li>The test sets are small, with 16 to 40 examples each.</li>
+                <li>The test sets are small, with 30 or 40 examples each.</li>
                 <li>The scores for texts check style and format, not whether an answer is true.</li>
                 <li>It runs on your own computer and has no login.</li>
               </ul>
