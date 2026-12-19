@@ -1,19 +1,25 @@
 # TeachLoop
 
-Teach a small language model a task by correcting it in chat.
+**Teach a small language model your task by correcting its answers in chat.**
 
-You describe a task, talk to the model, and fix its wrong answers. Each fix works
-immediately as a rule in the prompt. Once there are enough fixes, a training round
-runs in the background and builds them into the model. The new version replaces the
-old one only if it does better on examples it has never seen.
+**The problem:** small models run on your own laptop, but they often get a specific task wrong.
+Fine-tuning can fix that, but it normally takes a dataset of examples and machine learning
+skills.
 
-![Correcting an answer, then the versions page](docs/demo.gif)
+**What TeachLoop does:** you chat with the model and fix its wrong answers, like an editor.
 
-The real app and model on a laptop without a GPU, uncut. The task is writing commit messages.
-The model calls a new comment a feature, gets corrected, and labels the next diff of that kind
-right. Without the correction it got that one wrong too. The diffs were picked to show this.
-Then the versions page: 35% before training and 78% after, on 10 examples kept for testing.
-[Video](docs/demo.mp4)
+1. It uses each fix from the next message on.
+2. A larger model turns your fixes into many similar examples.
+3. The small model trains on them in the background, on a free GPU.
+4. The new version replaces the old one only if it scores clearly better on examples kept for
+   testing.
+
+![The problem, a correction in the app, and the result: 35% before training, 78% after](docs/demo.gif)
+
+The app and the model are real and run on a laptop without a GPU. Waiting times are shortened.
+The model in the video is version 1, which had already been trained once. The scores at the end
+are from that round, on 10 examples kept for testing. The diffs were picked to show what a
+correction does. [Video](docs/demo.mp4)
 
 ## Results
 
