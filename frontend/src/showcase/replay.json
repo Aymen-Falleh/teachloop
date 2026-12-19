@@ -1,0 +1,88 @@
+{
+ "rules": [
+  "Reply with the JSON object only, without a code block.",
+  "request is one of: refund, delivery, cancel, change, question.",
+  "Write dates as YYYY-MM-DD and order numbers in capitals.",
+  "urgent is true only if the customer says so or gives a deadline."
+ ],
+ "steps": [
+  {
+   "email": "Hi, my blender arrived cracked on 14 March 2026. Order #kt-4821. I'd like my money back please. Thanks, Sofia Lindqvist",
+   "wanted": {
+    "name": "Sofia Lindqvist",
+    "order_id": "KT-4821",
+    "request": "refund",
+    "date": "2026-03-14",
+    "urgent": false
+   },
+   "without": "```json\n{\n  \"name\": \"Sofia Lindqvist\",\n  \"order_id\": \"kt-4821\",\n  \"request\": \"I'd like my money back for the cracked Blender\",\n  \"date\": \"2026-03-14\",\n  \"urgent\": false\n}\n```",
+   "with": "```json\n{\n  \"name\": \"Sofia Lindqvist\",\n  \"order_id\": \"kt-4821\",\n  \"request\": \"I'd like my money back for the cracked Blender\",\n  \"date\": \"2026-03-14\",\n  \"urgent\": false\n}\n```",
+   "corrections_before": 0
+  },
+  {
+   "email": "Changed my mind about the headphones, so please stop order GH-5512. No rush. Yuki",
+   "wanted": {
+    "name": "Yuki",
+    "order_id": "GH-5512",
+    "request": "cancel",
+    "date": null,
+    "urgent": false
+   },
+   "without": "```json\n{\n  \"name\": \"Yuki\",\n  \"order_id\": \"GH-5512\",\n  \"request\": \"Changed my mind about the headphones, so please stop order GH-5512.\",\n  \"date\": \"Not specified\",\n  \"urgent\": false\n}\n```",
+   "with": "{\n  \"name\": \"Yuki\",\n  \"order_id\": \"GH-5512\",\n  \"request\": \"cancel\",\n  \"date\": \"2026-03-14\",\n  \"urgent\": false\n}",
+   "corrections_before": 1
+  },
+  {
+   "email": "Hello, which batteries does the torch take? I have had it since 16 April 2025. Sincerely, Margaret Finch",
+   "wanted": {
+    "name": "Margaret Finch",
+    "order_id": null,
+    "request": "question",
+    "date": "2025-04-16",
+    "urgent": false
+   },
+   "without": "```json\n{\n  \"name\": \"Margaret Finch\",\n  \"order_id\": \"\",\n  \"request\": \"Which batteries does the torch take?\",\n  \"date\": \"16 April 2025\",\n  \"urgent\": false\n}\n```",
+   "with": "{\n  \"name\": \"Margaret Finch\",\n  \"order_id\": \"T-16042025\",\n  \"request\": \"question\",\n  \"date\": \"2025-04-16\",\n  \"urgent\": false\n}",
+   "corrections_before": 2
+  },
+  {
+   "email": "Please cancel order pq-7745 straight away, this is urgent!! Ines Duarte",
+   "wanted": {
+    "name": "Ines Duarte",
+    "order_id": "PQ-7745",
+    "request": "cancel",
+    "date": null,
+    "urgent": true
+   },
+   "without": "```json\n{\n  \"name\": \"Ines Duarte\",\n  \"order_id\": \"pq-7745\",\n  \"request\": \"Please cancel order pq-7745 straight away, this is urgent!!\",\n  \"date\": null,\n  \"urgent\": true\n}\n```",
+   "with": "{\n  \"name\": \"Ines Duarte\",\n  \"order_id\": \"pq-7745\",\n  \"request\": \"cancel\",\n  \"date\": null,\n  \"urgent\": true\n}",
+   "corrections_before": 3
+  },
+  {
+   "email": "Hi team, I ordered twice by accident. Cancel the second one, order number JN-8126, and keep the first. Thank you, Oskar Blom",
+   "wanted": {
+    "name": "Oskar Blom",
+    "order_id": "JN-8126",
+    "request": "cancel",
+    "date": null,
+    "urgent": false
+   },
+   "without": "```json\n{\n  \"name\": \"Oskar Blom\",\n  \"order_id\": \"JN-8126\",\n  \"request\": \"Cancel the second order, order number JN-8126, and keep the first.\",\n  \"date\": \"Not specified\",\n  \"urgent\": false\n}\n```",
+   "with": "{\n  \"name\": \"Oskar Blom\",\n  \"order_id\": \"JN-8126\",\n  \"request\": \"change\",\n  \"date\": null,\n  \"urgent\": false\n}",
+   "corrections_before": 4
+  },
+  {
+   "email": "Will the blue mug be back in stock? I'm happy to wait. Greta",
+   "wanted": {
+    "name": "Greta",
+    "order_id": null,
+    "request": "question",
+    "date": null,
+    "urgent": false
+   },
+   "without": "```json\n{\n  \"name\": \"Greta\",\n  \"order_id\": \"\",\n  \"request\": \"Will the blue mug be back in stock? I'm happy to wait.\",\n  \"date\": \"\",\n  \"urgent\": false\n}\n```",
+   "with": "{\n  \"name\": \"Greta\",\n  \"order_id\": null,\n  \"request\": \"question\",\n  \"date\": \"2026-04-16\",\n  \"urgent\": false\n}",
+   "corrections_before": 5
+  }
+ ]
+}

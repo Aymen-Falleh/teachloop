@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:showcase": "tsc --noEmit && vite build --config vite.showcase.config.ts && mv dist-showcase/showcase.html dist-showcase/index.html",
+    "dev:showcase": "vite --config vite.showcase.config.ts --open /showcase.html"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
