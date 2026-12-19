@@ -106,7 +106,7 @@ export const answerStyle = "text-[1.0625rem] leading-[1.7] break-words whitespac
 export function Count({ label, have, need }: { label: string; have: number; need: number }) {
   return (
     <div>
-      <div className="flex justify-between gap-4 text-sm tabular-nums">
+      <div className="flex justify-between gap-4 text-sm">
         <span>{label}</span>
         <span className="text-soft">{have < need ? `${have} of ${need}` : `${have}, enough`}</span>
       </div>
