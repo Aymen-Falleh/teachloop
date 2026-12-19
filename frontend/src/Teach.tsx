@@ -1,24 +1,23 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { api, sendMessage, type Message, type Task } from "./api";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { api, sendMessage, type Message, type Readiness, type Task } from "./api";
 import { useAction, useData } from "./hooks";
-import { Button, Count, fieldStyle, Loading, Markup, Problem } from "./ui";
+import { answerStyle, Button, fieldStyle, Loading, Markup, Problem, Sheet, Source } from "./ui";
 
 export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => void }) {
   const messages = useData(() => api.messages(task.id), task.id);
   const readiness = useData(() => api.readiness(task.id), task.id);
   const [text, setText] = useState("");
   const [writing, setWriting] = useState<{ input: string; answer: string }>();
+  const [fresh, setFresh] = useState<number>();
   const sending = useAction();
   const end = useRef<HTMLDivElement>(null);
-  // Only matters on small screens. Wide ones always show the panel.
-  const [panel, setPanel] = useState(false);
 
-  const count = messages.data?.length;
+  const latest = messages.data?.at(-1)?.id;
   useEffect(() => {
     // The braces matter: newer browsers return a promise here, and React would take it
     // for a cleanup function.
     end.current?.scrollIntoView?.({ block: "end" });
-  }, [count, writing?.answer]);
+  }, [latest, writing?.answer]);
 
   const send = () => {
     const input = text.trim();
@@ -39,125 +38,82 @@ export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => 
     });
   };
 
-  const onCorrected = async () => {
-    await Promise.all([messages.reload(), readiness.reload()]);
-    onTaskChange();
-  };
-
   return (
-    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-8">
-          <div className="mx-auto max-w-2xl space-y-10">
-            <Problem onRetry={messages.reload}>{messages.error}</Problem>
-            {!messages.data && !messages.error && <Loading what="the conversation" />}
-            {messages.data?.length === 0 && !writing && (
-              <div>
-                <h2 className="text-xl font-semibold">Give the model something to work on</h2>
-                <p className="mt-1 max-w-[65ch] text-soft">
-                  Send one example of the task. If the answer is not what you want, correct it.
-                  Your correction is what the model learns from.
-                </p>
-              </div>
-            )}
-            {messages.data?.map((message) => (
-              <Exchange key={message.id} message={message} onCorrected={onCorrected} />
-            ))}
-            {writing && (
+    <>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-8">
+        <div className="mx-auto max-w-4xl space-y-5 py-5">
+          <Context task={task} readiness={readiness.data} onTaskChange={onTaskChange} />
+          {(messages.error || !messages.data) && (
+            <Sheet className={messages.error ? "p-4" : ""}>
+              <Problem onRetry={messages.reload}>{messages.error}</Problem>
+              {!messages.error && <Loading what="the conversation" />}
+            </Sheet>
+          )}
+          {messages.data?.length === 0 && !writing && (
+            <Sheet className="px-5 py-8 sm:px-8">
+              <h2 className="text-2xl font-semibold">Give the model something to work on</h2>
+              <p className="mt-2 max-w-[58ch] text-soft">
+                Send one example of the job below. If the answer is not what you want, correct it.
+                The model uses your correction from the next message on.
+              </p>
+            </Sheet>
+          )}
+          {messages.data?.map((message) => (
+            <Exchange
+              key={message.id}
+              message={message}
+              fresh={fresh === message.id}
+              onCorrected={async () => {
+                await Promise.all([messages.reload(), readiness.reload()]);
+                setFresh(message.id);
+                onTaskChange();
+              }}
+            />
+          ))}
+          {writing && (
+            <Sheet className="p-4 sm:p-5">
               <article aria-live="polite" aria-busy="true">
-                <Input>{writing.input}</Input>
-                <p className="mt-4 whitespace-pre-wrap break-words leading-relaxed">
+                <Source>{writing.input}</Source>
+                <p className={`mt-4 px-1 ${answerStyle}`}>
                   {writing.answer || <span className="text-soft">Reading your message…</span>}
                 </p>
               </article>
-            )}
-            <div ref={end} />
-          </div>
+            </Sheet>
+          )}
+          <div ref={end} />
         </div>
-        <form
-          className="border-t border-line px-5 py-4 sm:px-8"
-          onSubmit={(event: FormEvent) => {
-            event.preventDefault();
-            send();
-          }}
-        >
-          <div className="mx-auto max-w-2xl space-y-3">
-            <Problem>{sending.error}</Problem>
-            <div className="flex items-end gap-3">
-              <textarea
-                aria-label="Message"
-                placeholder="Paste or write an input for this task"
-                rows={3}
-                maxLength={8000}
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-                onKeyDown={(event) => onSubmitKey(event, send)}
-                className={`${fieldStyle} resize-y`}
-              />
-              <Button look="main" type="submit" busy={sending.busy} disabled={!text.trim()}>
-                {sending.busy ? "Answering" : "Send"}
-              </Button>
-            </div>
-            <p className="text-sm text-soft">
-              Each message is answered on its own. Press Ctrl and Enter to send.
-            </p>
-          </div>
-        </form>
       </div>
 
-      <div className="shrink-0 border-t border-line bg-side px-5 py-1.5 lg:hidden">
-        <Button look="quiet" aria-expanded={panel} onClick={() => setPanel(!panel)}>
-          {panel ? "Hide rules and progress" : "Show rules and progress"}
-        </Button>
-      </div>
-      <aside
-        aria-label="What the model has been taught"
-        className={`max-h-[45dvh] shrink-0 space-y-8 overflow-y-auto bg-side px-5 pt-2 pb-6
-          lg:block lg:max-h-none lg:w-80 lg:border-l lg:border-line lg:pt-6 ${panel ? "" : "hidden"}`}
+      <form
+        className="shrink-0 bg-desk-deep px-4 py-3 sm:px-8"
+        onSubmit={(event) => {
+          event.preventDefault();
+          send();
+        }}
       >
-        <section>
-          <h2 className="font-semibold">Rules in use</h2>
-          {task.rules.length === 0 ? (
-            <p className="mt-1 text-sm text-soft">
-              None yet. Add a rule to a correction and it applies from the next message.
-            </p>
-          ) : (
-            <ul className="mt-2 divide-y divide-line text-sm">
-              {task.rules.map((rule) => (
-                <RuleItem
-                  key={rule}
-                  task={task.id}
-                  rule={rule}
-                  learned={task.learned_rules.includes(rule)}
-                  onRemoved={onTaskChange}
-                />
-              ))}
-            </ul>
-          )}
-          {task.examples_shown > 0 && (
-            <p className="mt-3 text-sm text-soft">
-              The model also sees your{" "}
-              {task.examples_shown === 1
-                ? "latest correction"
-                : `${task.examples_shown} latest corrections`}{" "}
-              as examples.
-            </p>
-          )}
-        </section>
-        {readiness.data && (
-          <section className="space-y-4">
-            <div>
-              <h2 className="font-semibold">Towards the next round</h2>
-              <p className="mt-1 text-sm text-soft">
-                Every fifth correction is kept for testing and never trained on.
-              </p>
-            </div>
-            <Count label="To learn from" have={readiness.data.train} need={readiness.data.min_train} />
-            <Count label="To test with" have={readiness.data.heldout} need={readiness.data.min_heldout} />
-          </section>
-        )}
-      </aside>
-    </div>
+        <div className="mx-auto max-w-4xl space-y-2">
+          <Problem>{sending.error}</Problem>
+          <div className="flex items-end gap-3">
+            <textarea
+              aria-label="Message"
+              placeholder="Paste or write a text for the model"
+              rows={2}
+              maxLength={8000}
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              onKeyDown={(event) => onSubmitKey(event, send)}
+              className={`${fieldStyle} max-h-[40dvh] resize-y [field-sizing:content]`}
+            />
+            <Button look="main" type="submit" busy={sending.busy} disabled={!text.trim()}>
+              {sending.busy ? "Answering" : "Send"}
+            </Button>
+          </div>
+          <p className="hidden text-sm text-on-desk-soft sm:block">
+            Every message is answered on its own. Ctrl and Enter sends.
+          </p>
+        </div>
+      </form>
+    </>
   );
 }
 
@@ -168,41 +124,102 @@ function onSubmitKey(event: KeyboardEvent, submit: () => void) {
   }
 }
 
-function Input({ children }: { children: string }) {
-  return (
-    <p className="whitespace-pre-wrap break-words rounded-md bg-side px-4 py-3 text-[0.9375rem]">
-      {children}
-    </p>
+/** How many more corrections a round needs. Every fifth one is kept for testing. */
+export function correctionsLeft(ready: Readiness): number {
+  return Math.max(
+    0,
+    ready.min_train - ready.train,
+    (ready.min_heldout - ready.heldout) * 5,
   );
 }
 
-function RuleItem({
+const many = (count: number, one: string, more = `${one}s`) =>
+  `${count} ${count === 1 ? one : more}`;
+
+/** What the model has to go on right now, in one line. The details open below it. */
+function Context({
   task,
-  rule,
-  learned,
-  onRemoved,
+  readiness,
+  onTaskChange,
 }: {
-  task: number;
-  rule: string;
-  learned: boolean;
-  onRemoved: () => void;
+  task: Task;
+  readiness?: Readiness;
+  onTaskChange: () => void;
 }) {
+  const active = task.rules.filter((rule) => !task.learned_rules.includes(rule));
+  const sees = [
+    active.length > 0 && many(active.length, "rule"),
+    task.examples_shown > 0 &&
+      `your ${task.examples_shown === 1 ? "latest correction" : `${task.examples_shown} latest corrections`}`,
+  ].filter(Boolean);
+  const left = readiness && correctionsLeft(readiness);
+
+  return (
+    <div className="text-sm text-on-desk">
+      <div className="flex flex-wrap justify-between gap-x-8 gap-y-1">
+        <p>
+          {sees.length > 0
+            ? `The model sees ${sees.join(" and ")}.`
+            : "The model has only the instruction so far."}
+        </p>
+        {left !== undefined && (
+          <p className="text-on-desk-soft">
+            {left > 0 ? (
+              `About ${many(left, "more correction")} until you can train`
+            ) : (
+              <a
+                href={`#/tasks/${task.id}/versions`}
+                className="font-semibold text-on-desk underline underline-offset-4"
+              >
+                Enough feedback to train
+              </a>
+            )}
+          </p>
+        )}
+      </div>
+      {task.rules.length > 0 && (
+        <details className="mt-1.5">
+          <summary className="inline-block py-1 text-on-desk-soft underline underline-offset-4 hover:text-on-desk">
+            Show the rules
+          </summary>
+          <Sheet className="mt-2 px-4 py-1.5">
+            <ul className="divide-y divide-line">
+              {task.rules.map((rule) => (
+                <RuleItem
+                  key={rule}
+                  task={task.id}
+                  rule={rule}
+                  learned={task.learned_rules.includes(rule)}
+                  onRemoved={onTaskChange}
+                />
+              ))}
+            </ul>
+          </Sheet>
+        </details>
+      )}
+    </div>
+  );
+}
+
+function RuleItem(props: { task: number; rule: string; learned: boolean; onRemoved: () => void }) {
   const removing = useAction();
   return (
-    <li className="py-2">
-      <p>{rule}</p>
-      {learned ? (
+    <li className="flex flex-wrap items-center justify-between gap-x-6 py-1.5">
+      <p className="min-w-0 flex-1 basis-60">{props.rule}</p>
+      {props.learned ? (
         // Removing it would change nothing: it is part of the model now.
-        <p className="py-1.5 text-soft">Learned by the version in use</p>
+        <p className="text-soft">Learned by the version in use</p>
       ) : (
         <Button
           look="quiet"
           busy={removing.busy}
-          aria-label={`Remove rule: ${rule}`}
-          onClick={() => removing.run(async () => {
-            await api.removeRule(task, rule);
-            onRemoved();
-          })}
+          aria-label={`Remove rule: ${props.rule}`}
+          onClick={() =>
+            removing.run(async () => {
+              await api.removeRule(props.task, props.rule);
+              props.onRemoved();
+            })
+          }
         >
           Remove
         </Button>
@@ -212,42 +229,59 @@ function RuleItem({
   );
 }
 
-function Exchange({ message, onCorrected }: { message: Message; onCorrected: () => Promise<void> }) {
+/** One sheet: the text, the answer, and a margin for the note and the action. */
+function Exchange(props: {
+  message: Message;
+  fresh: boolean;
+  onCorrected: () => Promise<void>;
+}) {
+  const { message } = props;
   const [editing, setEditing] = useState(false);
+  if (editing)
+    return (
+      <Sheet className="p-4 sm:p-5">
+        <CorrectionForm
+          message={message}
+          onCancel={() => setEditing(false)}
+          onSaved={async () => {
+            await props.onCorrected();
+            setEditing(false);
+          }}
+        />
+      </Sheet>
+    );
   return (
-    <article>
-      <Input>{message.input}</Input>
-      <div className="mt-4">
-        {editing ? (
-          <CorrectionForm
-            message={message}
-            onCancel={() => setEditing(false)}
-            onSaved={async () => {
-              await onCorrected();
-              setEditing(false);
-            }}
-          />
-        ) : (
-          <>
+    <Sheet className="p-4 sm:p-5">
+      <article className="grid gap-x-7 gap-y-4 lg:grid-cols-[minmax(0,1fr)_12.5rem]">
+        <div className="min-w-0 space-y-4">
+          <Source>{message.input}</Source>
+          <div className="px-1">
             {message.correction ? (
-              <Markup before={message.answer} after={message.correction} />
+              <Markup before={message.answer} after={message.correction} fresh={props.fresh} />
             ) : (
-              <p className="whitespace-pre-wrap break-words leading-relaxed">
-                {message.answer || <span className="text-soft">The model gave an empty answer.</span>}
+              <p className={answerStyle}>
+                {message.answer || (
+                  <span className="text-soft">The model gave an empty answer.</span>
+                )}
               </p>
             )}
-            <div className="mt-2 flex items-center gap-4">
-              <Button look="quiet" onClick={() => setEditing(true)}>
-                {message.correction ? "Change correction" : "Correct this answer"}
-              </Button>
-              <span className="text-sm text-soft">
-                {message.version_id ? `Version ${message.version_id}` : "Original model"}
-              </span>
-            </div>
-          </>
-        )}
-      </div>
-    </article>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-line max-lg:border-t max-lg:pt-3 lg:flex-col lg:items-start lg:border-l lg:pl-5">
+          {message.rule && (
+            <p className="w-full text-[0.9375rem] leading-snug font-medium text-blue">
+              {message.rule}
+            </p>
+          )}
+          <Button onClick={() => setEditing(true)} look={message.correction ? "quiet" : "plain"}>
+            {message.correction ? "Change correction" : "Correct this answer"}
+          </Button>
+          <p className="text-sm text-soft">
+            {message.version_id ? `Version ${message.version_id}` : "Original model"}
+          </p>
+        </div>
+      </article>
+    </Sheet>
   );
 }
 
@@ -261,7 +295,7 @@ function CorrectionForm({
   onSaved: () => Promise<void>;
 }) {
   const [answer, setAnswer] = useState(message.correction ?? message.answer);
-  const [rule, setRule] = useState("");
+  const [rule, setRule] = useState(message.rule ?? "");
   const saving = useAction();
   const changed = answer.trim() !== "" && answer.trim() !== message.answer;
   const save = () => {
@@ -283,18 +317,31 @@ function CorrectionForm({
         onSubmitKey(event, save);
       }}
     >
-      <label className="block space-y-1">
-        <span className="text-sm font-semibold">The answer you wanted</span>
-        <textarea
-          autoFocus
-          value={answer}
-          maxLength={8000}
-          rows={Math.min(14, Math.max(4, answer.split("\n").length + 1))}
-          onChange={(event) => setAnswer(event.target.value)}
-          className={`${fieldStyle} resize-y leading-relaxed`}
-        />
-      </label>
-      <label className="block space-y-1">
+      <Source>{message.input}</Source>
+      <div className="grid gap-x-6 gap-y-4 lg:grid-cols-2">
+        <label className="block space-y-1.5">
+          <span className="text-sm font-semibold">The answer you wanted</span>
+          <textarea
+            autoFocus
+            value={answer}
+            maxLength={8000}
+            rows={4}
+            onChange={(event) => setAnswer(event.target.value)}
+            className={`${fieldStyle} max-h-[50dvh] resize-y text-[1.0625rem] leading-[1.7] [field-sizing:content]`}
+          />
+        </label>
+        <div className="space-y-1.5">
+          <p className="text-sm font-semibold">How it will be marked</p>
+          <div className="px-1 py-2">
+            {changed ? (
+              <Markup before={message.answer} after={answer} />
+            ) : (
+              <p className="text-soft">Change the answer and your marks appear here.</p>
+            )}
+          </div>
+        </div>
+      </div>
+      <label className="block space-y-1.5">
         <span className="text-sm font-semibold">Rule for next time (optional)</span>
         <input
           value={rule}
@@ -305,7 +352,7 @@ function CorrectionForm({
         />
       </label>
       <Problem>{saving.error}</Problem>
-      <div className="flex gap-4">
+      <div className="flex items-center gap-4">
         <Button look="main" type="submit" busy={saving.busy} disabled={!changed}>
           Save correction
         </Button>

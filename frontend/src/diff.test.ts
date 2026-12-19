@@ -24,3 +24,20 @@ test("only the changed word is marked", () => {
     { kind: "added", text: "Monday" },
   ]);
 });
+
+test("a date is replaced as a whole", () => {
+  expect(diff('"14 March 2026"', '"2026-03-14"')).toEqual([
+    { kind: "same", text: '"' },
+    { kind: "removed", text: "14 March 2026" },
+    { kind: "added", text: "2026-03-14" },
+    { kind: "same", text: '"' },
+  ]);
+});
+
+test("a changed phrase is marked once", () => {
+  expect(diff("We will refund you", "The team can check you")).toEqual([
+    { kind: "removed", text: "We will refund" },
+    { kind: "added", text: "The team can check" },
+    { kind: "same", text: " you" },
+  ]);
+});

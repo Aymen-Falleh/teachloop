@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
+import { since } from "./Versions";
 
 const TASK = {
   id: 1, title: "Emails", instruction: "Extract the details.", rules: ["Be brief."],
@@ -115,6 +116,7 @@ test("a correction is saved with its rule and shown as markup", async () => {
   expect(sent("POST /messages/5/correction")).toEqual([
     { answer: "due Monday", rule: "Use weekdays." },
   ]);
+  expect(screen.getByText("Friday").closest("p")!.className).toContain("marking");
 });
 
 test("a refused correction keeps the form open with the reason", async () => {
@@ -149,8 +151,8 @@ test("a learned rule cannot be removed, and shown corrections are mentioned", as
   routes["GET /tasks"] = [{ ...TASK, learned_rules: ["Be brief."] }];
   open("#/tasks/1/teach");
   expect(await screen.findByText("Learned by the version in use")).toBeTruthy();
+  expect(screen.getByText("The model sees your 2 latest corrections.")).toBeTruthy();
   expect(screen.queryByRole("button", { name: /Remove rule/ })).toBeNull();
-  expect(screen.getByText(/your 2 latest corrections as examples/)).toBeTruthy();
 });
 
 test("the rest can be approved only after the sample was checked", async () => {
@@ -170,6 +172,50 @@ test("the rest can be approved only after the sample was checked", async () => {
   await user.click(await screen.findByRole("button", { name: "Approve the remaining 1" }));
   expect(sent("PATCH /pairs/9")).toEqual([{ status: "rejected" }]);
   expect(sent("POST /tasks/1/pairs/approve-rest")).toHaveLength(1);
+});
+
+test("an example can be decided with the keyboard, and edited before approving", async () => {
+  const pair = { id: 9, input: "New email", chosen: "good", rejected: "bad", source: "teacher", status: "pending" };
+  routes["GET /tasks/1/pairs"] = [pair];
+  routes["GET /tasks/1/readiness"] = { ...READY, pending: 1, reviewed: 3 };
+  routes["PATCH /pairs/9"] = {};
+  const user = open("#/tasks/1/review");
+  await screen.findByText("Is the new answer right?");
+  await user.keyboard("a");
+  await waitFor(() => expect(sent("PATCH /pairs/9")).toEqual([{ status: "approved" }]));
+  await user.keyboard("e");
+  const box = await screen.findByLabelText("Better answer");
+  await user.type(box, " ar");
+  expect(sent("PATCH /pairs/9")).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "Save and approve" }));
+  expect(sent("PATCH /pairs/9")[1]).toEqual({ status: "approved", chosen: "good ar" });
+});
+
+test("a version shows which answers got better or worse", async () => {
+  const examples = [
+    { input: "first", wanted: "yes", before: "no", after: "yes" },
+    { input: "second", wanted: "yes", before: "yes", after: "maybe" },
+  ];
+  const scores = { ...SCORES, current: [0, 1], candidate: [1, 0.5], examples };
+  routes["GET /tasks/1/versions"] = [
+    { id: 2, state: "live", reason: "better", scores, created_at: "2026-12-19 08:00:00" },
+  ];
+  open("#/tasks/1/versions");
+  expect(await screen.findByText("Compare the answers: 1 better, 1 worse, 0 the same")).toBeTruthy();
+  expect(screen.getByText("After, exactly right")).toBeTruthy();
+  const link = screen.getByRole("link", { name: "Download the model file" });
+  expect(link.getAttribute("href")).toBe("/api/versions/2/export");
+});
+
+test.each([
+  [0, "just now"],
+  [1, "1 minute ago"],
+  [59, "59 minutes ago"],
+  [60, "1 hour ago"],
+  [60 * 30, "yesterday"],
+  [60 * 72, "3 days ago"],
+])("%i minutes is shown as %s", (minutes, words) => {
+  expect(since("2026-12-19 08:00:00", Date.UTC(2026, 11, 19, 8, minutes))).toBe(words);
 });
 
 test("a round cannot start without enough feedback", async () => {
@@ -200,7 +246,7 @@ test("going back to the original model asks first", async () => {
   routes["POST /tasks/1/rollback"] = {};
   const user = open("#/tasks/1/versions");
   const rejected = (await screen.findByText("Version 3")).closest("li")!;
-  expect(within(rejected).getByText("No clear difference.")).toBeTruthy();
+  expect(within(rejected).getByText(/^No clear difference\. More corrections/)).toBeTruthy();
   expect(within(rejected).queryByRole("button")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Use the original model" }));
   expect(sent("POST /tasks/1/rollback")).toEqual([]);
