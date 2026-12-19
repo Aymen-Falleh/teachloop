@@ -25,7 +25,7 @@ matrices. For a 1000 x 1000 layer and rank 16, `W` has 1,000,000 numbers, while
 - A version is a small file, so keeping old ones for rollback is cheap.
 - The base model is shared by every version.
 
-## Interview question
+## Common question
 
 **How do you know the base model was not changed?** A test compares every base
 weight before and after a round and requires them to be identical.

@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StringConstraints
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend.llama import stream_tokens
 from backend.rounds import BASE, Rounds, as_version
@@ -79,6 +80,10 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
             return JSONResponse({"detail": "cross-site requests are not allowed"}, 403)
         return await call_next(request)
 
+    # A hostile website can point its own name at this computer, and the browser then treats
+    # the app as part of that website. Only requests for this computer's own names pass.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+
     @app.exception_handler(NotFound)
     async def not_found(request: Request, error: NotFound):
         return JSONResponse({"detail": str(error)}, 404)
@@ -125,7 +130,7 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
             prompt = task_messages(rounds.prompt_task(task_id), body.text, with_rules=True)
             try:
                 async with router.use(as_version(live)) as server:
-                    async for token in stream_tokens(server.url, prompt):
+                    async for token in stream_tokens(server.url, server.key, prompt):
                         answer += token
                         yield event("token", {"text": token})
             except (httpx.HTTPError, LaunchError) as error:

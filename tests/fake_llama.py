@@ -1,6 +1,7 @@
 """Stand-in for llama-server: answers with its version id after a short delay."""
 
 import json
+import os
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,12 +16,22 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def allowed(self) -> bool:
+        if self.headers["Authorization"] == f"Bearer {os.environ['LLAMA_API_KEY']}":
+            return True
+        self.send_error(401)
+        return False
+
     def do_GET(self):
         if self.path != "/health":
+            if not self.allowed():
+                return
             time.sleep(delay)
         self.reply(version.encode())
 
     def do_POST(self):
+        if not self.allowed():
+            return
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         text = body["messages"][-1]["content"]
         rules = body["messages"][0]["content"].count("\n- ")

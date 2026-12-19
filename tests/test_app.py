@@ -22,7 +22,7 @@ def store(tmp_path):
 def client(store, tmp_path):
     router = Router(fake_command())
     rounds = Rounds(store, router, jobs=None, folder=tmp_path)
-    with TestClient(create_app(store, router, rounds)) as client:
+    with TestClient(create_app(store, router, rounds), base_url="http://127.0.0.1") as client:
         yield client
 
 
@@ -108,6 +108,15 @@ def test_other_websites_cannot_send_commands(client):
     body = {"title": "a", "instruction": "b"}
     assert client.post("/api/tasks", json=body, headers=headers).status_code == 403
     assert client.get("/api/tasks").json() == []
+
+
+@pytest.mark.parametrize(
+    ("host", "status"),
+    [("127.0.0.1:8000", 200), ("localhost:5173", 200), ("evil.example", 400), ("", 400)],
+)
+def test_a_website_cannot_pose_as_this_computer(client, host, status):
+    headers = {"host": host, "sec-fetch-site": "same-origin"}
+    assert client.get("/api/tasks", headers=headers).status_code == status
 
 
 def test_audit_log_records_actions_and_cannot_be_changed(client, store, task):
