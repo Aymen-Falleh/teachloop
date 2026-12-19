@@ -310,3 +310,18 @@ async def test_kaggle_refusal_is_reported(tmp_path):
     jobs = fake_kaggle(tmp_path, "echo 'Kernel push error: GPU quota exceeded'")
     with pytest.raises(JobError, match="quota exceeded"):
         await jobs.submit("teach_round", "round-1", {"a": 1}, tmp_path / "job")
+
+
+@pytest.mark.parametrize("code", [0, 1])
+async def test_a_round_waits_for_a_free_gpu(tmp_path, code):
+    busy = "Kernel push error: Maximum batch GPU session count of 2 reached."
+    jobs = fake_kaggle(
+        tmp_path,
+        f"""echo x >> {tmp_path}/tries
+if [ $(wc -l < {tmp_path}/tries) -lt 3 ]; then echo '{busy}'; exit {code}; fi
+echo 'Kernel version 1 successfully pushed.'""",
+    )
+    jobs._retry_seconds = 0.01
+    job = await jobs.submit("teach_round", "round-1", {"a": 1}, tmp_path / "job")
+    assert job == "someone/teachloop-round-1"
+    assert len((tmp_path / "tries").read_text().split()) == 3

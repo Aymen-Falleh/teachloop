@@ -9,13 +9,15 @@ from backend.rounds import JobError
 from kaggle_jobs.bundle import build
 
 ACCELERATOR = "NvidiaTeslaT4"
+NO_FREE_GPU = "maximum batch gpu session count"
 RUNNING = {"QUEUED", "RUNNING", "NEW_SCRIPT"}
 
 
 class KaggleJobs:
-    def __init__(self, username: str, binary: str = "kaggle"):
+    def __init__(self, username: str, binary: str = "kaggle", retry_seconds: float = 60):
         self._username = username
         self._binary = binary
+        self._retry_seconds = retry_seconds
 
     async def _run(self, *arguments: str) -> str:
         try:
@@ -32,12 +34,26 @@ class KaggleJobs:
             raise JobError(f"Kaggle: {output.strip()[-300:]}")
         return output
 
+    async def _push(self, folder: Path) -> str:
+        arguments = ("kernels", "push", "-p", str(folder), "--accelerator", ACCELERATOR)
+        try:
+            return await self._run(*arguments)
+        except JobError as error:
+            if NO_FREE_GPU in str(error).lower():
+                return str(error)
+            raise
+
     async def submit(self, kind: str, name: str, data: dict, folder: Path) -> str:
         job = await asyncio.to_thread(build, kind, self._username, folder, name, data)
-        output = await self._run("kernels", "push", "-p", str(folder), "--accelerator", ACCELERATOR)
-        # The tool can report a refused push and still exit normally.
-        if "successfully pushed" not in output:
-            raise JobError(f"Kaggle: {output.strip()[-300:]}")
+        while True:
+            output = await self._push(folder)
+            # The tool can report a refused push and still exit normally.
+            if "successfully pushed" in output:
+                break
+            if NO_FREE_GPU not in output.lower():
+                raise JobError(f"Kaggle: {output.strip()[-300:]}")
+            # Kaggle runs two GPU jobs at a time. Wait for a free place instead of failing.
+            await asyncio.sleep(self._retry_seconds)
         return job
 
     async def status(self, job: str) -> Literal["running", "complete", "error"]:
