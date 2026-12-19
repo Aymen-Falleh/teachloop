@@ -6,8 +6,8 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 
 ## Ground rules
 
-- The owner is a junior AI engineer who must be able to explain every part in
-  an interview. Prefer simple code over clever code, and keep `docs/learn/` current.
+- The owner wants to understand and explain every part. Prefer simple code over clever
+  code, and keep `docs/learn/` current.
 - Keep the scope focused. No Kafka, Redis, Ray or Kubernetes.
 - Training runs in the background in rounds, never per click.
 - Never invent results. Every number in the docs comes from a saved run.
@@ -24,6 +24,7 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
 
 - A branch per step, small commits pushed as they are made, a pull request
   merged once tests pass. Update `docs/STATUS.md` in every pull request.
+- Personal notes, such as resume texts, stay in `.local/notes/`. Never commit them.
 - Never commit secrets, models, adapters, databases or personal data. Runtime
   files live in `.local/`, which is ignored.
 - The Kaggle token lives in `~/.kaggle/`. Never print or copy it.

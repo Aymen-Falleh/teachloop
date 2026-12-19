@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from backend.serving import LaunchError, Router, Version, file_sha256
+from backend.serving import LaunchError, Router, Version, file_sha256, llama_command
 
 FAKE = Path(__file__).parent / "fake_llama.py"
 
@@ -21,7 +21,9 @@ async def ask(router: Router, version: Version | None = None) -> str:
         router.use(version or router.live_version) as server,
         httpx.AsyncClient() as client,
     ):
-        response = await client.get(f"{server.url}/answer", timeout=10)
+        response = await client.get(
+            f"{server.url}/answer", headers={"Authorization": f"Bearer {server.key}"}, timeout=10
+        )
         response.raise_for_status()
         return response.text
 
@@ -40,6 +42,21 @@ async def test_answer_in_progress_finishes_on_the_old_version():
         assert await ask(router) == "2"
         assert await in_progress == "1"
         await asyncio.wait_for(old.process.wait(), 10)
+    finally:
+        await router.close()
+
+
+async def test_the_model_server_refuses_requests_without_its_secret():
+    router = Router(fake_command())
+    try:
+        await router.switch(Version(1))
+        server = router._live
+        async with httpx.AsyncClient() as client:
+            assert (await client.get(f"{server.url}/answer")).status_code == 401
+        first = server.key
+        await router.switch(Version(2))
+        assert router._live.key != first
+        assert first not in " ".join(llama_command(Path("a"), Path("b"), 1, 1)(Version(1), 1))
     finally:
         await router.close()
 

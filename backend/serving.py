@@ -2,6 +2,8 @@
 
 import asyncio
 import hashlib
+import os
+import secrets
 import socket
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
@@ -49,7 +51,7 @@ def llama_command(binary: Path, model: Path, threads: int, context: int) -> Call
     def command(version: Version, port: int) -> list[str]:
         arguments = [
             str(binary), "--model", str(model), "--host", "127.0.0.1", "--port", str(port),
-            "--threads", str(threads), "--ctx-size", str(context),
+            "--threads", str(threads), "--ctx-size", str(context), "--no-webui", "--no-slots",
         ]  # fmt: skip
         if version.adapter:
             arguments += ["--lora", str(version.adapter)]
@@ -61,10 +63,11 @@ def llama_command(binary: Path, model: Path, threads: int, context: int) -> Call
 class Server:
     """One running model server, and how many answers it is writing."""
 
-    def __init__(self, version: Version, process: asyncio.subprocess.Process, url: str):
+    def __init__(self, version: Version, process: asyncio.subprocess.Process, url: str, key: str):
         self.version = version
         self.process = process
         self.url = url
+        self.key = key
         self.active = 0
         self.idle = asyncio.Event()
         self.idle.set()
@@ -101,12 +104,16 @@ class Router:
     async def _launch(self, version: Version) -> Server:
         await asyncio.to_thread(verify, version)
         port = free_port()
+        # llama-server answers any website by default. A new secret each time keeps them out.
+        # It goes in the environment, because other users can read a command line.
+        key = secrets.token_urlsafe(32)
         process = await asyncio.create_subprocess_exec(
             *self._command(version, port),
+            env=os.environ | {"LLAMA_API_KEY": key},
             stdout=asyncio.subprocess.DEVNULL,
             stderr=asyncio.subprocess.DEVNULL,
         )
-        server = Server(version, process, f"http://127.0.0.1:{port}")
+        server = Server(version, process, f"http://127.0.0.1:{port}", key)
         try:
             async with asyncio.timeout(self._start_timeout), httpx.AsyncClient() as client:
                 while True:

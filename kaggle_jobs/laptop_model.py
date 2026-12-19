@@ -53,7 +53,8 @@ def answer_all(command: Callable, adapter: Path, conversations: list[list[dict]]
         try:
             for conversation in conversations:
                 async with router.use(version) as server:
-                    tokens = [token async for token in stream_tokens(server.url, conversation)]
+                    stream = stream_tokens(server.url, server.key, conversation)
+                    tokens = [token async for token in stream]
                 answers.append("".join(tokens).strip())
         finally:
             await router.close()
