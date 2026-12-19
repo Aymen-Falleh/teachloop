@@ -221,6 +221,23 @@ def test_very_long_corrections_are_not_shown(tmp_path):
         assert client.get(f"/api/tasks/{task_id}").json()["examples_shown"] == 1
 
 
+def test_a_version_shows_what_changed_and_can_be_exported(tmp_path):
+    jobs = FakeJobs(answers=[f"new {i}" for i in range(5)])
+    jobs.state = "complete"
+    with open_app(tmp_path, jobs) as client:
+        task_id = teach(client)
+        client.post(f"/api/tasks/{task_id}/rounds")
+        version = wait_for(client, task_id, "live")
+        example = version["scores"]["examples"][0]
+        assert example["input"] == "email 4"
+        assert example["wanted"] == "right 4"
+        assert example["before"].startswith("v0 ") and example["after"] == "new 0"
+        export = client.get(f"/api/versions/{version['id']}/export")
+        assert export.content == b"weights"
+        assert "teachloop-version-1.gguf" in export.headers["content-disposition"]
+        assert client.get("/api/versions/99/export").status_code == 404
+
+
 def test_teacher_examples_need_a_human_check_before_training(tmp_path):
     written = [{"input": f"new {i}", "chosen": "good", "rejected": "bad"} for i in range(15)]
     jobs = FakeJobs(pairs=written)

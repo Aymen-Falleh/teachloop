@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS pair (
     rejected TEXT NOT NULL,
     source TEXT NOT NULL CHECK (source IN ('human', 'simulated', 'teacher')),
     status TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
+    rule TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS expansion (
@@ -94,6 +95,9 @@ class Store:
         with self._connect() as db:
             db.execute("PRAGMA journal_mode = WAL")
             db.executescript(SCHEMA)
+            # Databases made before rules were kept with their correction.
+            if "rule" not in {row["name"] for row in db.execute("PRAGMA table_info(pair)")}:
+                db.execute("ALTER TABLE pair ADD COLUMN rule TEXT")
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -167,7 +171,7 @@ class Store:
     def messages(self, task_id: int, limit: int = 100) -> list[dict]:
         with self._connect() as db:
             rows = db.execute(
-                "SELECT message.*, pair.chosen AS correction FROM message"
+                "SELECT message.*, pair.chosen AS correction, pair.rule AS rule FROM message"
                 " LEFT JOIN pair ON pair.message_id = message.id"
                 " WHERE message.task_id = ? ORDER BY message.id DESC LIMIT ?",
                 (task_id, limit),
@@ -181,10 +185,19 @@ class Store:
             if corrected == message["answer"]:
                 raise ValueError("the correction is the same as the answer")
             db.execute(
-                "INSERT INTO pair (task_id, message_id, input, chosen, rejected, source, status)"
-                " VALUES (?, ?, ?, ?, ?, 'human', 'approved')"
-                " ON CONFLICT (message_id) DO UPDATE SET chosen = excluded.chosen",
-                (message["task_id"], message_id, message["input"], corrected, message["answer"]),
+                "INSERT INTO pair"
+                " (task_id, message_id, input, chosen, rejected, source, status, rule)"
+                " VALUES (?, ?, ?, ?, ?, 'human', 'approved', ?)"
+                " ON CONFLICT (message_id) DO UPDATE SET chosen = excluded.chosen,"
+                " rule = COALESCE(excluded.rule, rule)",
+                (
+                    message["task_id"],
+                    message_id,
+                    message["input"],
+                    corrected,
+                    message["answer"],
+                    rule,
+                ),
             )
             if rule:
                 db.execute(
@@ -203,11 +216,18 @@ class Store:
             )
             return [dict(row) for row in rows]
 
-    def review_pair(self, id: int, status: str) -> dict:
+    def review_pair(self, id: int, status: str, chosen: str | None = None) -> dict:
+        """Approve or reject an example. An approved one can be improved first."""
         with self._connect() as db:
-            self._one(db, "pair", id)
-            db.execute("UPDATE pair SET status = ? WHERE id = ?", (status, id))
-            self._audit(db, f"pair_{status}", pair_id=id)
+            pair = self._one(db, "pair", id)
+            if chosen is not None and chosen == pair["rejected"]:
+                raise ValueError("the new answer is the same as the model's wrong one")
+            db.execute(
+                "UPDATE pair SET status = ?, chosen = COALESCE(?, chosen) WHERE id = ?",
+                (status, chosen, id),
+            )
+            edited = chosen is not None and chosen != pair["chosen"]
+            self._audit(db, f"pair_{status}", pair_id=id, edited=edited)
             return self._one(db, "pair", id)
 
     def approve_rest(self, task_id: int) -> int:

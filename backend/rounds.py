@@ -236,6 +236,12 @@ class Rounds:
         row = self._store.version(id)
         if data is not None:
             await self._answer_heldout(row["task_id"], data)
+            # Kept so the app can show what changed, also after a restart.
+            folder = self._folder / f"round-{id}"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "heldout.json").write_text(
+                json.dumps(data["heldout"], ensure_ascii=False), encoding="utf-8"
+            )
             await self._submit("version", id, data)
             row = self._store.version(id)
         folder = self._folder / f"round-{id}"
@@ -247,6 +253,7 @@ class Rounds:
         scores = {"gain": decision.gain, "low": decision.low, "high": decision.high} | {
             key: result[key] for key in ("current", "candidate")
         }
+        scores["examples"] = self._compare_answers(folder, result.get("answers"))
         if not decision.passed:
             self._store.finish_version(id, "rejected", decision.reason, scores)
             return
@@ -258,6 +265,23 @@ class Rounds:
             raise JobError("the downloaded adapter is damaged: its checksum does not match")
         self._store.finish_version(id, "ready", decision.reason, scores, str(adapter), checksum)
         await self._activate(self._store.version(id), decision.reason)
+
+    @staticmethod
+    def _compare_answers(folder: Path, answers: list[str] | None) -> list[dict]:
+        """Every test example with the answer before and after training."""
+        path = folder / "heldout.json"
+        if answers is None or not path.is_file():
+            return []
+        heldout = json.loads(path.read_text(encoding="utf-8"))
+        return [
+            {
+                "input": example["input"],
+                "wanted": example["chosen"],
+                "before": example["current"],
+                "after": answer,
+            }
+            for example, answer in zip(heldout, answers, strict=True)
+        ]
 
     async def _activate(self, row: dict, reason: str) -> None:
         # The router starts and checks it first. The record changes only if that worked.
