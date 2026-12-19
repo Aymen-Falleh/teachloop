@@ -142,3 +142,35 @@ def test_readiness_counts_training_and_test_examples(client, task):
     assert (result["corrections"], result["train"], result["heldout"]) == (6, 5, 1)
     assert result["pending"] == 0
     assert client.get("/api/tasks/99/readiness").status_code == 404
+
+
+def test_a_rule_stays_with_its_correction(client, task):
+    message = chat(client, task, "hello")[-1][1]["message"]
+    url = f"/api/messages/{message['id']}/correction"
+    client.post(url, json={"answer": "better", "rule": "Be brief."})
+    client.post(url, json={"answer": "even better"})
+    saved = client.get(f"/api/tasks/{task['id']}/messages").json()[0]
+    assert (saved["correction"], saved["rule"]) == ("even better", "Be brief.")
+
+
+def test_an_example_can_be_improved_while_approving_it(client, task):
+    message = chat(client, task, "hello")[-1][1]["message"]
+    pair = client.post(
+        f"/api/messages/{message['id']}/correction", json={"answer": "better"}
+    ).json()
+    url = f"/api/pairs/{pair['id']}"
+    changed = client.patch(url, json={"status": "approved", "chosen": "best"}).json()
+    assert (changed["status"], changed["chosen"]) == ("approved", "best")
+    wrong = {"status": "approved", "chosen": pair["rejected"]}
+    assert client.patch(url, json=wrong).status_code == 422
+
+
+def test_older_databases_still_open(tmp_path):
+    path = tmp_path / "old.db"
+    Store(path)
+    with sqlite3.connect(path) as db:
+        db.execute("ALTER TABLE pair DROP COLUMN rule")
+    store = Store(path)
+    task = store.create_task("a", "b")
+    message = store.add_message(task["id"], None, [], "in", "out")
+    assert store.correct(message["id"], "better", "Be brief.")["rule"] == "Be brief."

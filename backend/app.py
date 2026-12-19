@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
@@ -49,6 +49,7 @@ class Rule(Body):
 
 class Review(Body):
     status: Literal["approved", "rejected"]
+    chosen: Text | None = None
 
 
 class Rollback(Body):
@@ -152,7 +153,19 @@ def create_app(store: Store, router: Router, rounds: Rounds) -> FastAPI:
 
     @app.patch("/api/pairs/{pair_id}")
     def review(pair_id: int, body: Review) -> dict:
-        return store.review_pair(pair_id, body.status)
+        try:
+            return store.review_pair(pair_id, body.status, body.chosen)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+
+    @app.get("/api/versions/{version_id}/export")
+    def export(version_id: int) -> FileResponse:
+        """The trained adapter, for use with llama.cpp outside the app."""
+        version = store.version(version_id)
+        path = version["adapter_path"]
+        if not path or not Path(path).is_file():
+            raise NotFound(f"version {version_id} has no model file")
+        return FileResponse(path, filename=f"teachloop-version-{version_id}.gguf")
 
     @app.get("/api/tasks/{task_id}/versions")
     def list_versions(task_id: int) -> list[dict]:
