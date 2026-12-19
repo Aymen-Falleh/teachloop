@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { api, sendMessage, type Message, type Readiness, type Task } from "./api";
 import { useAction, useData } from "./hooks";
-import { answerStyle, Button, fieldStyle, Loading, Markup, Problem, Sheet, Source } from "./ui";
+import { asWritten, readable, readDiff } from "./format";
+import { Answer, Button, fieldStyle, Loading, Markup, Problem, Sheet, Source, styleFor } from "./ui";
 
 export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => void }) {
   const messages = useData(() => api.messages(task.id), task.id);
@@ -74,9 +75,13 @@ export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => 
             <Sheet className="p-4 sm:p-5">
               <article aria-live="polite" aria-busy="true">
                 <Source>{writing.input}</Source>
-                <p className={`mt-4 px-1 ${answerStyle}`}>
-                  {writing.answer || <span className="text-soft">Reading your message…</span>}
-                </p>
+                <div className="mt-4 px-1">
+                  {writing.answer ? (
+                    <Answer partial>{writing.answer}</Answer>
+                  ) : (
+                    <p className="text-soft">Reading your message…</p>
+                  )}
+                </div>
               </article>
             </Sheet>
           )}
@@ -102,7 +107,7 @@ export function Teach({ task, onTaskChange }: { task: Task; onTaskChange: () => 
               value={text}
               onChange={(event) => setText(event.target.value)}
               onKeyDown={(event) => onSubmitKey(event, send)}
-              className={`${fieldStyle} max-h-[40dvh] resize-y [field-sizing:content]`}
+              className={`${fieldStyle} max-h-[40dvh] resize-y [field-sizing:content] ${readDiff(text) ? "font-mono text-sm" : ""}`}
             />
             <Button look="main" type="submit" busy={sending.busy} disabled={!text.trim()}>
               {sending.busy ? "Answering" : "Send"}
@@ -251,12 +256,10 @@ function Exchange(props: {
           <div className="px-1">
             {message.correction ? (
               <Markup before={message.answer} after={message.correction} fresh={props.fresh} />
+            ) : message.answer ? (
+              <Answer>{message.answer}</Answer>
             ) : (
-              <p className={answerStyle}>
-                {message.answer || (
-                  <span className="text-soft">The model gave an empty answer.</span>
-                )}
-              </p>
+              <p className="text-soft">The model gave an empty answer.</p>
             )}
           </div>
         </div>
@@ -287,20 +290,26 @@ function CorrectionForm({
   onCancel: () => void;
   onSaved: () => Promise<void>;
 }) {
-  const [answer, setAnswer] = useState(message.correction ?? message.answer);
+  const [answer, setAnswer] = useState(readable(message.correction ?? message.answer));
   const [rule, setRule] = useState(message.rule ?? "");
   const saving = useAction();
-  const changed = answer.trim() !== "" && answer.trim() !== message.answer;
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    form.current?.scrollIntoView?.({ block: "nearest" });
+  }, []);
+  const wanted = asWritten(answer, message.answer).trim();
+  const changed = wanted !== "" && wanted !== asWritten(message.answer, message.answer);
   const save = () => {
     if (changed)
       void saving.run(async () => {
-        await api.correct(message.id, answer, rule.trim() || null);
+        await api.correct(message.id, wanted, rule.trim() || null);
         await onSaved();
       });
   };
   return (
     <form
-      className="space-y-4"
+      ref={form}
+      className="scroll-my-10 space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
         save();
@@ -320,14 +329,14 @@ function CorrectionForm({
             maxLength={8000}
             rows={4}
             onChange={(event) => setAnswer(event.target.value)}
-            className={`${fieldStyle} max-h-[50dvh] resize-y text-[1.0625rem] leading-[1.7] [field-sizing:content]`}
+            className={`${fieldStyle} max-h-[50dvh] resize-y [field-sizing:content] ${styleFor(message.answer)}`}
           />
         </label>
         <div className="space-y-1.5">
           <p className="text-sm font-semibold">How it will be marked</p>
           <div className="px-1 py-2">
             {changed ? (
-              <Markup before={message.answer} after={answer} />
+              <Markup before={message.answer} after={wanted} />
             ) : (
               <p className="text-soft">Change the answer and your marks appear here.</p>
             )}

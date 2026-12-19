@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { api, type Pair, type Readiness, type Task } from "./api";
+import { asWritten, headline, readable } from "./format";
 import { useAction, useData } from "./hooks";
-import { Button, fieldStyle, Key, Loading, Markup, Page, Problem, Sheet, Source } from "./ui";
+import { Button, fieldStyle, Key, Loading, Markup, Page, Problem, Sheet, Source, styleFor } from "./ui";
 
 export function Review({ task }: { task: Task }) {
   const expansions = useData(
@@ -93,7 +94,7 @@ function Decision(props: {
   const [edit, setEdit] = useState<string>();
   const editing = edit !== undefined;
   const left = Math.max(0, counts.min_reviewed - counts.reviewed);
-  const usable = editing && edit.trim() !== "" && edit.trim() !== pair.rejected;
+  const usable = editing && edit.trim() !== "" && asWritten(edit, pair.chosen).trim() !== pair.rejected;
 
   useEffect(() => {
     if (editing || busy) return;
@@ -102,7 +103,7 @@ function Decision(props: {
       if (typing || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
       if (event.key === "a") onDecide("approved");
       else if (event.key === "r") onDecide("rejected");
-      else if (event.key === "e") setEdit(pair.chosen);
+      else if (event.key === "e") setEdit(readable(pair.chosen));
       else return;
       event.preventDefault();
     };
@@ -136,7 +137,7 @@ function Decision(props: {
             maxLength={8000}
             onChange={(event) => setEdit(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setEdit(undefined)}
-            className={`${fieldStyle} resize-y text-[1.0625rem] leading-[1.7] [field-sizing:content]`}
+            className={`${fieldStyle} resize-y [field-sizing:content] ${styleFor(pair.chosen)}`}
           />
         )}
         <div className="px-1">
@@ -150,7 +151,7 @@ function Decision(props: {
               look="main"
               busy={busy}
               disabled={!usable}
-              onClick={() => onDecide("approved", edit)}
+              onClick={() => onDecide("approved", asWritten(edit, pair.chosen))}
             >
               Save and approve
             </Button>
@@ -166,7 +167,7 @@ function Decision(props: {
             <Button aria-keyshortcuts="r" busy={busy} onClick={() => onDecide("rejected")}>
               Reject <Key>R</Key>
             </Button>
-            <Button aria-keyshortcuts="e" busy={busy} onClick={() => setEdit(pair.chosen)}>
+            <Button aria-keyshortcuts="e" busy={busy} onClick={() => setEdit(readable(pair.chosen))}>
               Edit <Key>E</Key>
             </Button>
             {left === 0 && (
@@ -227,7 +228,7 @@ function Checked(props: {
             <li key={pair.id}>
               <details>
                 <summary className="flex items-center gap-4 py-3 hover:text-blue">
-                  <span className="min-w-0 flex-1 truncate">{pair.input}</span>
+                  <span className="min-w-0 flex-1 truncate">{headline(pair.input)}</span>
                   <span className="shrink-0 text-sm text-soft">
                     {SOURCES[pair.source]}, {pair.status === "approved" ? "used" : "left out"}
                   </span>
