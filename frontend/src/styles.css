@@ -80,6 +80,29 @@
     background-size: 100% 2px;
     background-position: 0 100%;
   }
+  /* For headlines: the pencil goes over the letters. Only for words that stay on one line. */
+  .struck-over {
+    position: relative;
+    display: inline-block;
+  }
+  .struck-over::after {
+    content: "";
+    position: absolute;
+    inset: 56% -0.06em auto;
+    height: 0.085em;
+    border-radius: 1em;
+    background: var(--mark, var(--color-red));
+    transform: rotate(-1.2deg);
+    transform-origin: left;
+  }
+  .marking .struck-over::after {
+    animation: strike 420ms var(--ease-out) 350ms backwards;
+  }
+  .marking .written-late {
+    animation:
+      draw 480ms var(--ease-out) 700ms backwards,
+      write 360ms var(--ease-out) 700ms backwards;
+  }
   /* The one signature moment: strike first, then write. --i is the order of the mark. */
   .marking .struck {
     animation: draw 240ms var(--ease-out) calc(min(var(--i), 6) * 90ms) backwards;
@@ -91,6 +114,11 @@
   }
 }
 
+@keyframes strike {
+  from {
+    scale: 0 1;
+  }
+}
 @keyframes draw {
   from {
     background-size: 0% 2px;
