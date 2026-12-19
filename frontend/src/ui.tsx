@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { diff } from "./diff";
+import { isJson, readable, readDiff, type DiffLine } from "./format";
 
 const LOOKS = {
   main: "bg-blue text-on-blue hover:opacity-88",
@@ -68,11 +69,47 @@ export function Loading({ what }: { what: string }) {
 
 /** The text someone sent, quoted above the answer to it. */
 export function Source({ children }: { children: string }) {
+  const lines = readDiff(children);
+  if (lines) return <CodeChange lines={lines} />;
   return (
     <p className="rounded-md bg-tint px-4 py-3 text-[0.9375rem] leading-relaxed break-words whitespace-pre-wrap">
       {children}
     </p>
   );
+}
+
+const SIGNS = { removed: "-", added: "+" };
+
+/** A git diff, as code: one heading per file, signs in their own column. */
+function CodeChange({ lines }: { lines: DiffLine[] }) {
+  return (
+    <div className="space-y-px rounded-md bg-tint px-4 py-3 font-mono text-sm leading-relaxed">
+      {lines.map((line, index) => {
+        if (line.kind === "file")
+          return (
+            <p key={index} className="pb-1.5 font-semibold break-words not-first:pt-3">
+              {line.text}
+            </p>
+          );
+        const sign = line.kind === "removed" || line.kind === "added" ? SIGNS[line.kind] : "";
+        return (
+          <div
+            key={index}
+            className={`grid grid-cols-[1.25rem_minmax(0,1fr)] ${line.kind === "added" ? "" : "text-soft"}`}
+          >
+            <span className={`font-semibold ${line.kind === "removed" ? "text-red" : "text-blue"}`}>{sign}</span>
+            <span className="break-words whitespace-pre-wrap">{line.text}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A model's answer. `partial` is for one that is still arriving. */
+export function Answer({ children, partial }: { children: string; partial?: boolean }) {
+  const text = readable(children, partial);
+  return <p className={text !== children ? codeStyle : styleFor(children)}>{text}</p>;
 }
 
 /**
@@ -81,9 +118,12 @@ export function Source({ children }: { children: string }) {
  */
 export function Markup({ before, after, fresh }: { before: string; after: string; fresh?: boolean }) {
   let mark = 0;
+  let [old, now] = [readable(before), readable(after)];
+  // When only the spacing was corrected, show exactly that.
+  if (old === now) [old, now] = [before, after];
   return (
-    <p className={`${answerStyle} ${fresh ? "marking" : ""}`}>
-      {diff(before, after).map((part, index) => {
+    <p className={`${styleFor(after)} ${fresh ? "marking" : ""}`}>
+      {diff(old, now).map((part, index) => {
         if (part.kind === "same") return <span key={index}>{part.text}</span>;
         const order = { "--i": mark } as React.CSSProperties;
         if (part.kind === "added") mark++;
@@ -101,7 +141,12 @@ export function Markup({ before, after, fresh }: { before: string; after: string
   );
 }
 
-export const answerStyle = "text-[1.0625rem] leading-[1.7] break-words whitespace-pre-wrap";
+const answerStyle = "text-[1.0625rem] leading-[1.7] break-words whitespace-pre-wrap";
+/** JSON and answers wrapped in a code block are set as code. */
+export const styleFor = (text: string) =>
+  isJson(text) || text.startsWith("```") ? codeStyle : answerStyle;
+
+const codeStyle = "font-mono text-[0.9375rem] leading-[1.7] break-words whitespace-pre-wrap";
 
 export function Count({ label, have, need }: { label: string; have: number; need: number }) {
   return (

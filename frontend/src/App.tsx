@@ -36,7 +36,7 @@ export function App() {
             href={`#/tasks/${t.id}/${page in PAGES ? page : "teach"}`}
             aria-current={t.id === task?.id ? "true" : undefined}
             className="shrink-0 rounded-md px-2.5 py-2 whitespace-nowrap text-on-desk-soft transition-colors
-              duration-150 hover:bg-desk hover:text-on-desk md:truncate
+              duration-150 hover:bg-desk hover:text-on-desk md:leading-snug md:whitespace-normal
               aria-[current]:bg-desk aria-[current]:font-semibold aria-[current]:text-on-desk"
           >
             {t.title}
