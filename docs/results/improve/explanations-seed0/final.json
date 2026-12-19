@@ -1,0 +1,3559 @@
+{
+ "prompt": {
+  "summary": {
+   "main": {
+    "mean": 0.9533333333333334,
+    "low": 0.92,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 0.9666666666666667,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.8,
+    "low": 0.6333333333333333,
+    "high": 0.9333333333333333
+   }
+  },
+  "mean_answer_characters": 237.8,
+  "answers": [
+   "Think of a proxy server like a middleman for your internet connection. It acts as an intermediary between you and the internet, filtering and caching data to speed up your browsing and protect your privacy. In short, it's like a personal internet hub.",
+   "Think of Wi-Fi as a magical network that allows you to connect to the internet without wires. It's like having a secret passageway in your house that lets you access the internet without using a cable. In short, it's a way to share data over short distances without wires.",
+   "Think of a regular expression like a special code that helps you find and match patterns in text, just like how a search engine uses special codes to find information on the internet. In short, it's a powerful tool for searching and manipulating text.",
+   "Think of hashing a password like creating a special code for your locker. It's a way to scramble your password so it's harder for others to guess or steal. In short, it helps keep your information safe.",
+   "Think of an event loop like a traffic light in a busy street. It keeps track of all the cars (events) that need to pass and ensures they get the right green light (processing) to go through smoothly. In short, it's like a system that handles tasks in a program.",
+   "Think of a foreign key as a special tag on a book that links it to another book in the same series. It helps keep track of relationships between different pieces of information in a database. In short, it's a way to connect related data.",
+   "Think of HTTPS as a secure path to your favorite website, like a private road instead of a public street. In short, it encrypts your data, making sure it stays safe and private.",
+   "A semaphore is like a traffic light in a coding game. It helps keep track of how many players are allowed to use a resource at once, just like how a traffic light tells cars when to stop or go. In short, it's a tool to manage access to shared resources.",
+   "Think of a search engine like a library where books are organized by topic. It ranks pages based on how relevant and useful the information is to the search query, just like how books are sorted by their titles and authors. In short, it helps users find the information they need quickly and easily.",
+   "Think of transfer learning like using a map to find your way to a destination. You use the map (pre-trained model) to find the general area, then use your own map (new model) to find the exact spot. In short, it's using what you already know to learn new things.",
+   "Think of an embedding in machine learning as a way to represent data in a lower-dimensional space, like how you might describe a person's height and weight to understand their general size. In short, it helps machines understand and process data more effectively.",
+   "Think of dependency injection like giving a friend a bag of snacks to carry, instead of carrying it yourself. In short, it's a way to pass dependencies to objects, making code more flexible and easier to test.",
+   "Think of idempotent like pressing the reset button on your computer. It doesn't change anything, just like how pressing the reset button doesn't affect your computer's performance. In short, it means doing the same thing twice gives the same result.",
+   "Think of a content delivery network like a network of friends who can quickly share a favorite snack with you. In short, it's a group of servers that share content, making it faster and more reliable.",
+   "Think of the kernel as the brain of your computer, controlling all the other parts like the heart controls the body. In short, it's the core of the operating system.",
+   "Think of a QR code like a barcode on a product. It stores information, like a product's name or a website address, in a way that can be scanned by a smartphone. In short, it's a quick way to share information.",
+   "Think of pagination like turning pages in a book. It helps you see only a few pages at a time, making it easier to read or browse through a long list of items. In short, it limits the amount of data shown at once.",
+   "Think of a mutex like a lock on a door. It ensures only one person can use the door at a time, just like how a mutex ensures only one thread can access a shared resource at a time. In short, it prevents conflicts and ensures data consistency.",
+   "Think of gradient descent as a recipe for cooking. You start with a basic ingredient (like flour) and add more as you go, adjusting the amount based on how the dish turns out. In short, it's a method for finding the best solution to a problem.",
+   "Think of a token in a language model like a building block in a puzzle. Each block fits together to form a complete picture, just like how words in a sentence fit together to make a complete thought. In short, tokens are the smallest units of information in a language model.",
+   "Think of rate limiting like setting a speed limit on a road. It controls how fast something can happen, just like how a speed limit keeps cars from going too fast. In short, it helps prevent too much traffic or too much data from being processed at once.",
+   "Think of a design pattern like a recipe for cooking. It's a standard way of solving a common problem in software development, just like a recipe tells you how to make a dish. In short, it helps developers write better, more efficient code.",
+   "Think of floating point arithmetic like trying to measure a very long piece of string with a ruler that doesn't have a perfect inch mark. The results can be off because of the limitations of the measuring tool. In short, it's a common issue in computing.",
+   "Think of a monolith in software architecture like a big, messy room. It's hard to navigate and maintain, just like a room with too many things scattered everywhere. In short, it's a single, large codebase that can be difficult to manage.",
+   "Think of a data warehouse like a giant filing cabinet for all your documents. It stores a lot of information in one place, just like how a filing cabinet holds many documents in one spot. In short, it helps businesses keep track of a lot of data in one place.",
+   "Think of SSH as a secure tunnel that connects your computer to a remote server, like a secret passage in a castle. In short, it allows you to access and manage your computer remotely.",
+   "Think of a heat map like a map of a city where different colors represent different temperatures. In short, it's a way to show data in a visual way, like a map.",
+   "Think of cross-validation like testing your favorite snack by tasting it in different flavors. It helps you understand how well your snack will taste overall by checking it in different ways. In short, it's a way to test how well a model works by using different data sets.",
+   "Think of an environment variable like a special code that tells your computer where to find important information, just like how a password lets you into a secure place. In short, it's a way to store and use information in a computer program.",
+   "Think of a bloom filter like a magical dust that tells you if something is in a bag without actually looking inside. It's like a super-quick way to check if something is in a list, but it might say something isn't there when it really is. In short, it's a fast way to check if something is in a list."
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": []
+ },
+ "short_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.98,
+    "low": 0.9600000000000001,
+    "high": 1.0
+   },
+   "correct": {
+    "mean": 0.9,
+    "low": 0.8,
+    "high": 1.0
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.9,
+    "low": 0.8,
+    "high": 1.0
+   }
+  },
+  "mean_answer_characters": 222.03333333333333,
+  "answers": [
+   "Think of a proxy server like a middleman in a game, handling requests and responses between you and the internet. In short, it acts as an intermediary to protect your privacy and speed up your internet access.",
+   "Think of Wi-Fi as a network of invisible bridges that connect your devices to the internet, just like how roads connect different parts of a city. In short, it allows you to easily access the internet without needing to connect directly to a cable.",
+   "Think of a regular expression like a special code that helps you find patterns in text, just like how a search engine uses keywords to find information on the web. In short, it's a tool for matching specific patterns in text.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess, just like how your locker combination is hard to crack. In short, it's a way to securely store passwords.",
+   "Think of an event loop as a busy bee that constantly checks for new tasks to do, like waiting for a task to finish before moving on to the next one. In short, it's a system that manages tasks in a loop.",
+   "Think of a foreign key in a database like a street address that links two places together, showing which place is related to another. In short, it's a reference to another table's primary key to establish relationships.",
+   "Think of HTTPS as a secure path to your website, like a private road instead of a public street. In short, it ensures your data is protected during transmission.",
+   "Think of a semaphore as a traffic light in a busy intersection. It controls the flow of traffic by allowing or blocking vehicles based on the state of the light. In short, it helps manage access to shared resources in a system.",
+   "Think of a search engine ranking pages like sorting books in a library. It uses algorithms to decide which pages are most relevant and useful for a search query. In short, it helps users find the information they need quickly.",
+   "Think of transfer learning like borrowing a book from a library. You can use the book's structure and content to learn new things, just as you can use a pre-trained model to learn new tasks without starting from scratch. In short, it's a way to reuse knowledge from one task to another.",
+   "Think of an embedding in machine learning as a way to represent data in a lower-dimensional space, like mapping a 3D object to a 2D image. In short, it simplifies complex data for easier processing.",
+   "Think of dependency injection as giving a task to a helper who already has all the tools they need to do it. In short, it's a way to manage dependencies in software by passing them as arguments.",
+   "Think of idempotent like pressing the 'Save' button on a document. It saves the document without any changes, just like pressing the button once or many times. In short, it's a function that doesn't change its output when applied multiple times.",
+   "Think of a content delivery network like a group of friends who help deliver your favorite snacks to your house, ensuring they reach you quickly and efficiently. In short, it's a network of servers that store and deliver content to users around the world.",
+   "Think of a kernel as the central nervous system of an operating system, managing and coordinating all the other parts like the CPU, memory, and input/output devices. In short, it's the core that makes the system work smoothly.",
+   "Think of a QR code like a digital post-it note that can hold lots of information, just like how a post-it note can hold notes or messages. In short, it stores information in a compact and easily readable format.",
+   "Think of pagination as a way to navigate through a long list of items, like pages in a book, showing a certain number of items at a time. In short, it helps you manage large amounts of data efficiently.",
+   "Think of a mutex like a lock on a door. It ensures only one person can enter at a time, preventing conflicts. In short, it's a tool to manage access to shared resources.",
+   "Think of gradient descent as a recipe for cooking. You start with a base ingredient (initial guess), then mix in a few ingredients (update steps) to get a final dish (optimal solution). In short, it's a method to find the best solution by adjusting variables.",
+   "Think of a token in a language model like individual words in a sentence. Each token represents a unit of information, such as a word or a phrase, that the model processes to generate text. In short, tokens help the model understand and generate language by breaking it down into manageable parts.",
+   "Think of rate limiting like a traffic light in a busy street. It controls how many cars can pass through at once to keep the flow smooth and safe. In short, it limits the speed or frequency of something to prevent overload or congestion.",
+   "Think of a design pattern in software like a blueprint for building a house. It provides a standard way to solve common problems in software development. In short, it's a reusable solution to a recurring problem.",
+   "Think of floating point arithmetic like using a ruler with inches and fractions of an inch. It can sometimes give odd results because it deals with a limited number of digits, leading to rounding errors. In short, it's a way of representing numbers but can sometimes lead to unexpected outcomes.",
+   "Think of a monolith in software architecture like a large, single building that houses all the rooms and services needed for a project. In short, it's a single, complex system that handles everything.",
+   "Think of a data warehouse as a central repository where all your company's data is stored, organized, and easily accessible for analysis. In short, it's like a digital vault for your business data.",
+   "Think of SSH as a secure tunnel that allows you to connect to a remote server, just like how a secure door lets you into a house. In short, it's a way to securely access and manage remote servers.",
+   "Think of a heat map as a colorful map that shows where things are most active or important, like a map of a busy city showing where the most people are. In short, it's a visual way to see where things are concentrated.",
+   "Think of cross-validation as a way to test how well your model works by splitting your data into training and testing sets multiple times. In short, it helps ensure your model is reliable.",
+   "Think of an environment variable like a special name tag you wear, which holds important information for your computer to use. In short, it's a way to store and access settings and data in a computer's operating system.",
+   "Think of a bloom filter as a special kind of list that helps you quickly check if something is in a group, but it might sometimes say something is in the group when it's not. In short, it's like a smart way to check membership in a group."
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.8673650026321411
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 1.6456663608551025
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.6864588856697083
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.4101616442203522
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.4691770672798157
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.6562049090862274
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.6365094780921936
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.4694117605686188
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.2134972214698792
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.2379877865314484
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 1.4170646667480469
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.4826259762048721
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.1063479483127594
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.3065453171730042
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.1485186964273453
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 1.2072904109954834
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 1.3123967945575714
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 1.0395562276244164
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 1.1130404621362686
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 1.1420551538467407
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 1.215074896812439
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.0450895577669144
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 1.1235704720020294
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 1.115164577960968
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 1.0408482402563095
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 1.2696188986301422
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 1.1697435081005096
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.1030189543962479
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.9715651124715805
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 1.300047516822815
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 1.1698967814445496
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 1.0352752655744553
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 1.119478054344654
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 1.0612591356039047
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 1.0237686485052109
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 0.9525518268346786
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 1.2083472311496735
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 0.9947189390659332
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 0.9345342367887497
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 1.0622268319129944
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 1.2284090667963028
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.9673054292798042
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 1.0499425828456879
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 1.1880785375833511
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.949615553021431
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 1.0788124352693558
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 0.8714530169963837
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 1.2425180822610855
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 1.1647074073553085
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 1.2021867632865906
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 1.0405968129634857
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 1.0157372206449509
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 1.0328616946935654
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 0.9949773848056793
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 1.2520794868469238
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 0.9229861050844193
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 0.8859573304653168
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 1.0298178941011429
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 1.0200337022542953
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 0.8323647677898407
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 1.0430020987987518
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 0.9790916442871094
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 1.0416188836097717
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.6517620235681534
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 0.888872928917408
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 1.1115415468811989
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.9135266244411469
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.9570572227239609
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.8154419958591461
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 0.9178487062454224
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.9011564254760742
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 0.9877158552408218
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.8659111112356186
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 0.8979163467884064
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 1.2027240693569183
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.9350074641406536
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 0.9505510330200195
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 1.0526068210601807
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.8793384730815887
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 1.0536609292030334
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 1.0762279480695724
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.9376384168863297
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 0.9428861737251282
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.9570455700159073
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.905702568590641
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.8305041640996933
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 0.8625565320253372
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.903158612549305
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.8331932947039604
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.9965639412403107
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.7185858562588692
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.7543852776288986
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.7271931171417236
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.8901922106742859
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.8238066285848618
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.8811654150485992
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.944469690322876
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.704352505505085
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.8419727832078934
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 1.0181566178798676
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.8933087736368179
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.7389733195304871
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 1.032299742102623
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.8481219708919525
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 0.9690210372209549
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 1.0226822197437286
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.9537587016820908
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 1.0779921561479568
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.8092595636844635
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.880584329366684
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.8821518868207932
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.8956540748476982
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.6967358812689781
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.7711779996752739
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.8746659308671951
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 1.0003775358200073
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.8728258535265923
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.9193090051412582
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.6741002686321735
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 1.0705700814723969
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 1.230678841471672
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.8202976733446121
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.748794361948967
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 1.024567261338234
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.7430285587906837
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 0.7798411995172501
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 1.0025118440389633
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.8471625000238419
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.769540898501873
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.7493106871843338
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 1.0404412001371384
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.6682493835687637
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.8379027917981148
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.936426192522049
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.8108523562550545
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 1.0807597041130066
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.8720264881849289
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.9470605552196503
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 0.9706149101257324
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 1.0005726665258408
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.7938539087772369
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.8933191448450089
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.8010915741324425
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 1.1042113900184631
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 1.1026120036840439
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.9393699914216995
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.6871885061264038
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.9435881078243256
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.6782530099153519
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.8168654888868332
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.9219882190227509
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.8826440125703812
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.8479821383953094
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.8019835501909256
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 1.029536411166191
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.9832819476723671
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.8212475329637527
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.9849692136049271
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.9614937156438828
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 1.040615737438202
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.9272339642047882
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.7449030503630638
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.7956802919507027
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.9856691956520081
+   },
+   {
+    "phase": "sft",
+    "step": 165,
+    "sft_loss": 0.8034816384315491
+   },
+   {
+    "phase": "sft",
+    "step": 166,
+    "sft_loss": 0.7102030813694
+   }
+  ]
+ },
+ "short_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9733333333333333,
+    "low": 0.9466666666666667,
+    "high": 0.9933333333333334
+   },
+   "correct": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   }
+  },
+  "mean_answer_characters": 277.46666666666664,
+  "answers": [
+   "Think of a proxy server like a middleman in a game. When you play, you send your moves to the middleman, who then sends them to the other players. Similarly, a proxy server forwards your internet requests to another server on your behalf, handling the communication and returning the results. In short, it acts as an intermediary to manage your internet traffic.",
+   "Think of Wi-Fi as a network of invisible bridges that connect your devices to the internet. It uses radio waves to send and receive data, just like how you might use a phone call to talk to someone. In short, Wi-Fi makes it easy for you to connect to the internet wherever you are.",
+   "Think of a regular expression as a special code that helps you find patterns in text, just like how you might use a pattern to find a specific word in a book. In short, it's a tool for searching and matching text in a way that's easy to use and understand.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess, just like how your fingerprint is unique and hard to copy. In short, it's a way to securely store passwords so they can't be easily read or changed.",
+   "Think of an event loop as a busy bee that constantly checks for new tasks to do, like waiting for a flower to open before it can sip the nectar. In short, it's a system that continuously processes events and updates the UI.",
+   "Think of a foreign key in a database as a special kind of link between two tables. It's like a street sign that connects two roads, showing where one road ends and the other begins. In short, it helps ensure that related records in different tables are correctly linked.",
+   "Think of HTTPS as a secure, private lane for your car, while HTTP is like a busy, public street. HTTPS uses encryption to protect your data, making sure it stays private and secure. In short, HTTPS ensures your online interactions are safe and private.",
+   "Think of a semaphore as a traffic light in a busy intersection. It controls the flow of vehicles by allowing them to pass when the light is green. In short, it helps manage access to shared resources in a system.",
+   "Think of a search engine as a librarian who sorts books on a shelf. It ranks pages based on how often they are visited, how long people stay on them, and what other pages link to them. In short, it's all about popularity and relevance.",
+   "Think of transfer learning like using a map to find your way to a destination. You start with a general map (pre-trained model) and then use specific details (fine-tuning) to navigate to your exact location (new task). In short, it's using a pre-trained model to solve a new problem by adapting it to the specific task.",
+   "Think of an embedding in machine learning as a way to represent words in a sentence as numbers. Just as each word in a sentence has a unique position, an embedding assigns each word a specific number. This helps the machine learn how words relate to each other, similar to how you might learn the order of words in a sentence. In short, embeddings transform words into numerical vectors to improve machine learning models.",
+   "Think of dependency injection as giving a friend a key to your house so they can come in whenever they want. You don't need to open the door yourself every time they visit. In short, it's a way to manage dependencies in software by passing them in when needed, rather than hardcoding them.",
+   "Think of idempotent like pressing the 'Save' button on a document. Each time you press it, it saves the document without any changes. In short, it's a function that doesn't affect its output when applied multiple times.",
+   "Think of a content delivery network like a group of friends who all have a copy of your favorite book. They share the book with each other, so you can get it faster and more easily. In short, it's a network of servers that quickly deliver content to users.",
+   "Think of a kernel as the central nervous system of your body, coordinating all the different parts to work together smoothly. In short, it's the core of the operating system that manages and controls the computer's hardware and software.",
+   "Think of a QR code like a book. It stores information, just like a book stores stories and facts. You can scan it with a smartphone to see the stored information, similar to how you can read a book to learn about a topic. In short, a QR code stores information in a way that can be easily accessed and read.",
+   "Think of pagination as a way to navigate through a long list of items, like pages in a book. You can move forward or backward through the list, just like turning pages in a book. In short, it helps you easily browse through a large amount of data.",
+   "Think of a mutex as a lock on a door. It ensures only one person can enter at a time, preventing others from entering while the door is locked. In short, it's a tool to control access to shared resources.",
+   "Think of gradient descent as a gardener watering plants. The gardener waters the plants at the highest points, which are the sunniest spots, to make them grow faster. In short, it's a method to find the lowest point in a landscape by moving in the direction of the steepest descent.",
+   "Think of a token in a language model like the individual words in a sentence. Each token is a separate unit that the model processes, just as each word is a separate unit in a sentence. In short, tokens are the building blocks that the model uses to understand and generate language.",
+   "Think of rate limiting like a traffic light at a busy intersection. It ensures that only one car can pass through at a time, preventing a jam. In short, it controls how fast something happens to prevent too much activity.",
+   "Think of a design pattern in software like a recipe for making a cake. It's a set of instructions that helps you bake a cake consistently and efficiently, ensuring the end result is delicious. In short, it's a reusable solution to a common problem in software development.",
+   "Think of floating point arithmetic as using a ruler that's not perfectly calibrated. It can sometimes give you a measurement that's not exactly what you expect, especially when dealing with very large or very small numbers. In short, it's a bit quirky and can lead to unexpected results.",
+   "Think of a monolith in software architecture like a large, single building that houses all the rooms and services needed for a house. In contrast, a microservices architecture is more like a house with separate rooms for each service, making it easier to manage and scale. In short, a monolith is a single, large codebase, while microservices are a collection of smaller, independent services.",
+   "Think of a data warehouse as a central repository where all your company's data is stored, just like how a library holds all your books. It's designed to be easily accessible and analyzed, making it useful for decision-making. In short, it's a place where you can find and use all your company's data in one central location.",
+   "Think of SSH as a secure door that lets you enter a computer's room without anyone else knowing. It's like having a key to your house that only you can use, ensuring your privacy and security. In short, SSH helps you securely connect to a computer over the internet.",
+   "Think of a heat map as a colorful map that shows how much something is happening in different areas. It's like a weather map, but instead of showing temperature, it shows how many people are using a service, how much money is being spent, or how much time is being spent on a task. In short, it helps you see where things are happening most and where they're not.",
+   "Think of cross-validation as a way to test how well your recipe turns out by cooking it multiple times with different ingredients and flavors. In short, it helps ensure your model works well by checking its performance on different data sets.",
+   "Think of an environment variable like a special code that your computer uses to remember important information, just like how you might use a password to access your online accounts. In short, it's a way for your computer to store and retrieve data that can be used in different parts of your system.",
+   "Think of a bloom filter as a special kind of sieve that helps you quickly check if something is in a list, but it might sometimes say something is in the list when it's not. In short, it's a way to check for membership in a set with some false positives."
+  ],
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 143
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931457817554474,
+    "margin": 2.765655517578125e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6860262304544449,
+    "margin": 0.14331912994384766,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6644189059734344,
+    "margin": 0.5836706161499023,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6398488283157349,
+    "margin": 1.1004915237426758,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6314314305782318,
+    "margin": 1.2821574211120605,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6103295385837555,
+    "margin": 1.754227638244629,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6073641628026962,
+    "margin": 1.8005571365356445,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6082134395837784,
+    "margin": 1.791353702545166,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.5875504314899445,
+    "margin": 2.252777099609375,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5890673398971558,
+    "margin": 2.276237964630127,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.011664082296192646
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5549138337373734,
+    "margin": 3.0469794273376465,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5716927349567413,
+    "margin": 2.6722545623779297,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.551090307533741,
+    "margin": 3.1770195960998535,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.5254935920238495,
+    "margin": 3.9033713340759277,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5301690846681595,
+    "margin": 3.8284249305725098,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.4796079024672508,
+    "margin": 5.000977277755737,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.47111040353775024,
+    "margin": 5.088042259216309,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.48393768817186356,
+    "margin": 4.801702499389648,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.44003888964653015,
+    "margin": 5.960237979888916,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5498915612697601,
+    "margin": 3.1181716918945312,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.04458679258823395
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.43968991190195084,
+    "margin": 6.664190769195557,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5020399317145348,
+    "margin": 4.304571628570557,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.40997084230184555,
+    "margin": 7.119181156158447,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.4273573085665703,
+    "margin": 6.306945323944092,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.42480309307575226,
+    "margin": 6.395880699157715,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.49313347041606903,
+    "margin": 4.59356164932251,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.4500005543231964,
+    "margin": 6.231546401977539,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.38067667931318283,
+    "margin": 7.953493595123291,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.38900964707136154,
+    "margin": 7.53227424621582,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.44979123771190643,
+    "margin": 5.904488563537598,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.09738244116306305
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.3973304033279419,
+    "margin": 7.883193492889404,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.3395738713443279,
+    "margin": 9.535600662231445,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.38759055733680725,
+    "margin": 7.7619547843933105,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.45298154652118683,
+    "margin": 6.0953874588012695,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.42171430587768555,
+    "margin": 6.868763446807861,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.38831789294878644,
+    "margin": 7.621390660603841,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "kl": 0.13230229914188385
+   }
+  ]
+ },
+ "short_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9600000000000001,
+    "low": 0.9333333333333333,
+    "high": 0.9866666666666667
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9333333333333333
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9333333333333333
+   }
+  },
+  "mean_answer_characters": 218.5,
+  "answers": [
+   "Think of a proxy server like a middleman in a game, where you can send and receive messages without directly interacting with the other players. In short, it acts as an intermediary to manage your internet traffic.",
+   "Think of Wi-Fi as a network of invisible bridges that connect your devices to the internet, just like how roads connect different parts of a city. In short, it allows you to easily access the internet without needing to connect directly to a cable.",
+   "Think of a regular expression as a special tool for searching and matching patterns in text, just like how you might use a pattern to find a specific word in a book. In short, it's a way to search for and manipulate text based on specific rules.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess, just like how your fingerprint is unique and hard to copy. In short, it's a way to securely store passwords.",
+   "Think of an event loop as a busy bee that constantly checks for new tasks to do, like waiting for a new flower to bloom before it can visit. In short, it's a system that continuously processes tasks in a program.",
+   "Think of a foreign key in a database like a street sign that connects two different roads. It tells you which road to take to get to a specific place. In short, it links related records in different tables.",
+   "Think of HTTPS as a secure path to your website, like a private road, while HTTP is a regular street where anyone can drive. In short, HTTPS ensures your data is protected and private.",
+   "Think of a semaphore as a traffic light in a busy intersection. It controls the flow of traffic by allowing or blocking vehicles based on the state of the light. In short, it helps manage access to shared resources in a system.",
+   "Think of a search engine as a librarian who sorts books on a shelf. It ranks pages based on how often they are visited, how long people stay on them, and what other pages link to them. In short, it's about popularity and relevance.",
+   "Think of transfer learning like using a pre-made recipe to bake a cake instead of starting from scratch. In short, it's a technique where you use a pre-trained model to solve a new problem by adapting it to your specific task.",
+   "Think of an embedding in machine learning as a way to represent data in a lower-dimensional space, like mapping a 3D object to a 2D plane. In short, it simplifies complex data for easier processing.",
+   "Think of dependency injection as giving a friend a key to your house instead of carrying your house keys everywhere. In short, it's a way to manage dependencies by passing them as arguments to objects.",
+   "Think of idempotent like pressing the 'Save' button on a document. It doesn't matter how many times you press it; it always saves the document correctly. In short, it's a function that can be applied multiple times without changing its outcome.",
+   "Think of a content delivery network like a group of friends who help deliver your favorite snacks to your house by sharing them with each other. In short, it's a network of servers that quickly deliver content to users.",
+   "Think of a kernel as the central nervous system of an operating system, managing all the tasks and processes. In short, it's the core of how your computer runs and interacts with software.",
+   "Think of a QR code like a digital post-it note. It stores information, just like a post-it note stores a message. In short, it's a way to quickly and easily share or access information.",
+   "Think of pagination as a way to navigate through a long list of items, like pages in a book, where you can move forward or backward to see more or less content. In short, it helps you manage large amounts of data efficiently.",
+   "Think of a mutex like a lock on a door. It ensures only one person can enter at a time, preventing conflicts. In short, it's a tool to manage access to shared resources.",
+   "Think of gradient descent as a recipe for baking a cake. You mix ingredients, follow the recipe, and adjust the mix as needed to get the perfect cake. In short, it's a method to find the best solution by adjusting variables based on their gradient.",
+   "Think of a token in a language model like individual words in a sentence. Each token represents a unit of meaning, such as a word or a punctuation mark. In short, tokens help the model understand and process language by breaking it down into manageable parts.",
+   "Think of rate limiting like a traffic light in a busy street. It controls how many cars can pass through at once to keep the flow smooth and safe. In short, it limits the speed or frequency of something to prevent overload or congestion.",
+   "Think of a design pattern in software like a blueprint for building a house. It provides a standard way to solve common problems, making the process more efficient and easier to understand. In short, it's a reusable solution to a recurring problem in software design.",
+   "Think of floating point arithmetic as using a ruler that sometimes doesn't measure accurately, leading to small errors in measurements. In short, it can give odd results due to rounding errors.",
+   "Think of a monolith in software architecture like a large, single building that houses all the rooms and services needed for a project. In short, it's a single, complex system that handles everything, making it hard to manage and scale.",
+   "Think of a data warehouse as a central repository where all your company's data is stored, organized, and easily accessible for analysis. In short, it's like a digital vault for your business data.",
+   "Think of SSH as a secure tunnel that allows you to connect to a remote server, just like how a secure door lets you into a house. In short, it's a way to securely access and manage remote servers.",
+   "Think of a heat map as a colorful map that shows where things are hot or cold, like a temperature map on a weather app. In short, it's a visual way to see where activities or data are concentrated or spread out.",
+   "Think of cross-validation as a way to test how well your model works by splitting your data into training and testing sets multiple times. In short, it helps ensure your model is reliable.",
+   "Think of an environment variable like a special code that your computer uses to remember important settings, just like how you might use a code to unlock a safe. In short, it's a way for your computer to keep track of important information.",
+   "Think of a bloom filter as a special kind of list that helps you quickly check if something is in a group, but it might sometimes say something is in the group when it's not. In short, it's a way to check membership without checking each item individually."
+  ],
+  "scores": [
+   0.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 143
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931430101394653,
+    "margin": 2.765655517578125e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6877556592226028,
+    "margin": 0.03611612319946289,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.6713215708732605,
+    "margin": 0.14724111557006836,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6519162207841873,
+    "margin": 0.2816429138183594,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.645830363035202,
+    "margin": 0.3246641159057617,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6283237040042877,
+    "margin": 0.45154666900634766,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6273917853832245,
+    "margin": 0.4546842575073242,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6270442456007004,
+    "margin": 0.45924806594848633,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.608649343252182,
+    "margin": 0.5928425788879395,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6130282282829285,
+    "margin": 0.572291374206543,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.0007278452976606786
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.5832648128271103,
+    "margin": 0.7893261909484863,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.5958857387304306,
+    "margin": 0.6997060775756836,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5790727436542511,
+    "margin": 0.8312892913818359,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.551905021071434,
+    "margin": 1.0675418376922607,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5522641316056252,
+    "margin": 1.0754928588867188,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5130330994725227,
+    "margin": 1.3700659275054932,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5034857615828514,
+    "margin": 1.4157896041870117,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5142767056822777,
+    "margin": 1.3332839012145996,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.4764549285173416,
+    "margin": 1.6512465476989746,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5696422606706619,
+    "margin": 0.8849549293518066,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.0027430877089500427
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.4607595056295395,
+    "margin": 1.9540348052978516,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5322641283273697,
+    "margin": 1.193037509918213,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.4339575469493866,
+    "margin": 2.1200461387634277,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.4603757932782173,
+    "margin": 1.79362154006958,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.44270940870046616,
+    "margin": 1.9675378799438477,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5024119764566422,
+    "margin": 1.4492216110229492,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.44536616653203964,
+    "margin": 2.121129035949707,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.40740980207920074,
+    "margin": 2.3453001976013184,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.4177638664841652,
+    "margin": 2.23187255859375,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.452448770403862,
+    "margin": 1.9023895263671875,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.0061838822439312935
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.4231737107038498,
+    "margin": 2.318056106567383,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.38013067096471786,
+    "margin": 2.670060634613037,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.39840777963399887,
+    "margin": 2.5137534141540527,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.478811614215374,
+    "margin": 1.8254103660583496,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.4324589744210243,
+    "margin": 2.149268627166748,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.4371508161226909,
+    "margin": 2.0415191650390625,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "kl": 0.008639727719128132
+   }
+  ]
+ },
+ "long_sft": {
+  "summary": {
+   "main": {
+    "mean": 0.9533333333333334,
+    "low": 0.92,
+    "high": 0.98
+   },
+   "correct": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.7666666666666667,
+    "low": 0.6,
+    "high": 0.9
+   }
+  },
+  "mean_answer_characters": 217.6,
+  "answers": [
+   "Think of a proxy server like a middleman in a game, who helps you connect to the internet. In short, it acts as an intermediary between you and the internet, managing your online activities.",
+   "Think of Wi-Fi as a way to share a book in a library. You connect to a central hub, and everyone can access the same information. In short, it allows devices to share data over a network.",
+   "Think of a regular expression as a special tool for searching and matching patterns in text, just like how you use a magnifying glass to find tiny details in a book. In short, it helps you find specific parts of text easily.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess. In short, it makes your password safer by making it unreadable.",
+   "Think of an event loop as a busy waiter in a restaurant, constantly checking for new orders and serving them promptly. In short, it manages and processes incoming events in a program.",
+   "Think of a foreign key in a database as a link between two tables, connecting related pieces of information. In short, it helps ensure data consistency and integrity.",
+   "Think of HTTPS as a secure path to your favorite website, ensuring your information is protected from prying eyes. In short, it adds an extra layer of security to your online interactions.",
+   "Think of a semaphore as a traffic light in a busy street. It helps control the flow of vehicles by allowing or stopping traffic based on the current state. In short, it's a tool for managing access to shared resources in a system.",
+   "Think of a search engine as a librarian who sorts books in a library. It ranks pages based on how often they are visited, how much information they contain, and how relevant they are to the search query. In short, it's all about relevance and popularity.",
+   "Think of transfer learning as borrowing a tool from a friend to fix your car. You don't need to start from scratch; you can use what you already have. In short, it's using knowledge from one task to help with another.",
+   "Think of an embedding as a way to represent words or concepts in a way that computers can understand, similar to how a map helps you navigate a city. In short, it's a method to convert data into a lower-dimensional space for easier processing.",
+   "Think of dependency injection as giving a child a toy to play with, rather than giving them the toy themselves. In short, it's a way to manage dependencies in software by passing them as arguments to objects.",
+   "Think of idempotent like pressing the reset button on a computer. Once you press it, it doesn't matter how many times you press it; it always resets the system to its original state. In short, it means doing the same action multiple times has the same effect.",
+   "Think of a content delivery network like a network of delivery drivers who deliver packages to different locations. In short, it helps distribute content quickly and efficiently across the internet.",
+   "Think of a kernel in an operating system as the central nervous system of your computer, managing all the hardware and coordinating the various components to ensure smooth operation. In short, it's the core of the operating system.",
+   "Think of a QR code as a tiny map that shows you where to go. It stores information, like a website or a phone number, by encoding it into a series of dots and lines. In short, it's a way to quickly and easily share or access information.",
+   "Think of pagination as turning pages in a book. It shows you a limited number of items at a time, allowing you to easily navigate through a large list. In short, it helps manage and display large amounts of data efficiently.",
+   "Think of a mutex as a lock on a door. It ensures only one person can enter at a time, preventing others from entering while the door is locked. In short, it helps manage access to shared resources.",
+   "Think of gradient descent as a teacher guiding students through a maze. The teacher gives hints and adjusts the path based on the student's progress. In short, it's a method for finding the minimum of a function by iteratively moving in the direction of steepest descent.",
+   "Think of a token in a language model like a word in a sentence. It's the smallest unit of meaning that the model can process and understand. In short, tokens help the model break down and interpret text.",
+   "Think of rate limiting as a traffic control system in a city. It ensures that no single vehicle goes through too many intersections in a short time, preventing congestion. In short, it controls the flow of data to prevent overload.",
+   "Think of a design pattern in software like a recipe for cooking. It provides a standard way to solve common problems in software design, making development more efficient and maintainable. In short, it's a reusable solution to a common problem.",
+   "Think of floating point arithmetic as using a ruler that sometimes doesn't measure accurately, especially when dealing with very large or very small numbers. In short, it can lead to unexpected results due to rounding errors.",
+   "Think of a monolith in software architecture like a single, large building that houses all the rooms and services. In short, it's a design where all components are tightly coupled and difficult to manage.",
+   "Think of a data warehouse as a central library where all your books are stored in one place, making it easy to find and organize. In short, it's a collection of data that's organized and accessible for analysis.",
+   "Think of SSH as a secure way to log into a computer or server over the internet, just like how you use a key to unlock a door. In short, it allows you to access and manage remote servers safely.",
+   "Think of a heat map as a map that shows temperature levels, like a map that shows different elevations. In short, it's a visual way to display data, often used in maps or graphs to show temperature or other metrics.",
+   "Think of cross-validation as testing a recipe by cooking it multiple times with different ingredients and flavors. In short, it helps ensure the recipe works well by checking its performance on different data sets.",
+   "Think of an environment variable like a name tag in a classroom. It's a way to identify and manage different types of information, such as user names or project codes. In short, it helps organize and access various pieces of information in a system.",
+   "Think of a bloom filter as a way to check if something is in a list without actually looking it up. It's like using a fingerprint scanner to see if a card is in a wallet, but it's faster and uses less space. In short, it helps quickly determine if something is in a list."
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   0.8
+  ],
+  "training_log": [
+   {
+    "phase": "sft",
+    "step": 1,
+    "sft_loss": 1.1682719588279724
+   },
+   {
+    "phase": "sft",
+    "step": 2,
+    "sft_loss": 0.9895954132080078
+   },
+   {
+    "phase": "sft",
+    "step": 3,
+    "sft_loss": 1.223260298371315
+   },
+   {
+    "phase": "sft",
+    "step": 4,
+    "sft_loss": 1.2431227415800095
+   },
+   {
+    "phase": "sft",
+    "step": 5,
+    "sft_loss": 1.14822456240654
+   },
+   {
+    "phase": "sft",
+    "step": 6,
+    "sft_loss": 1.2756839096546173
+   },
+   {
+    "phase": "sft",
+    "step": 7,
+    "sft_loss": 1.0096984058618546
+   },
+   {
+    "phase": "sft",
+    "step": 8,
+    "sft_loss": 1.0298628062009811
+   },
+   {
+    "phase": "sft",
+    "step": 9,
+    "sft_loss": 1.0295325219631195
+   },
+   {
+    "phase": "sft",
+    "step": 10,
+    "sft_loss": 1.014770768582821
+   },
+   {
+    "phase": "sft",
+    "step": 11,
+    "sft_loss": 0.981116846203804
+   },
+   {
+    "phase": "sft",
+    "step": 12,
+    "sft_loss": 1.0864644795656204
+   },
+   {
+    "phase": "sft",
+    "step": 13,
+    "sft_loss": 1.0779004842042923
+   },
+   {
+    "phase": "sft",
+    "step": 14,
+    "sft_loss": 1.0581772476434708
+   },
+   {
+    "phase": "sft",
+    "step": 15,
+    "sft_loss": 1.109887570142746
+   },
+   {
+    "phase": "sft",
+    "step": 16,
+    "sft_loss": 0.8532878756523132
+   },
+   {
+    "phase": "sft",
+    "step": 17,
+    "sft_loss": 0.9851213842630386
+   },
+   {
+    "phase": "sft",
+    "step": 18,
+    "sft_loss": 0.8636908382177353
+   },
+   {
+    "phase": "sft",
+    "step": 19,
+    "sft_loss": 1.0089828819036484
+   },
+   {
+    "phase": "sft",
+    "step": 20,
+    "sft_loss": 0.8695628494024277
+   },
+   {
+    "phase": "sft",
+    "step": 21,
+    "sft_loss": 0.958864614367485
+   },
+   {
+    "phase": "sft",
+    "step": 22,
+    "sft_loss": 1.1543360352516174
+   },
+   {
+    "phase": "sft",
+    "step": 23,
+    "sft_loss": 0.8586982786655426
+   },
+   {
+    "phase": "sft",
+    "step": 24,
+    "sft_loss": 1.044934332370758
+   },
+   {
+    "phase": "sft",
+    "step": 25,
+    "sft_loss": 0.8552809357643127
+   },
+   {
+    "phase": "sft",
+    "step": 26,
+    "sft_loss": 0.8620642274618149
+   },
+   {
+    "phase": "sft",
+    "step": 27,
+    "sft_loss": 0.8980888724327087
+   },
+   {
+    "phase": "sft",
+    "step": 28,
+    "sft_loss": 1.0324497520923615
+   },
+   {
+    "phase": "sft",
+    "step": 29,
+    "sft_loss": 0.9991946443915367
+   },
+   {
+    "phase": "sft",
+    "step": 30,
+    "sft_loss": 1.1365987956523895
+   },
+   {
+    "phase": "sft",
+    "step": 31,
+    "sft_loss": 1.025228351354599
+   },
+   {
+    "phase": "sft",
+    "step": 32,
+    "sft_loss": 0.8513270765542984
+   },
+   {
+    "phase": "sft",
+    "step": 33,
+    "sft_loss": 1.0093759633600712
+   },
+   {
+    "phase": "sft",
+    "step": 34,
+    "sft_loss": 1.096933275461197
+   },
+   {
+    "phase": "sft",
+    "step": 35,
+    "sft_loss": 0.9248447865247726
+   },
+   {
+    "phase": "sft",
+    "step": 36,
+    "sft_loss": 1.1181070655584335
+   },
+   {
+    "phase": "sft",
+    "step": 37,
+    "sft_loss": 1.1855967342853546
+   },
+   {
+    "phase": "sft",
+    "step": 38,
+    "sft_loss": 1.0053100436925888
+   },
+   {
+    "phase": "sft",
+    "step": 39,
+    "sft_loss": 1.0975602716207504
+   },
+   {
+    "phase": "sft",
+    "step": 40,
+    "sft_loss": 1.0562964081764221
+   },
+   {
+    "phase": "sft",
+    "step": 41,
+    "sft_loss": 1.0194529742002487
+   },
+   {
+    "phase": "sft",
+    "step": 42,
+    "sft_loss": 0.8503942117094994
+   },
+   {
+    "phase": "sft",
+    "step": 43,
+    "sft_loss": 0.9709986448287964
+   },
+   {
+    "phase": "sft",
+    "step": 44,
+    "sft_loss": 1.088017962872982
+   },
+   {
+    "phase": "sft",
+    "step": 45,
+    "sft_loss": 0.940931111574173
+   },
+   {
+    "phase": "sft",
+    "step": 46,
+    "sft_loss": 1.0306174531579018
+   },
+   {
+    "phase": "sft",
+    "step": 47,
+    "sft_loss": 1.0662961974740028
+   },
+   {
+    "phase": "sft",
+    "step": 48,
+    "sft_loss": 0.9194522649049759
+   },
+   {
+    "phase": "sft",
+    "step": 49,
+    "sft_loss": 1.1032013446092606
+   },
+   {
+    "phase": "sft",
+    "step": 50,
+    "sft_loss": 1.0296202152967453
+   },
+   {
+    "phase": "sft",
+    "step": 51,
+    "sft_loss": 1.1482311934232712
+   },
+   {
+    "phase": "sft",
+    "step": 52,
+    "sft_loss": 0.7699294462800026
+   },
+   {
+    "phase": "sft",
+    "step": 53,
+    "sft_loss": 0.8852490931749344
+   },
+   {
+    "phase": "sft",
+    "step": 54,
+    "sft_loss": 1.108498975634575
+   },
+   {
+    "phase": "sft",
+    "step": 55,
+    "sft_loss": 0.7891782894730568
+   },
+   {
+    "phase": "sft",
+    "step": 56,
+    "sft_loss": 1.0461153239011765
+   },
+   {
+    "phase": "sft",
+    "step": 57,
+    "sft_loss": 1.073667272925377
+   },
+   {
+    "phase": "sft",
+    "step": 58,
+    "sft_loss": 0.9129810035228729
+   },
+   {
+    "phase": "sft",
+    "step": 59,
+    "sft_loss": 0.9925942122936249
+   },
+   {
+    "phase": "sft",
+    "step": 60,
+    "sft_loss": 1.0271636098623276
+   },
+   {
+    "phase": "sft",
+    "step": 61,
+    "sft_loss": 1.0313516110181808
+   },
+   {
+    "phase": "sft",
+    "step": 62,
+    "sft_loss": 1.0519551783800125
+   },
+   {
+    "phase": "sft",
+    "step": 63,
+    "sft_loss": 0.9691510498523712
+   },
+   {
+    "phase": "sft",
+    "step": 64,
+    "sft_loss": 0.908044621348381
+   },
+   {
+    "phase": "sft",
+    "step": 65,
+    "sft_loss": 1.0310578048229218
+   },
+   {
+    "phase": "sft",
+    "step": 66,
+    "sft_loss": 1.2306538820266724
+   },
+   {
+    "phase": "sft",
+    "step": 67,
+    "sft_loss": 0.9242831021547318
+   },
+   {
+    "phase": "sft",
+    "step": 68,
+    "sft_loss": 0.9294292479753494
+   },
+   {
+    "phase": "sft",
+    "step": 69,
+    "sft_loss": 0.9690423458814621
+   },
+   {
+    "phase": "sft",
+    "step": 70,
+    "sft_loss": 1.1369054019451141
+   },
+   {
+    "phase": "sft",
+    "step": 71,
+    "sft_loss": 0.8778604418039322
+   },
+   {
+    "phase": "sft",
+    "step": 72,
+    "sft_loss": 1.0811677128076553
+   },
+   {
+    "phase": "sft",
+    "step": 73,
+    "sft_loss": 0.7371348664164543
+   },
+   {
+    "phase": "sft",
+    "step": 74,
+    "sft_loss": 1.0854132175445557
+   },
+   {
+    "phase": "sft",
+    "step": 75,
+    "sft_loss": 0.7841806709766388
+   },
+   {
+    "phase": "sft",
+    "step": 76,
+    "sft_loss": 0.8802022933959961
+   },
+   {
+    "phase": "sft",
+    "step": 77,
+    "sft_loss": 1.1917402148246765
+   },
+   {
+    "phase": "sft",
+    "step": 78,
+    "sft_loss": 0.8503361940383911
+   },
+   {
+    "phase": "sft",
+    "step": 79,
+    "sft_loss": 0.9480560198426247
+   },
+   {
+    "phase": "sft",
+    "step": 80,
+    "sft_loss": 0.9410594254732132
+   },
+   {
+    "phase": "sft",
+    "step": 81,
+    "sft_loss": 0.8216638416051865
+   },
+   {
+    "phase": "sft",
+    "step": 82,
+    "sft_loss": 0.8639741986989975
+   },
+   {
+    "phase": "sft",
+    "step": 83,
+    "sft_loss": 1.0881661474704742
+   },
+   {
+    "phase": "sft",
+    "step": 84,
+    "sft_loss": 0.854415774345398
+   },
+   {
+    "phase": "sft",
+    "step": 85,
+    "sft_loss": 0.7916689664125443
+   },
+   {
+    "phase": "sft",
+    "step": 86,
+    "sft_loss": 0.9022466391324997
+   },
+   {
+    "phase": "sft",
+    "step": 87,
+    "sft_loss": 1.0205029398202896
+   },
+   {
+    "phase": "sft",
+    "step": 88,
+    "sft_loss": 0.824718289077282
+   },
+   {
+    "phase": "sft",
+    "step": 89,
+    "sft_loss": 0.8825713098049164
+   },
+   {
+    "phase": "sft",
+    "step": 90,
+    "sft_loss": 0.7569923400878906
+   },
+   {
+    "phase": "sft",
+    "step": 91,
+    "sft_loss": 0.9939949214458466
+   },
+   {
+    "phase": "sft",
+    "step": 92,
+    "sft_loss": 0.6503830999135971
+   },
+   {
+    "phase": "sft",
+    "step": 93,
+    "sft_loss": 0.8705024868249893
+   },
+   {
+    "phase": "sft",
+    "step": 94,
+    "sft_loss": 0.7032455280423164
+   },
+   {
+    "phase": "sft",
+    "step": 95,
+    "sft_loss": 0.9117592126131058
+   },
+   {
+    "phase": "sft",
+    "step": 96,
+    "sft_loss": 0.9878260344266891
+   },
+   {
+    "phase": "sft",
+    "step": 97,
+    "sft_loss": 0.8192973732948303
+   },
+   {
+    "phase": "sft",
+    "step": 98,
+    "sft_loss": 0.7225660718977451
+   },
+   {
+    "phase": "sft",
+    "step": 99,
+    "sft_loss": 0.8536583483219147
+   },
+   {
+    "phase": "sft",
+    "step": 100,
+    "sft_loss": 0.7679203301668167
+   },
+   {
+    "phase": "sft",
+    "step": 101,
+    "sft_loss": 0.898454338312149
+   },
+   {
+    "phase": "sft",
+    "step": 102,
+    "sft_loss": 0.8660600185394287
+   },
+   {
+    "phase": "sft",
+    "step": 103,
+    "sft_loss": 0.7985927611589432
+   },
+   {
+    "phase": "sft",
+    "step": 104,
+    "sft_loss": 0.9523100256919861
+   },
+   {
+    "phase": "sft",
+    "step": 105,
+    "sft_loss": 1.0070012956857681
+   },
+   {
+    "phase": "sft",
+    "step": 106,
+    "sft_loss": 0.9090351015329361
+   },
+   {
+    "phase": "sft",
+    "step": 107,
+    "sft_loss": 0.8869367837905884
+   },
+   {
+    "phase": "sft",
+    "step": 108,
+    "sft_loss": 0.9174469113349915
+   },
+   {
+    "phase": "sft",
+    "step": 109,
+    "sft_loss": 0.9630915969610214
+   },
+   {
+    "phase": "sft",
+    "step": 110,
+    "sft_loss": 0.757599800825119
+   },
+   {
+    "phase": "sft",
+    "step": 111,
+    "sft_loss": 0.931286171078682
+   },
+   {
+    "phase": "sft",
+    "step": 112,
+    "sft_loss": 0.7106329500675201
+   },
+   {
+    "phase": "sft",
+    "step": 113,
+    "sft_loss": 0.7343335002660751
+   },
+   {
+    "phase": "sft",
+    "step": 114,
+    "sft_loss": 0.8708018213510513
+   },
+   {
+    "phase": "sft",
+    "step": 115,
+    "sft_loss": 0.8353540003299713
+   },
+   {
+    "phase": "sft",
+    "step": 116,
+    "sft_loss": 0.5467683598399162
+   },
+   {
+    "phase": "sft",
+    "step": 117,
+    "sft_loss": 0.9119412899017334
+   },
+   {
+    "phase": "sft",
+    "step": 118,
+    "sft_loss": 0.936053104698658
+   },
+   {
+    "phase": "sft",
+    "step": 119,
+    "sft_loss": 0.8084575831890106
+   },
+   {
+    "phase": "sft",
+    "step": 120,
+    "sft_loss": 0.8469555974006653
+   },
+   {
+    "phase": "sft",
+    "step": 121,
+    "sft_loss": 1.0428661704063416
+   },
+   {
+    "phase": "sft",
+    "step": 122,
+    "sft_loss": 0.9290926903486252
+   },
+   {
+    "phase": "sft",
+    "step": 123,
+    "sft_loss": 0.8725470304489136
+   },
+   {
+    "phase": "sft",
+    "step": 124,
+    "sft_loss": 0.8421439528465271
+   },
+   {
+    "phase": "sft",
+    "step": 125,
+    "sft_loss": 0.9220676422119141
+   },
+   {
+    "phase": "sft",
+    "step": 126,
+    "sft_loss": 1.126608669757843
+   },
+   {
+    "phase": "sft",
+    "step": 127,
+    "sft_loss": 0.689747903496027
+   },
+   {
+    "phase": "sft",
+    "step": 128,
+    "sft_loss": 0.7959486991167068
+   },
+   {
+    "phase": "sft",
+    "step": 129,
+    "sft_loss": 0.8815035447478294
+   },
+   {
+    "phase": "sft",
+    "step": 130,
+    "sft_loss": 0.8400216624140739
+   },
+   {
+    "phase": "sft",
+    "step": 131,
+    "sft_loss": 0.6920124813914299
+   },
+   {
+    "phase": "sft",
+    "step": 132,
+    "sft_loss": 0.7456993237137794
+   },
+   {
+    "phase": "sft",
+    "step": 133,
+    "sft_loss": 0.8755813837051392
+   },
+   {
+    "phase": "sft",
+    "step": 134,
+    "sft_loss": 0.6700222492218018
+   },
+   {
+    "phase": "sft",
+    "step": 135,
+    "sft_loss": 0.9360424131155014
+   },
+   {
+    "phase": "sft",
+    "step": 136,
+    "sft_loss": 0.9119098484516144
+   },
+   {
+    "phase": "sft",
+    "step": 137,
+    "sft_loss": 0.9856198877096176
+   },
+   {
+    "phase": "sft",
+    "step": 138,
+    "sft_loss": 0.7613832503557205
+   },
+   {
+    "phase": "sft",
+    "step": 139,
+    "sft_loss": 1.038543313741684
+   },
+   {
+    "phase": "sft",
+    "step": 140,
+    "sft_loss": 1.0552563220262527
+   },
+   {
+    "phase": "sft",
+    "step": 141,
+    "sft_loss": 0.7679390236735344
+   },
+   {
+    "phase": "sft",
+    "step": 142,
+    "sft_loss": 0.8865208923816681
+   },
+   {
+    "phase": "sft",
+    "step": 143,
+    "sft_loss": 0.9515607357025146
+   },
+   {
+    "phase": "sft",
+    "step": 144,
+    "sft_loss": 0.9030259773135185
+   },
+   {
+    "phase": "sft",
+    "step": 145,
+    "sft_loss": 0.8505589514970779
+   },
+   {
+    "phase": "sft",
+    "step": 146,
+    "sft_loss": 0.6049507260322571
+   },
+   {
+    "phase": "sft",
+    "step": 147,
+    "sft_loss": 0.8904831856489182
+   },
+   {
+    "phase": "sft",
+    "step": 148,
+    "sft_loss": 0.842919111251831
+   },
+   {
+    "phase": "sft",
+    "step": 149,
+    "sft_loss": 0.6487988904118538
+   },
+   {
+    "phase": "sft",
+    "step": 150,
+    "sft_loss": 0.7668857425451279
+   },
+   {
+    "phase": "sft",
+    "step": 151,
+    "sft_loss": 0.8043429404497147
+   },
+   {
+    "phase": "sft",
+    "step": 152,
+    "sft_loss": 0.7796353548765182
+   },
+   {
+    "phase": "sft",
+    "step": 153,
+    "sft_loss": 0.8848715722560883
+   },
+   {
+    "phase": "sft",
+    "step": 154,
+    "sft_loss": 0.8061661720275879
+   },
+   {
+    "phase": "sft",
+    "step": 155,
+    "sft_loss": 0.7508489787578583
+   },
+   {
+    "phase": "sft",
+    "step": 156,
+    "sft_loss": 0.9151037782430649
+   },
+   {
+    "phase": "sft",
+    "step": 157,
+    "sft_loss": 0.7513382583856583
+   },
+   {
+    "phase": "sft",
+    "step": 158,
+    "sft_loss": 0.9567756205797195
+   },
+   {
+    "phase": "sft",
+    "step": 159,
+    "sft_loss": 0.87375807762146
+   },
+   {
+    "phase": "sft",
+    "step": 160,
+    "sft_loss": 0.8817187547683716
+   },
+   {
+    "phase": "sft",
+    "step": 161,
+    "sft_loss": 0.8505301475524902
+   },
+   {
+    "phase": "sft",
+    "step": 162,
+    "sft_loss": 0.6574499607086182
+   },
+   {
+    "phase": "sft",
+    "step": 163,
+    "sft_loss": 0.9742047935724258
+   },
+   {
+    "phase": "sft",
+    "step": 164,
+    "sft_loss": 0.8869126290082932
+   }
+  ]
+ },
+ "long_dpo_original": {
+  "summary": {
+   "main": {
+    "mean": 0.9733333333333333,
+    "low": 0.9466666666666667,
+    "high": 0.9933333333333334
+   },
+   "correct": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.8666666666666667,
+    "low": 0.7333333333333333,
+    "high": 0.9666666666666667
+   }
+  },
+  "mean_answer_characters": 216.7,
+  "answers": [
+   "Think of a proxy server like a middleman in a game, who forwards your moves to the other players and shows you their responses. In short, it acts as an intermediary between you and the internet.",
+   "Think of Wi-Fi as a way to share a book in a library. You connect to a central hub, and everyone can read the book at the same time. In short, it's a network that allows devices to share data wirelessly.",
+   "Think of a regular expression as a special tool for finding patterns in text, like searching for specific words in a book. In short, it helps you match and manipulate text easily.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess, just like how a lock turns into a unique code that's hard to open without the key. In short, it makes passwords harder to crack.",
+   "Think of an event loop as a busy waiter in a restaurant, constantly checking for new orders and serving them promptly. In short, it's a process that continuously checks for and processes incoming events.",
+   "Think of a foreign key in a database as a pointer that connects two tables, linking entries from one table to another. In short, it helps maintain relationships between different pieces of data.",
+   "Think of HTTPS as a secure path to your favorite website, like a private elevator ride instead of a regular elevator. In short, it ensures your data is protected and your connection is secure.",
+   "Think of a semaphore as a traffic light in a busy intersection. It controls the flow of traffic by allowing or stopping vehicles based on the state of the light. In short, it helps manage access to shared resources in a system.",
+   "Think of a search engine as a librarian who sorts books in a library. They rank pages based on how often they are visited, how much people like them, and how relevant they are to the search query. In short, it's about popularity, relevance, and user feedback.",
+   "Think of transfer learning as using a map to navigate a new city, starting with a detailed map of a nearby city. In short, it's reusing knowledge from related tasks to solve new ones more efficiently.",
+   "Think of an embedding as a way to represent words or concepts in a computer's memory, just like how you might describe a book by mentioning its author, genre, and main character. In short, it helps machines understand and process information more effectively.",
+   "Think of dependency injection as giving a child a toy instead of giving them the toy itself. In short, it's a way to manage dependencies in software by passing them as arguments to objects.",
+   "Think of idempotent like pressing the 'Save' button on a document. Once you press it, it saves your work without needing to do it again. In short, it's a process that doesn't change the outcome if done multiple times.",
+   "Think of a content delivery network like a network of delivery drivers who deliver packages to different locations quickly and efficiently. In short, it speeds up how websites and apps load by sending content to users from the nearest server.",
+   "Think of the kernel as the central nervous system of your computer, managing all the other parts like the brain manages the body. In short, it's the core of the operating system.",
+   "Think of a QR code as a tiny, invisible note that can be scanned with a smartphone to reveal a website or text. In short, it stores information in a compact, easily readable format.",
+   "Think of pagination as turning pages in a book. You move from one page to the next, just like you move from one page of a website to the next. In short, it helps manage large amounts of data by showing a limited number of items at a time.",
+   "Think of a mutex as a lock on a door. It ensures only one person can enter at a time, preventing others from entering while the door is locked. In short, it's a tool to control access to shared resources.",
+   "Think of gradient descent as a gardener watering plants. The gardener waters the plants based on the direction of the sun, which is like the gradient of the function. In short, it's a method to find the minimum of a function by iteratively moving in the direction of the steepest descent.",
+   "Think of a token in a language model like a word in a sentence. Each token represents a word or a sequence of words, and the model uses these tokens to understand and generate text. In short, tokens are the building blocks that the model uses to process and generate language.",
+   "Think of rate limiting as a traffic control system in a city. It ensures that no single vehicle can pass through too quickly, preventing accidents and congestion. In short, it controls the speed of data flow to prevent bottlenecks.",
+   "Think of a design pattern in software like a recipe for cooking. It's a standard way to solve common problems in software development, just as a recipe tells you how to make a dish. In short, it's a reusable solution to a recurring problem.",
+   "Think of floating point arithmetic as using a ruler that sometimes doesn't measure accurately, leading to slight errors in measurements. In short, it can give odd results due to rounding errors.",
+   "Think of a monolith as a single, giant building that houses all the rooms and services needed for a project. In short, it's a complex, tightly coupled system that's hard to manage and scale.",
+   "Think of a data warehouse as a central library where all your books are stored, organized by subject, making it easy to find and access. In short, it's a place to store and manage large amounts of data for analysis.",
+   "Think of SSH as a secure way to log into a computer, just like how you use a key to unlock a door. In short, it allows you to access a server or computer without revealing your password.",
+   "Think of a heat map as a map that shows temperature levels, like a map of a city showing different temperatures at different times. In short, it's a visual way to show data in different colors or shades.",
+   "Think of cross-validation as testing your favorite recipe by cooking it multiple times with different ingredients and flavors. In short, it helps ensure your recipe works well by checking it in different ways.",
+   "Think of an environment variable like a special code you give to a friend to remember your favorite restaurant. It's a way to store and use information in a computer program. In short, it's a way to store and retrieve data in a program.",
+   "Think of a bloom filter as a way to check if something is in a list without actually looking it up. It's like a quick check with a few clues. In short, it's a simple way to tell if something is in a list, but it might sometimes give false positives."
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "training_log": [
+   {
+    "mistakes": 157
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931460946798325,
+    "margin": 2.1457672119140625e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6787659078836441,
+    "margin": 0.2898383140563965,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.670557513833046,
+    "margin": 0.4588489532470703,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6433172672986984,
+    "margin": 1.0244741439819336,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6430275440216064,
+    "margin": 1.0302767753601074,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6293156296014786,
+    "margin": 1.3244638442993164,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6333623379468918,
+    "margin": 1.2421951293945312,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6252929866313934,
+    "margin": 1.4106550216674805,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.586398720741272,
+    "margin": 2.2740159034729004,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.5927668809890747,
+    "margin": 2.122783660888672,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.00488427234813571
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.590826541185379,
+    "margin": 2.1702680587768555,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.6359462589025497,
+    "margin": 1.2037267684936523,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5556728839874268,
+    "margin": 3.0042333602905273,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.6167355924844742,
+    "margin": 1.6317849159240723,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.548114612698555,
+    "margin": 3.157496452331543,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.48822152614593506,
+    "margin": 4.6841325759887695,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5510600656270981,
+    "margin": 3.157970905303955,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.5791836827993393,
+    "margin": 2.4324216842651367,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.49857235699892044,
+    "margin": 4.390741348266602,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5472724735736847,
+    "margin": 3.24588680267334,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.017579413950443268
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.46492019295692444,
+    "margin": 5.368287563323975,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.508134089410305,
+    "margin": 4.13384485244751,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.44596491008996964,
+    "margin": 5.830601692199707,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.43436117470264435,
+    "margin": 6.135371208190918,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.47859859466552734,
+    "margin": 4.987247467041016,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5201352462172508,
+    "margin": 3.9752864837646484,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.5274672657251358,
+    "margin": 3.6968345642089844,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.4406669959425926,
+    "margin": 6.021427631378174,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.5169237405061722,
+    "margin": 3.9921188354492188,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.4187534227967262,
+    "margin": 6.9256510734558105,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.03781917691230774
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.39015134051442146,
+    "margin": 7.7212653160095215,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.4265092983841896,
+    "margin": 6.426949977874756,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.46377723664045334,
+    "margin": 5.405418395996094,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.3236605301499367,
+    "margin": 9.734511852264404,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.4158402904868126,
+    "margin": 6.795970916748047,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.4626028314232826,
+    "margin": 5.375897407531738,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.47637932002544403,
+    "margin": 4.981828212738037,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.44484125822782516,
+    "margin": 5.803110599517822,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 39,
+    "dpo_loss": 0.4030565321445465,
+    "margin": 7.427959442138672,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "dpo_loss": 0.3380710780620575,
+    "margin": 9.107059478759766,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "kl": 0.06819704174995422
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "kl": 0.06819704174995422
+   }
+  ]
+ },
+ "long_dpo_gentle": {
+  "summary": {
+   "main": {
+    "mean": 0.9600000000000001,
+    "low": 0.9333333333333333,
+    "high": 0.9866666666666667
+   },
+   "correct": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9333333333333333
+   },
+   "length": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "comparison": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "plain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "ending": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "on_topic": {
+    "mean": 0.8,
+    "low": 0.6666666666666666,
+    "high": 0.9333333333333333
+   }
+  },
+  "mean_answer_characters": 221.9,
+  "answers": [
+   "Think of a proxy server like a middleman in a game, who helps you connect to the internet. In short, it acts as an intermediary between you and the internet, managing your online activities.",
+   "Think of Wi-Fi as a way to share a book in a library. You connect to a central hub, and everyone can access the same information. In short, it allows devices to share data over a network.",
+   "Think of a regular expression as a special tool for searching and matching patterns in text, just like how you might use a magnifying glass to find a tiny bug in a book. In short, it helps you find specific patterns in text.",
+   "Think of hashing a password like turning your password into a special code that's hard to guess. In short, it makes your password safer by making it unreadable.",
+   "Think of an event loop as a busy waiter in a restaurant, constantly checking for new orders and serving them promptly. In short, it manages tasks in a program by handling events as they occur.",
+   "Think of a foreign key in a database as a bridge between two tables, linking them together and ensuring data consistency. In short, it helps maintain relationships between different pieces of information.",
+   "Think of HTTPS as a secure path to your favorite website, like a private elevator. It encrypts your data, making sure no one can peek at what you're typing. In short, HTTPS ensures your online interactions are private and secure.",
+   "Think of a semaphore as a traffic light in a busy street. It controls the flow of vehicles by allowing or stopping traffic based on the number of cars waiting. In short, it helps manage access to shared resources in a system.",
+   "Think of a search engine as a librarian who sorts books in a library. They rank pages based on how often and how well the pages are linked to by other pages, similar to how books are ranked based on popularity and relevance. In short, it's about relevance and popularity.",
+   "Think of transfer learning as using a map to navigate a new city. You start with a general map and then use it to find your way through the city, learning from the existing information. In short, it's using existing knowledge to solve new problems.",
+   "Think of an embedding as a way to represent words or concepts in a way that computers can understand, similar to how a map shows locations on a map. In short, it helps machines learn and understand complex data more effectively.",
+   "Think of dependency injection as giving a child a toy to play with, rather than giving them the toy themselves. In short, it's a way to manage dependencies in software by passing them in rather than creating them directly.",
+   "Think of idempotent like pressing the reset button on a computer. Once you press it, it doesn't matter how many times you press it; it always resets the system to its original state. In short, it means doing the same action multiple times has the same effect.",
+   "Think of a content delivery network like a network of delivery drivers who deliver packages to different locations quickly and efficiently. In short, it speeds up the delivery of digital content to users.",
+   "Think of a kernel in an operating system as the central nervous system of your computer, managing all the hardware and coordinating the various software components. In short, it's the core of how your computer processes information.",
+   "Think of a QR code as a tiny map that shows you where to go. It stores information, like a website or a phone number, by encoding it into a series of dots and lines. In short, it's a way to quickly share or access information.",
+   "Think of pagination as turning pages in a book. It shows you a limited number of items at a time, allowing you to easily navigate through a large list. In short, it helps manage large datasets by breaking them into manageable sections.",
+   "Think of a mutex as a lock on a door. It ensures only one person can enter at a time, preventing others from entering while the door is locked. In short, it's a tool to control access to shared resources.",
+   "Think of gradient descent as a teacher guiding students through a maze to find the shortest path. In short, it's a method used in machine learning to find the best solution by moving in the direction of the steepest descent.",
+   "Think of a token in a language model like a word in a sentence. Each token represents a unit of information, and together they form the text. In short, tokens are the building blocks that language models use to understand and generate text.",
+   "Think of rate limiting as a traffic control system in a city. It ensures that no single vehicle can enter the city at an excessive rate, preventing congestion. In short, it controls the flow of data to prevent overload.",
+   "Think of a design pattern in software like a recipe for cooking. It provides a standard way to solve common problems in software design, making development more efficient and maintainable. In short, it's a reusable solution to a common problem.",
+   "Think of floating point arithmetic as using a ruler that sometimes doesn't measure accurately, especially when dealing with very large or very small numbers. In short, it can lead to unexpected results due to rounding errors.",
+   "Think of a monolith in software architecture like a single, large building that houses all the rooms and services. In short, it's a design where all components are tightly coupled and difficult to manage.",
+   "Think of a data warehouse as a central library where all your books are stored in one place, making it easy to find and organize. In short, it's a large database that stores and manages large amounts of data for analysis.",
+   "Think of SSH as a secure way to log into a computer or server, just like how you use a key to unlock a door. In short, it allows you to access and manage remote servers safely.",
+   "Think of a heat map as a map that shows temperature levels, like a map of a city showing different temperatures at different times. In short, it helps you see patterns and trends in data.",
+   "Think of cross-validation as testing your favorite recipe by cooking it multiple times with different ingredients and flavors. In short, it helps ensure your recipe works well by checking it in different ways.",
+   "Think of an environment variable like a name tag in a classroom. Each student has a unique name tag that identifies them, just like each program or process has an environment variable that holds specific information. In short, it's a way to store and manage data for different programs or processes.",
+   "Think of a bloom filter as a way to check if something is in a list without actually looking it up. It's like using a fingerprint scanner to see if a card is in a wallet, but it's faster and uses less space. In short, it's a quick way to tell if something is in a list."
+  ],
+  "scores": [
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   1.0,
+   1.0,
+   0.8
+  ],
+  "training_log": [
+   {
+    "mistakes": 157
+   },
+   {
+    "phase": "dpo",
+    "step": 1,
+    "dpo_loss": 0.6931439489126205,
+    "margin": 2.1457672119140625e-05,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 2,
+    "dpo_loss": 0.6822891384363174,
+    "margin": 0.07280588150024414,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 3,
+    "dpo_loss": 0.676008865237236,
+    "margin": 0.11560487747192383,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 4,
+    "dpo_loss": 0.6553823053836823,
+    "margin": 0.25704288482666016,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 5,
+    "dpo_loss": 0.6542893350124359,
+    "margin": 0.2645540237426758,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 6,
+    "dpo_loss": 0.6442552804946899,
+    "margin": 0.3351583480834961,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 7,
+    "dpo_loss": 0.6468998938798904,
+    "margin": 0.31736278533935547,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 8,
+    "dpo_loss": 0.6400014162063599,
+    "margin": 0.36510372161865234,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 9,
+    "dpo_loss": 0.6093790978193283,
+    "margin": 0.5862541198730469,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "dpo_loss": 0.6136820465326309,
+    "margin": 0.553290843963623,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 10,
+    "kl": 0.00030754381441511214
+   },
+   {
+    "phase": "dpo",
+    "step": 11,
+    "dpo_loss": 0.6118801981210709,
+    "margin": 0.5672993659973145,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 12,
+    "dpo_loss": 0.6471638977527618,
+    "margin": 0.3187870979309082,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 13,
+    "dpo_loss": 0.5791148245334625,
+    "margin": 0.8163518905639648,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 14,
+    "dpo_loss": 0.6321606189012527,
+    "margin": 0.42757272720336914,
+    "preference_accuracy": 0.75
+   },
+   {
+    "phase": "dpo",
+    "step": 15,
+    "dpo_loss": 0.5762510150671005,
+    "margin": 0.8334193229675293,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 16,
+    "dpo_loss": 0.5253565460443497,
+    "margin": 1.242152214050293,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 17,
+    "dpo_loss": 0.5751926675438881,
+    "margin": 0.8542547225952148,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 18,
+    "dpo_loss": 0.6000263541936874,
+    "margin": 0.6541123390197754,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 19,
+    "dpo_loss": 0.5307674407958984,
+    "margin": 1.1950559616088867,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "dpo_loss": 0.5748996883630753,
+    "margin": 0.8571124076843262,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 20,
+    "kl": 0.0010899774497374892
+   },
+   {
+    "phase": "dpo",
+    "step": 21,
+    "dpo_loss": 0.5019146353006363,
+    "margin": 1.4527106285095215,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 22,
+    "dpo_loss": 0.5370149463415146,
+    "margin": 1.1395115852355957,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 23,
+    "dpo_loss": 0.4895971342921257,
+    "margin": 1.5475578308105469,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 24,
+    "dpo_loss": 0.47727131843566895,
+    "margin": 1.6477460861206055,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 25,
+    "dpo_loss": 0.5137161388993263,
+    "margin": 1.3474125862121582,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 26,
+    "dpo_loss": 0.5394064337015152,
+    "margin": 1.1563079357147217,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 27,
+    "dpo_loss": 0.5493721961975098,
+    "margin": 1.0509960651397705,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 28,
+    "dpo_loss": 0.47646717727184296,
+    "margin": 1.6726713180541992,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 29,
+    "dpo_loss": 0.5361923798918724,
+    "margin": 1.1693940162658691,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "dpo_loss": 0.4633907601237297,
+    "margin": 1.8405776023864746,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 30,
+    "kl": 0.0022765472531318665
+   },
+   {
+    "phase": "dpo",
+    "step": 31,
+    "dpo_loss": 0.4274241104722023,
+    "margin": 2.171396255493164,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 32,
+    "dpo_loss": 0.4613867774605751,
+    "margin": 1.8049497604370117,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 33,
+    "dpo_loss": 0.4961525499820709,
+    "margin": 1.4952611923217773,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 34,
+    "dpo_loss": 0.36840448528528214,
+    "margin": 2.712606430053711,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 35,
+    "dpo_loss": 0.44508084654808044,
+    "margin": 1.9687423706054688,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 36,
+    "dpo_loss": 0.49043137580156326,
+    "margin": 1.5401697158813477,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 37,
+    "dpo_loss": 0.49338411539793015,
+    "margin": 1.5055642127990723,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 38,
+    "dpo_loss": 0.47568466514348984,
+    "margin": 1.6552486419677734,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 39,
+    "dpo_loss": 0.43132880330085754,
+    "margin": 2.1502952575683594,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "dpo_loss": 0.3575524091720581,
+    "margin": 2.814586639404297,
+    "preference_accuracy": 1.0
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "kl": 0.003949644044041634
+   },
+   {
+    "phase": "dpo",
+    "step": 40,
+    "kl": 0.003949644044041634
+   }
+  ]
+ }
+}
