@@ -160,13 +160,13 @@ function Decision(props: {
           </>
         ) : (
           <>
-            <Button look="main" aria-label="Approve" busy={busy} onClick={() => onDecide("approved")}>
+            <Button look="main" aria-keyshortcuts="a" busy={busy} onClick={() => onDecide("approved")}>
               Approve <Key>A</Key>
             </Button>
-            <Button aria-label="Reject" busy={busy} onClick={() => onDecide("rejected")}>
+            <Button aria-keyshortcuts="r" busy={busy} onClick={() => onDecide("rejected")}>
               Reject <Key>R</Key>
             </Button>
-            <Button aria-label="Edit" busy={busy} onClick={() => setEdit(pair.chosen)}>
+            <Button aria-keyshortcuts="e" busy={busy} onClick={() => setEdit(pair.chosen)}>
               Edit <Key>E</Key>
             </Button>
             {left === 0 && (
