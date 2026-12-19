@@ -27,6 +27,9 @@ out, written words are underlined, and results are named in words.
 Schibsted Grotesk for everything, made for a news publisher. Answers are set larger than the
 interface around them. Numbers in lists use tabular figures.
 
+Code is the exception: JSON and git diffs use the system's monospaced font. JSON gets one
+field per line. A diff gets its file name as a heading and its signs in a column of their own.
+
 ## Layout
 
 - One sheet per answer. Its margin holds the note and the action for that answer.

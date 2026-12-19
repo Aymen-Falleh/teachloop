@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Markup, Sheet, Source, answerStyle } from "../ui";
+import { Answer as AnswerText, Button, Markup, Sheet, Source } from "../ui";
 import replay from "./replay.json";
 
 type Fields = Record<string, unknown>;
@@ -85,7 +85,7 @@ function Answer({ step, corrected }: { step: Step; corrected: boolean }) {
       {corrected ? (
         <Markup before={step.with} after={pretty(step.wanted)} fresh />
       ) : (
-        <p className={answerStyle}>{step.with}</p>
+        <AnswerText>{step.with}</AnswerText>
       )}
     </div>
   );
@@ -99,7 +99,7 @@ function Without({ step }: { step: Step }) {
       <p className="mb-3 text-sm">
         {wrong.length === 1 ? "1 mistake" : `${wrong.length} mistakes`}: {wrong.join(", ")}
       </p>
-      <p className={answerStyle}>{step.without}</p>
+      <AnswerText>{step.without}</AnswerText>
     </div>
   );
 }
