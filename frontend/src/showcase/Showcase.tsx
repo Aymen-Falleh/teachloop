@@ -234,7 +234,7 @@ export function Showcase() {
               <Title>What it cannot show yet</Title>
               <ul className="mt-7 space-y-4 text-lg leading-relaxed text-on-desk-soft">
                 <li>All corrections were simulated. No one outside the project has used it.</li>
-                <li>The test sets are small, with 30 or 40 examples each.</li>
+                <li>The test sets are small, with 10 to 40 examples each.</li>
                 <li>The scores for texts check style and format, not whether an answer is true.</li>
                 <li>It runs on your own computer and has no login.</li>
               </ul>
