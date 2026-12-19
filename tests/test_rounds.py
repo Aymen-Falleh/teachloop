@@ -40,7 +40,7 @@ def open_app(tmp_path, jobs, command=None):
     store = Store(tmp_path / "test.db")
     router = Router(command or fake_command())
     rounds = Rounds(store, router, jobs, tmp_path / "rounds", poll_seconds=0.02)
-    return TestClient(create_app(store, router, rounds))
+    return TestClient(create_app(store, router, rounds), base_url="http://127.0.0.1")
 
 
 def ask(client, task_id, text="hello"):

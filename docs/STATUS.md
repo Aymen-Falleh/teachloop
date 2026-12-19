@@ -10,7 +10,7 @@ Last updated: 2026-12-19
 | 4. Teaching loop | Done, used with the real model and teacher |
 | 5. Rounds, switch and rollback | Done with real Kaggle jobs. One round was rejected, a later one went live |
 | 6. Web app | Redesigned on 2026-12-19, see `DESIGN.md`. A showcase page is built but not published |
-| 7. Resume package | Done: five tasks, README, threat model, demo, `docs/resume.md` |
+| 7. Final package | Done: five tasks, README, threat model, demo |
 
 The checkpoint before the web app is passed: training on 50 or more simulated
 corrections beats rules in the prompt.
@@ -23,7 +23,10 @@ The final sets (`final.jsonl`) have now been read. Write new ones before the nex
 
 ## Next
 
-1. Publish the showcase page, if the owner agrees. The repo has to be public first.
+1. Publish the repo, then the showcase page, if the owner agrees. Checked on 2026-12-19:
+   no secrets in the history, no known vulnerable packages, all Kaggle jobs private. Still
+   open: a license, and the private email address in older commits. Old pull requests keep
+   the old commits, so rewriting `main` alone does not remove it.
 
 ## Needed from the owner
 

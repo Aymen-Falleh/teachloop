@@ -69,4 +69,4 @@ fine-tuning loses to prompting.
 4. Teaching loop: chat, corrections, rules, example expansion, approval
 5. Rounds: job runner, eval gate, version registry, switch, rollback
 6. Web app: Teach, Review data, Versions and results
-7. Resume package: remaining tasks, README, threat model, CI, demo video
+7. Final package: remaining tasks, README, threat model, CI, demo video

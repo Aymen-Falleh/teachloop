@@ -35,7 +35,7 @@ SFT first teaches the task by imitation. DPO then refines that model, so its
 starting point is the SFT model. The reference never changes, so its scores are
 computed once and stored instead of keeping a second model in memory.
 
-## Interview questions
+## Common questions
 
 **Is DPO reinforcement learning?** Not in the usual sense. Classic RLHF trains a
 reward model, then uses an RL algorithm such as PPO. DPO starts from the same

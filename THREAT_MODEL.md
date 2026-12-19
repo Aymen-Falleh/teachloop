@@ -14,6 +14,8 @@ Kaggle account.
 | Risk | Protection | What is left |
 |---|---|---|
 | Another website sends commands to the local app | Cross-site browser requests are refused | Very old browsers do not send the header we check |
+| A website poses as this computer (DNS rebinding) | Requests for any name except `localhost` and `127.0.0.1` are refused | None known |
+| A website talks to the model server directly | Each model server needs a secret that is new at every start. Its web page and prompt view are off | Programs of the same user can read the secret |
 | Someone on the network opens the app | It listens on this computer only | No login, so never expose it to a network |
 | Private text is uploaded for training | Kaggle jobs are private, and only approved pairs and test examples are sent | The text still leaves the computer. Do not teach with private data |
 | The Kaggle token leaks | It stays in `~/.kaggle/`. The app never reads, logs or bundles it | Anyone with access to the user's files can read it |
