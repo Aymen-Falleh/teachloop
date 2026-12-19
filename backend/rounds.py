@@ -223,7 +223,8 @@ class Rounds:
             prompt = task_messages(data["task"], example["input"], with_rules=True)
             try:
                 async with self._router.use(version) as server:
-                    tokens = [token async for token in stream_tokens(server.url, prompt)]
+                    stream = stream_tokens(server.url, server.key, prompt)
+                    tokens = [token async for token in stream]
             except httpx.HTTPError as error:
                 raise JobError(f"the current version stopped answering: {error}") from error
             example["current"] = "".join(tokens).strip()

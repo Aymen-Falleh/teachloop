@@ -44,5 +44,5 @@ Real results are in `docs/results/`. Simulated corrections are always labelled.
 
 ## Assumptions
 
-Inferred from the approved plan, not confirmed in an interview: the visual direction,
+Inferred from the approved plan, not confirmed by the owner: the visual direction,
 where a correction looks like an editor's markup, and support for light and dark mode.
