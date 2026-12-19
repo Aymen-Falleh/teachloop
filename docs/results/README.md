@@ -170,6 +170,9 @@ are harder than average. More feedback makes it more reliable.
 - The final result uses two seeds per task. With 30 test examples, small differences mean
   little. The interval covers the choice of examples, not the luck of a training run.
 - Many comparisons were made, so one or two "clear" results can be luck.
+- A few teacher examples were broken: their input also held an answer. This was 30 of 990 for
+  job posts and none for the other tasks. It was found after the final results and is now
+  filtered out. The runs were not repeated.
 - Support replies are scored by style rules, not by how helpful or true they are.
 - **The support scorer was corrected after seeing the results.** It had ignored replies
   that ask for an order number the customer already gave. All versions were scored again
