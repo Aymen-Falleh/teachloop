@@ -23,8 +23,9 @@ The final sets (`final.jsonl`) have now been read. Write new ones before the nex
 ## Next
 
 1. Publish the showcase page, if the owner agrees. The repo has to be public first.
-2. A round in the running app with the new recipe, on the laptop. So far the app's job ran on
-   Kaggle with saved answers of the current version, because memory was short.
+2. A round with the new recipe, started with the button in the app. So far the job was sent by
+   a script. The app then fetched the result from Kaggle, passed it through the gate and
+   switched to it on the laptop, as the demo shows.
 
 ## Needed from the owner
 
