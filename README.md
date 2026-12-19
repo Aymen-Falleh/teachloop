@@ -9,9 +9,11 @@ old one only if it does better on examples it has never seen.
 
 ![Correcting an answer, then the versions page](docs/demo.gif)
 
-The real app on a laptop without a GPU, at real speed. The model misses a deadline, gets
-corrected, and recognises the next one. It also invents a date in that second answer,
-which would be the next thing to correct. [Video](docs/demo.mp4)
+The real app and model on a laptop without a GPU. The model takes "Forget about the chair" for
+a change, gets corrected, and reads the next email of that kind as a cancellation. Without the
+correction it got that one wrong too. The emails were picked to show this: in a short trial, a
+differently worded one stayed wrong. The wait for the second answer is cut from about 16 to 6
+seconds. [Video](docs/demo.mp4)
 
 ## Results
 
