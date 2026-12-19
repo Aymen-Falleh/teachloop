@@ -20,7 +20,7 @@ def require_gpu() -> None:
     print("GPUs:", torch.cuda.device_count(), torch.cuda.get_device_name(0), flush=True)
 
 
-def load(model: tuple[str, str]):
+def load(model: tuple[str, str], device: int | None = None):
     """Return (model, tokenizer).
 
     The student trains in full precision, which avoids half-precision problems.
@@ -32,7 +32,7 @@ def load(model: tuple[str, str]):
         name,
         revision=revision,
         dtype=torch.float32 if student else torch.float16,
-        device_map={"": 0} if student else "auto",
+        device_map={"": 0 if student else device} if student or device is not None else "auto",
     )
     return loaded, AutoTokenizer.from_pretrained(name, revision=revision)
 
