@@ -34,11 +34,11 @@ sequenceDiagram
     participant V1 as Version 1
     participant K as Kaggle
     U->>B: message
-    B->>V1: prompt + rules
+    B->>V1: prompt + rules + latest corrections
     V1-->>U: answer
     U->>B: correction
     B->>B: save rule and preference pair
-    Note over B,V1: the rule applies from the next message
+    Note over B,V1: both apply from the next message
     U->>B: start round
     B->>K: expand corrections
     K-->>B: similar examples

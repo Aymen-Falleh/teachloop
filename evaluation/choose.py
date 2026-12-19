@@ -54,35 +54,34 @@ def choose(practice: dict[str, dict[str, dict]]) -> str:
     return max(averages, key=lambda name: averages[name])
 
 
+def per_example(runs: dict[str, dict[str, dict]], task: str, version: str) -> list[float]:
+    """One score per test example, averaged over the seeds."""
+    seeds = [run for name, run in runs.items() if name.rsplit("-seed", 1)[0] == task]
+    return [
+        mean(list(scores))
+        for scores in zip(*(run[version]["scores"] for run in seeds), strict=True)
+    ]
+
+
 def compare(runs: dict[str, dict[str, dict]], recipe: str) -> list[dict]:
-    """The recipe against the prompt for each task. Seeds are averaged per example first."""
+    """The recipe against the prompt for each task, then for all test examples together."""
     tasks = sorted({name.rsplit("-seed", 1)[0] for name in runs})
+    scores = {
+        task: (per_example(runs, task, PROMPT), per_example(runs, task, recipe)) for task in tasks
+    }
+    scores["all tasks"] = tuple(sum(column, []) for column in zip(*scores.values(), strict=True))
     rows = []
-    for task in tasks:
-        seeds = [run for name, run in runs.items() if name.rsplit("-seed", 1)[0] == task]
-
-        def per_example(version: str, seeds: list[dict] = seeds) -> list[float]:
-            return [
-                mean(list(scores))
-                for scores in zip(*(run[version]["scores"] for run in seeds), strict=True)
-            ]
-
-        prompt, trained = per_example(PROMPT), per_example(recipe)
+    for task, (prompt, trained) in scores.items():
         result = gate(prompt, trained)
         rows.append(
             {
                 "task": task,
-                "seeds": len(seeds),
                 "examples": len(prompt),
                 "prompt": mean(prompt),
                 "trained": mean(trained),
                 "gain": result.gain,
                 "low": result.low,
                 "high": result.high,
-                "fully_right": [
-                    mean([run[name]["summary"]["correct"]["mean"] for run in seeds])
-                    for name in (PROMPT, recipe)
-                ],
             }
         )
     return rows
@@ -111,4 +110,7 @@ if __name__ == "__main__":
     chosen = choose(practice_runs)
     print(f"\nchosen on practice: {chosen}\n\nPractice\n{table(compare(practice_runs, chosen))}")
     if "--final" in sys.argv:
-        print(f"\nFinal\n{table(compare(load(root, 'final'), chosen))}")
+        final_runs = load(root, "final")
+        print(f"\nFinal\n{table(compare(final_runs, chosen))}\n")
+        for name, value in average_scores(final_runs).items():
+            print(f"{name:20} {value:.1%}")

@@ -72,33 +72,30 @@ class Rounds:
         self._poll_seconds = poll_seconds
         self._tasks: set[asyncio.Task] = set()
 
-    def prompt_task(self, task_id: int, version: dict | None) -> dict:
-        """What the prompt must contain for a version: only what it has not learned yet."""
+    def prompt_task(self, task_id: int) -> dict:
+        """What every version sees: the instruction, the rules and the latest corrections.
+
+        Trained versions see them too, because they were trained with this same prompt.
+        """
         task = self._store.task(task_id)
-        rules_upto = version["rules_upto"] if version else 0
-        pairs_upto = version["pairs_upto"] if version else 0
         # Test examples are never shown, or the comparison with a new version would be unfair.
         train, _ = split_pairs(self._store.pairs(task_id, "approved"))
-        new = [p for p in train if p["source"] != "teacher" and p["id"] > pairs_upto]
+        own = [p for p in train if p["source"] != "teacher"]
         examples, size = [], 0
-        for pair in reversed(new[-MAX_SHOWN:]):
+        for pair in reversed(own[-MAX_SHOWN:]):
             size += len(pair["input"]) + len(pair["chosen"])
             if size > MAX_SHOWN_CHARACTERS:
                 break
             examples.insert(0, {"input": pair["input"], "chosen": pair["chosen"]})
         return {
             "instruction": task["instruction"],
-            "rules": [r["text"] for r in self._store.rules(task_id) if r["id"] > rules_upto],
+            "rules": task["rules"],
             "examples": examples,
         }
 
     def describe(self, task: dict) -> dict:
-        """A task with what its current prompt contains, for the web app."""
-        prompt = self.prompt_task(task["id"], self._store.live_version(task["id"]))
-        return task | {
-            "learned_rules": [rule for rule in task["rules"] if rule not in prompt["rules"]],
-            "examples_shown": len(prompt["examples"]),
-        }
+        """A task with how many corrections its prompt shows, for the web app."""
+        return task | {"examples_shown": len(self.prompt_task(task["id"])["examples"])}
 
     def readiness(self, task_id: int) -> dict:
         """How close a task is to its next round, for the web app."""
@@ -118,7 +115,6 @@ class Rounds:
         }
 
     def start(self, task_id: int) -> dict:
-        task = self._store.task(task_id)
         train, heldout = split_pairs(self._store.pairs(task_id, "approved"))
         if len(train) < MIN_TRAIN or len(heldout) < MIN_HELDOUT:
             raise ValueError(
@@ -126,7 +122,7 @@ class Rounds:
                 f" and {len(heldout)} of {MIN_HELDOUT} test examples"
             )
         data = {
-            "task": {key: task[key] for key in ("title", "instruction", "rules")},
+            "task": self.prompt_task(task_id),
             "train": [{key: pair[key] for key in PAIR_KEYS} for pair in train],
             "heldout": [{key: pair[key] for key in PAIR_KEYS} for pair in heldout],
         }
@@ -222,9 +218,9 @@ class Rounds:
     async def _answer_heldout(self, task_id: int, data: dict) -> None:
         """Record what the user gets today, so the new version has to beat exactly that."""
         live = self._store.live_version(task_id)
-        version, task = as_version(live), self.prompt_task(task_id, live)
+        version = as_version(live)
         for example in data["heldout"]:
-            prompt = task_messages(task, example["input"], with_rules=True)
+            prompt = task_messages(data["task"], example["input"], with_rules=True)
             try:
                 async with self._router.use(version) as server:
                     tokens = [token async for token in stream_tokens(server.url, prompt)]

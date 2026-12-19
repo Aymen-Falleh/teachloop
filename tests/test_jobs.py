@@ -1,15 +1,15 @@
 """The parts of the Kaggle jobs that can run without a GPU."""
 
-import json
+from dataclasses import replace
 
 import pytest
 import torch
 
 from evaluation.judge import judge_answer, score_answers
 from evaluation.prompts import task_messages
+from kaggle_jobs import teach_round
 from kaggle_jobs.ablation import run_ablation
 from kaggle_jobs.laptop_model import answer_all
-from kaggle_jobs.teach_round import train
 from tasks.email_json.scoring import score as email_score
 from tests.test_serving import fake_command
 from tests.tiny import ByteTokenizer, tiny_model
@@ -78,14 +78,29 @@ def test_teacher_examples_are_new_and_use_student_mistakes(monkeypatch):
     assert pairs == [{"input": "new 2", "chosen": "B", "rejected": "wrong"}]
 
 
-def test_round_trains_and_saves_the_adapter(tmp_path):
-    pair = {"input": "a", "chosen": "yes", "rejected": "no", "source": "human"}
+def test_round_trains_on_the_chat_prompt_but_not_on_corrections_shown_in_it(tmp_path, monkeypatch):
+    trained = []
+    run = teach_round.run_round
+
+    def spy(model, tokenizer, pairs, config, log):
+        trained.extend(pairs)
+        return run(model, tokenizer, pairs, config, log)
+
+    monkeypatch.setattr(teach_round, "run_round", spy)
+    task = TASK | {"examples": [{"input": "shown", "chosen": "yes"}]}
+    rows = [
+        {"input": text, "chosen": "yes", "rejected": "no", "source": source}
+        for text, source in (("shown", "human"), ("own", "human"), ("extra", "teacher"))
+    ]
     log = []
-    config = RoundConfig(lora_rank=2, batch_size=2, kl_limit=100)
-    data = {"task": TASK, "train": [pair] * 4}
-    train(tiny_model(), ByteTokenizer(), data, config, tmp_path / "adapter", log.append)
-    assert {entry["phase"] for entry in log} == {"sft", "dpo"}
-    assert json.loads((tmp_path / "adapter" / "adapter_config.json").read_text())["r"] == 2
+    config = replace(teach_round.ROUND, lora_rank=2, batch_size=2, sft_epochs=1)
+    data = {"task": task, "train": rows}
+    teach_round.train(tiny_model(), ByteTokenizer(), data, config, tmp_path, log.append)
+    assert [pair.messages for pair in trained] == [
+        task_messages(task, text, with_rules=True) for text in ("own", "extra")
+    ]
+    assert {entry["phase"] for entry in log} == {"sft"}
+    assert (tmp_path / "adapter_model.safetensors").is_file()
 
 
 async def test_heldout_answers_come_from_the_served_model(tmp_path):

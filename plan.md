@@ -18,8 +18,8 @@ specialized model they can export.
    immediately, and a preference pair: original = worse, corrected = better.
 3. A larger teacher model writes similar examples. The user approves a sample.
 4. A training round runs in the background on a Kaggle GPU (SFT with LoRA). DPO was
-   planned as a second step and is off, because it made versions worse.
-5. The new version is tested on held-out examples and checked against a KL limit.
+   planned as a second step and is off, because it did not make versions better.
+5. The new version is tested on held-out examples.
 6. If it is better, new messages switch to it. If not, nothing changes.
 
 Training is never real time. The current version keeps answering throughout.
@@ -30,7 +30,7 @@ Training is never real time. The current version keeps answering throughout.
 |---|---|
 | Student | Qwen2.5-1.5B-Instruct (0.5B for local tests) |
 | Teacher | Open-weight 7B instruct model on Kaggle |
-| Training | SFT, then DPO with a hand-written loss, LoRA only |
+| Training | SFT with LoRA. DPO is implemented and tested, but off |
 | Chat serving | llama.cpp on a laptop CPU |
 | Switch | Start new server, health check, switch traffic, drain and stop the old one |
 | Backend | FastAPI, SQLite |
