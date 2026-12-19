@@ -13,21 +13,27 @@ The real app on a laptop without a GPU, at real speed. The model misses a deadli
 corrected, and recognises the next one. It also invents a date in that second answer,
 which would be the next thing to correct. [Video](docs/demo.mp4)
 
-## Results so far
+## Results
 
-![Score against number of corrections](docs/results/email_json_seed1.svg)
+A 1.5B model trained from 50 simulated corrections per task, against the same model with a
+careful prompt: rules and five worked examples. Tested on 30 new examples per task, opened
+only after the recipe was chosen.
 
-Turning customer emails into JSON, tested on 40 emails the model never saw, with
-simulated corrections and a 1.5B model:
+| Task | Prompt only | Trained | Gain in points |
+|---|---|---|---|
+| Commit messages | 92.5% | 98.3% | **+5.8, clear** |
+| Job posts | 91.0% | 95.7% | **+4.7, clear** |
+| Email to JSON | 92.3% | 95.0% | +2.7, unclear |
+| Support replies | 93.3% | 94.5% | +1.2, unclear |
+| Explanations | 94.7% | 95.3% | +0.7, unclear |
+| **All tasks** | 92.8% | 95.8% | **+3.0, clear** |
 
-- Training on 100 corrections gets 98% of fields right, with a short prompt.
-- Rules in the prompt get 80%. Rules and five worked examples get 92%, so good
-  prompting closes most of the gap.
-- That was the only clear win in five tasks. On the other four, training and the
-  stronger prompt cannot be told apart.
-- A larger model writing similar examples adds about 20 points when there are only 24
+- "Clear" means that the 95% interval of the gain is above zero.
+- Commit messages that are right in every point rose from 55% to 90%.
+- A larger model writing similar examples added about 20 points when there were only 24
   corrections.
-- DPO made models worse on real app data, so training rounds use plain fine-tuning (SFT).
+- DPO made the first version 15 to 20 points worse. Tuned, it did no harm but added nothing,
+  so training rounds use plain fine-tuning (SFT).
 
 [All runs, with their limits](docs/results/README.md)
 
@@ -60,7 +66,7 @@ behind the main choices are in [docs/decisions](docs/decisions/README.md).
   that crashes or was modified never goes live
 - **Rollback** to any version that was live before
 - **Findings that changed the design:** DPO is built and tested, but off, because
-  [the measurements](docs/results/README.md) went against it
+  [the measurements](docs/results/README.md) gave no reason to use it
 
 ## Demo tasks
 

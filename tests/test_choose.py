@@ -19,10 +19,12 @@ def test_a_recipe_missing_from_one_run_cannot_win():
 
 
 def test_seeds_are_averaged_before_comparing():
-    first, second = compare(RUNS, "x")
-    assert (first["task"], first["seeds"], first["examples"]) == ("a", 2, 8)
+    first, second, together = compare(RUNS, "x")
+    assert (first["task"], first["examples"]) == ("a", 8)
     assert abs(first["trained"] - 0.9) < 1e-9 and first["low"] > 0
     assert second["gain"] == 0
+    assert (together["task"], together["examples"]) == ("all tasks", 16)
+    assert abs(together["gain"] - 0.2) < 1e-9
 
 
 def test_skipped_dpo_counts_as_the_sft_model():
