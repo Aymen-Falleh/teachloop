@@ -2,6 +2,7 @@
 name = "teachloop"
 version = "0.1.0"
 description = "Teach a small language model a task by correcting it in chat"
+license = "MIT"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "fastapi",
