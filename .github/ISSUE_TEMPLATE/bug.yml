@@ -1,0 +1,26 @@
+name: Bug
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      placeholder: "1. Start the app\n2. ..."
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: "Ubuntu 24.04, Python 3.12, Node 22, llama.cpp b13465"
+  - type: markdown
+    attributes:
+      value: >-
+        Remove tokens, private data and paths with your name from logs before you paste them.
+        Report security problems privately, as SECURITY.md explains.
