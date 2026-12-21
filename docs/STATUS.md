@@ -23,12 +23,11 @@ The final sets (`final.jsonl`) have now been read. Write new ones before the nex
 
 ## Next
 
-1. Make the repo public when the owner says so. Ready on 2026-12-21: MIT license,
-   CONTRIBUTING, SECURITY and code of conduct, issue and PR templates, Dependabot, and a
-   README that a fresh copy was set up from. No secrets or private paths in the files or
-   the history, and no known vulnerable packages. The owner keeps their email in the commits.
-   After publishing: turn on secret scanning, push protection and private vulnerability
-   reporting, and add a description and topics.
+1. Done on 2026-12-21: the repo is public under the MIT license. On: secret scanning, push
+   protection, private vulnerability reporting, Dependabot alerts and security updates,
+   approval before workflows run for outside contributors, and a rule that blocks
+   force-pushes to `main` and its deletion. Wiki and projects are off. The first scan
+   found no secrets and no vulnerable packages.
 2. Publish the showcase page, only if the owner agrees.
 
 ## Needed from the owner
