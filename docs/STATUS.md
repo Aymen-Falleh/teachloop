@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 
 | Step | State |
 |---|---|
@@ -23,10 +23,13 @@ The final sets (`final.jsonl`) have now been read. Write new ones before the nex
 
 ## Next
 
-1. Publish the repo, then the showcase page, if the owner agrees. Checked on 2026-12-19:
-   no secrets in the history, no known vulnerable packages, all Kaggle jobs private. Still
-   open: a license, and the private email address in older commits. Old pull requests keep
-   the old commits, so rewriting `main` alone does not remove it.
+1. Make the repo public when the owner says so. Ready on 2026-12-21: MIT license,
+   CONTRIBUTING, SECURITY and code of conduct, issue and PR templates, Dependabot, and a
+   README that a fresh copy was set up from. No secrets or private paths in the files or
+   the history, and no known vulnerable packages. The owner keeps their email in the commits.
+   After publishing: turn on secret scanning, push protection and private vulnerability
+   reporting, and add a description and topics.
+2. Publish the showcase page, only if the owner agrees.
 
 ## Needed from the owner
 

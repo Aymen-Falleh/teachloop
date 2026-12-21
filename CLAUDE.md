@@ -52,6 +52,8 @@ the agreed scope; `docs/original-brief.md` is history, not a spec.
   `npm run build:showcase`. Its numbers live in `data.ts` and must match `docs/results/`.
   It is not published: ask the owner first
 - `docs/decisions/` why things are the way they are
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `LICENSE` (MIT) and `.github/` templates
+  are for outside contributors. Keep them in line with these rules
 
 Job code lives in `kaggle_jobs/`, not `kaggle/`, because a folder with that name
 would hide the `kaggle` Python package.
