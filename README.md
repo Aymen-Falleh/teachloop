@@ -164,5 +164,4 @@ Short notes in plain words: [LoRA](docs/learn/lora.md), [DPO](docs/learn/dpo.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, test and send a change
 - [SECURITY.md](SECURITY.md): how to run it safely and report a problem
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- [docs/STATUS.md](docs/STATUS.md): what is done and what is next
 - [LICENSE](LICENSE): MIT

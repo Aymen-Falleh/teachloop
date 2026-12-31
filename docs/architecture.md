@@ -1,7 +1,5 @@
 # Architecture
 
-This is the target design. `STATUS.md` says which parts exist today.
-
 ## System
 
 ```mermaid

@@ -28,7 +28,6 @@ CI runs the same checks on every pull request.
 ## How we work
 
 - One branch per change, small commits, a pull request that says what changed and why.
-- Update `docs/STATUS.md` when a step is done or a plan changes.
 - Prefer simple code over clever code. Every part should be easy to explain.
 - Keep the scope small: no Kafka, Redis, Ray or Kubernetes.
 - Training runs in rounds in the background, never after every correction.
